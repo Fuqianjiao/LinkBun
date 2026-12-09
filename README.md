@@ -16,25 +16,30 @@
 
 ## 快速开始
 
-### 1. 前端网页使用
-- **本地使用**：直接双击 `index.html` 用浏览器打开即可。
-- **GitHub Pages 在线访问**：进入仓库 **Settings → Pages** → **Deploy from a branch** → 选择 `main` 分支与 `/ (root)` 保存，稍候即可访问 `https://fuqianjiao.github.io/LinkBun/`。
+### 1. 在线直接使用（Cloudflare Workers 同源一体化部署）
+- **线上地址**：`https://linkbun.fuqianjiao.workers.dev`
+- 打开页面后，点击左侧底部 **「云端同步」**：
+  - Worker 接口地址已自动识别为当前域名 `https://linkbun.fuqianjiao.workers.dev`；
+  - 仅需在 Mac 与 Windows 浏览器中各填入一次同步口令，点 **「保存并智能同步」**，之后所有烘焙的新面包、编辑、拖拽排序都会自动同步到云端 Cloudflare KV。
+- **本地离线使用**：也可直接双击 `index.html` 在本地打开（填好 Worker 地址与口令后同样可与线上互通）。
 
 ---
 
-### 2. 开启 Cloudflare Workers + KV 云端同步（3 分钟）
+### 2. 线上前端更新（不影响已保存的云端书签数据）
 
-#### 方式 A：Cloudflare 网页后台部署（无需装命令行工具）
-1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/)。
-2. 左侧进入 **Storage & Databases → KV**，点击 **Create a namespace**，名称填 `LINKBUN_KV`。
-3. 左侧进入 **Compute (Workers) → Workers & Pages → Create → Create Worker**，名称填 `linkbun-sync` 并点击 **Deploy**。
-4. 点击 **Edit code**，将本仓库 [worker/index.js](worker/index.js) 的全部代码粘贴覆盖，点击 **Deploy**。
-5. 回到该 Worker 的 **Settings**：
-   - 在 **Bindings → Add binding → KV namespace** 中：Variable name 填 `LINKBUN_KV`，选择刚才创建的 `LINKBUN_KV` 命名空间。
-   - 在 **Variables and Secrets → Add** 中：Type 选 **Secret**，Variable name 填 `SYNC_SECRET`，Value 填你自己设定的同步口令（建议 12 位以上字母数字），点击保存部署。
-6. 复制 Worker 域名（形如 `https://linkbun-sync.你的子域.workers.dev`），打开 LinkBun 左侧底部 **「云端同步」**，填入接口地址与口令，点 **「保存并智能同步」** 即可。
+线上站点页面存储在 `LINKBUN_KV` 的 `linkbun:site:html` 键中，用户书签数据独立存储在 `linkbun:state:v1` 键中。后续修改 `index.html` 后，只需执行以下命令即可热更新线上页面：
 
-#### 方式 B：Wrangler CLI 部署
+```bash
+curl -X PUT "https://linkbun.fuqianjiao.workers.dev/api/site" \
+  -H "Authorization: Bearer <你的同步口令>" \
+  -H "Content-Type: text/html; charset=utf-8" \
+  --data-binary "@index.html"
+```
+
+---
+
+### 3. 自部署到自己的 Cloudflare Workers + KV
+
 ```bash
 cd worker
 # 1. 登录 Cloudflare

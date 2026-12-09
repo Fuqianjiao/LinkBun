@@ -1,15 +1,17 @@
 /**
- * LinkBun Cloud Sync Worker (Cloudflare Workers + KV)
+ * LinkBun All-in-One Cloudflare Worker (同源网页托管 + KV 云端同步)
  *
  * 必需绑定：
- * - KV Namespace: LINKBUN_KV
+ * - KV Namespace: LINKBUN_KV（存储站点 HTML 与用户书签状态）
  * - Secret 环境变量: SYNC_SECRET（访问口令，切勿硬编码在代码中）
  * 可选环境变量：
- * - ALLOWED_ORIGIN（默认 "*"，可限制为 "https://fuqianjiao.github.io"）
+ * - ALLOWED_ORIGIN（默认同源或请求 Origin）
  */
 
 const KV_DATA_KEY = "linkbun:state:v1";
+const KV_SITE_KEY = "linkbun:site:html";
 const MAX_PAYLOAD_BYTES = 512 * 1024; // 512 KB
+const MAX_SITE_BYTES = 2 * 1024 * 1024; // 2 MB
 
 function corsHeaders(env, request) {
   const configured = env.ALLOWED_ORIGIN && env.ALLOWED_ORIGIN.trim();
@@ -109,12 +111,34 @@ export default {
       return new Response(null, { status: 204, headers: corsHeaders(env, request) });
     }
 
-    // 公开健康检查（不暴露数据）
-    if (url.pathname === "/" || url.pathname === "/health") {
-      return jsonResponse({ ok: true, service: "linkbun-sync", version: 1 }, 200, env, request);
+    // 主页：从 KV 托管 LinkBun 水彩烘焙工具箱单页应用
+    if ((url.pathname === "/" || url.pathname === "/index.html") && request.method === "GET") {
+      if (!env.LINKBUN_KV) {
+        return new Response("KV namespace LINKBUN_KV is not bound", { status: 503 });
+      }
+      const html = await env.LINKBUN_KV.get(KV_SITE_KEY, "text");
+      if (!html) {
+        return new Response("LinkBun site is initializing... Please upload index.html via PUT /api/site.", {
+          status: 503,
+          headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+        });
+      }
+      return new Response(html, {
+        status: 200,
+        headers: {
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "public, max-age=60",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
     }
 
-    if (url.pathname !== "/api/data") {
+    // 公开健康检查（不暴露数据）
+    if (url.pathname === "/health") {
+      return jsonResponse({ ok: true, service: "linkbun", version: 2 }, 200, env, request);
+    }
+
+    if (url.pathname !== "/api/data" && url.pathname !== "/api/site") {
       return jsonResponse({ ok: false, error: "Not Found" }, 404, env, request);
     }
 
@@ -131,6 +155,24 @@ export default {
     const authorized = await verifySecret(token, env.SYNC_SECRET);
     if (!authorized) {
       return jsonResponse({ ok: false, error: "口令校验失败（Unauthorized）" }, 401, env, request);
+    }
+
+    // 更新托管站点 HTML（需口令鉴权，不影响用户数据）
+    if (url.pathname === "/api/site") {
+      if (request.method !== "PUT") {
+        return jsonResponse({ ok: false, error: "Method Not Allowed" }, 405, env, request);
+      }
+      const html = await request.text();
+      const bytes = new TextEncoder().encode(html).length;
+      if (bytes > MAX_SITE_BYTES) {
+        return jsonResponse({ ok: false, error: "站点页面体积超出 2MB 上限" }, 413, env, request);
+      }
+      const trimmed = html.trimStart().toLowerCase();
+      if (!trimmed.startsWith("<!doctype html") && !trimmed.startsWith("<html")) {
+        return jsonResponse({ ok: false, error: "内容不是有效的 HTML 文档" }, 400, env, request);
+      }
+      await env.LINKBUN_KV.put(KV_SITE_KEY, html);
+      return jsonResponse({ ok: true, bytes, updatedAt: Date.now() }, 200, env, request);
     }
 
     // 读取云端数据

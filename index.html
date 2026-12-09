@@ -1881,8 +1881,17 @@
       }
     }
 
+    function defaultEndpointOrigin() {
+      try {
+        if (location.protocol === 'https:' && !location.hostname.endsWith('github.io')) {
+          return location.origin;
+        }
+      } catch {}
+      return '';
+    }
+
     function openSyncModal() {
-      document.getElementById('sync-endpoint').value = cloudCfg.endpoint || '';
+      document.getElementById('sync-endpoint').value = cloudCfg.endpoint || defaultEndpointOrigin();
       document.getElementById('sync-secret').value = cloudCfg.secret || '';
       document.getElementById('sync-auto').checked = cloudCfg.autoSync !== false;
       document.getElementById('sync-backdrop').classList.remove('hidden');
