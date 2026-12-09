@@ -1,0 +1,12 @@
+name = "linkbun-sync"
+main = "index.js"
+compatibility_date = "2026-01-01"
+
+# 部署前请先创建 KV 命名空间并将下方 id 替换为你的真实 KV ID：
+# npx wrangler kv namespace create LINKBUN_KV
+[[kv_namespaces]]
+binding = "LINKBUN_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# 部署前请通过加密 Secret 设置你的同步口令（切勿明文写入此文件）：
+# npx wrangler secret put SYNC_SECRET
