@@ -336,7 +336,7 @@
     /* ---- 右侧主画册区 ---- */
     .content {
       flex: 1;
-      padding: 28px 38px 34px;
+      padding: 20px 34px 28px;
       overflow-y: auto;
       position: relative;
       z-index: 1;
@@ -351,13 +351,13 @@
       flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 14px;
+      gap: 10px;
+      padding-bottom: 10px;
       border-bottom: 1px solid rgba(160, 134, 96, 0.25);
     }
     .journal-date-title {
       font-family: "Songti SC", "STSong", "Didot", Georgia, serif;
-      font-size: 26px;
+      font-size: 23px;
       font-weight: 500;
       letter-spacing: 0.06em;
       color: var(--ink-strong);
@@ -417,7 +417,7 @@
       display: grid;
       grid-template-rows: 1fr;
       opacity: 1;
-      margin-top: 14px;
+      margin-top: 10px;
       transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, margin-top 0.34s ease;
     }
     .workshop-body-collapse > .workshop-body-inner {
@@ -433,20 +433,20 @@
 
     .toaster-art-stage {
       position: relative;
-      width: 260px;
-      height: 296px;
+      width: 204px;
+      height: 214px;
       margin: 0 auto;
       user-select: none;
     }
 
-    /* 面包从烤槽正中弹出的精准裁剪窗（底边齐平前烤槽下沿，避免待机/出炉被机身遮挡） */
+    /* 面包从烤槽正中弹出的精准裁剪窗（紧凑等比缩放，待机/出炉依然无遮挡） */
     .toaster-slot-window {
       position: absolute;
       left: 50%;
-      top: -22px;
+      top: -12px;
       transform: translateX(-50%);
-      width: 172px;
-      height: 144px;
+      width: 136px;
+      height: 108px;
       overflow: hidden;
       z-index: 4;
       pointer-events: none;
@@ -456,23 +456,23 @@
     .baking-bread-img {
       position: absolute;
       left: 50%;
-      bottom: 8px;
-      width: 112px;
-      height: 112px;
+      bottom: 6px;
+      width: 84px;
+      height: 84px;
       object-fit: contain;
       transform: translateX(-50%) translateY(0px) scale(0.98);
       transition: transform 0.52s cubic-bezier(0.32, 1.15, 0.48, 1), filter 0.9s ease, opacity 0.3s ease;
       filter: brightness(1.06) saturate(0.58) contrast(0.95) drop-shadow(0 4px 8px rgba(84, 58, 32, 0.10));
     }
     .toaster-art-stage.state-baking .baking-bread-img {
-      transform: translateX(-50%) translateY(118px) scale(0.84);
+      transform: translateX(-50%) translateY(90px) scale(0.84);
     }
     .toaster-art-stage.state-popped .baking-bread-img {
       animation: watercolorPop 0.78s cubic-bezier(0.22, 1.46, 0.36, 1) forwards;
     }
     @keyframes watercolorPop {
-      0%   { transform: translateX(-50%) translateY(118px) scale(0.84); }
-      46%  { transform: translateX(-50%) translateY(-10px) scale(1.06) rotate(-2.2deg); }
+      0%   { transform: translateX(-50%) translateY(90px) scale(0.84); }
+      46%  { transform: translateX(-50%) translateY(-8px) scale(1.06) rotate(-2.2deg); }
       76%  { transform: translateX(-50%) translateY(2px) scale(1.00) rotate(1.0deg); }
       100% { transform: translateX(-50%) translateY(-2px) scale(1.02) rotate(0deg); }
     }
@@ -481,10 +481,10 @@
     .toaster-front-wrap {
       position: absolute;
       left: 50%;
-      bottom: 8px;
+      bottom: 4px;
       transform: translateX(-50%);
-      width: 232px;
-      height: 190px;
+      width: 180px;
+      height: 146px;
       z-index: 3;
       transform-origin: center bottom;
     }
@@ -507,10 +507,10 @@
     .watercolor-glow {
       position: absolute;
       left: 50%;
-      top: 108px;
+      top: 82px;
       transform: translateX(-50%);
-      width: 158px;
-      height: 36px;
+      width: 124px;
+      height: 28px;
       border-radius: 999px;
       background: radial-gradient(ellipse at center, rgba(226, 128, 56, 0.56) 0%, rgba(235, 168, 92, 0.24) 55%, rgba(235, 168, 92, 0) 80%);
       filter: blur(5px);
@@ -586,9 +586,9 @@
     .lever-hotspot {
       position: absolute;
       right: 2px;
-      top: 38px;
-      width: 44px;
-      height: 76px;
+      top: 28px;
+      width: 36px;
+      height: 60px;
       cursor: pointer;
       z-index: 6;
       border-radius: 12px;
@@ -597,10 +597,10 @@
     .lever-hotspot:hover { background: rgba(198, 154, 87, 0.14); }
     .dial-hotspot {
       position: absolute;
-      left: 90px;
-      bottom: 18px;
-      width: 46px;
-      height: 46px;
+      left: 70px;
+      bottom: 12px;
+      width: 38px;
+      height: 38px;
       cursor: pointer;
       z-index: 6;
       border-radius: 999px;
@@ -823,16 +823,16 @@
     }
     .btn-soft:hover { background: #fffdf8; border-color: var(--frame-border-hover); }
 
-    /* 水彩面包造型选择器（28 款分类筛选 + 精致滚动托盘） */
+    /* 水彩面包造型选择器（28 款分类筛选 + 紧凑双行托盘） */
     .shape-filter-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 5px;
-      margin-bottom: 8px;
+      gap: 4px;
+      margin-bottom: 5px;
     }
     .shape-tab {
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       border: 1px solid var(--frame-border);
       background: rgba(255, 253, 248, 0.56);
@@ -854,7 +854,7 @@
       font-weight: 500;
     }
     .shape-tray {
-      max-height: 214px;
+      max-height: 116px;
       overflow-y: auto;
       padding: 2px 4px 2px 0;
       scrollbar-width: thin;
@@ -870,14 +870,14 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
-      padding: 6px 4px 5px;
+      gap: 1px;
+      padding: 4px 3px 3px;
       border-radius: 8px;
       border: 1px solid var(--frame-border);
       background: rgba(255, 253, 248, 0.58);
       cursor: pointer;
       transition: all 0.18s;
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--ink-soft);
     }
     .shape-opt:hover { background: #fffdf8; color: var(--ink-strong); border-color: var(--frame-border-hover); }
@@ -889,9 +889,13 @@
       box-shadow: 0 2px 8px rgba(86, 66, 46, 0.10);
     }
     .shape-opt img {
-      width: 38px;
-      height: 38px;
+      width: 28px;
+      height: 28px;
       object-fit: contain;
+    }
+    .workshop-frame .atelier-input {
+      padding: 6px 10px;
+      font-size: 12.5px;
     }
 
     /* Toast */
@@ -1084,8 +1088,8 @@
 
     .plan-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 356px;
-      gap: 18px;
+      grid-template-columns: minmax(0, 1fr) 368px;
+      gap: 20px;
       align-items: start;
     }
     @media (max-width: 1080px) {
@@ -1457,13 +1461,13 @@
     }
     .time-block:hover .tb-resize-handle::after { opacity: 1; }
 
-    /* DIY 自由贴纸层（严格限制在时间轴内容区内，悬停/选中才显示控制柄） */
+    /* DIY 自由贴纸层（坐标系与时间轴画布 1:1 对齐，严禁元素伸出顶部裁切） */
     .timeline-stickers-layer {
       position: absolute;
       left: 60px;
       right: 10px;
-      top: 16px;
-      bottom: 12px;
+      top: 0;
+      bottom: 0;
       pointer-events: none;
       overflow: hidden;
       z-index: 15;
@@ -1559,6 +1563,18 @@
       white-space: nowrap;
       z-index: 60;
     }
+    .sticker-hud.hud-bottom {
+      top: calc(100% + 8px);
+    }
+    .sticker-hud.hud-left {
+      left: 0;
+      transform: none;
+    }
+    .sticker-hud.hud-right {
+      left: auto;
+      right: 0;
+      transform: none;
+    }
     .sticker-hud button {
       border: 0;
       background: transparent;
@@ -1570,80 +1586,285 @@
     }
     .sticker-hud button:hover { background: rgba(255, 255, 255, 0.20); }
 
-    /* Atelier Hour 风右侧待办池 & 完成度圆环 */
+    /* 水彩手账风右侧待办池 & 紧凑完成度卡（减少描边，靠色差与留白分层；统一 8/12/16/24 间距与圆角） */
     .plan-side-card {
-      background: var(--frame-bg);
-      border: 1.5px solid var(--frame-border);
-      border-radius: 10px;
-      padding: 15px 16px;
-      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.45);
+      background: #fbf8f0;
+      background: color-mix(in srgb, var(--frame-bg) 78%, #ffffff 22%);
+      border: 1px solid rgba(138, 110, 74, 0.14);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 14px rgba(78, 56, 32, 0.045);
     }
+    .plan-side-card.is-compact {
+      padding: 20px 24px;
+    }
+    @media (max-width: 520px) {
+      .plan-side-card, .plan-side-card.is-compact { padding: 18px 16px; }
+    }
+    .plan-eyebrow {
+      font-family: var(--serif);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #8c7b66;
+      line-height: 1.3;
+    }
+    .plan-card-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-strong);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+    .plan-card-sub {
+      font-size: 12.5px;
+      color: #8c7b66;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .plan-scope-pill {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background-color: #ede3cf;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235a4734' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding: 6px 26px 6px 13px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-strong);
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+    .plan-scope-pill:hover { background-color: #e4d7be; }
+
+    /* 分段筛选：浅暖槽 + 浅白浮起选中态（绝不与深色主按钮抢视觉重心） */
+    .plan-seg-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: #ede3cf;
+    }
+    .plan-seg-btn {
+      border: 0;
+      background: transparent;
+      border-radius: 999px;
+      padding: 7px 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #7c6b56;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .plan-seg-btn:hover { color: var(--ink-strong); }
+    .plan-seg-btn.on {
+      background: #fcfaf4;
+      color: var(--ink-strong);
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(61, 48, 34, 0.08);
+    }
+
+    /* 快速添加行：右侧栏唯一深色主按钮 */
+    .plan-add-input {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(138, 110, 74, 0.24);
+      background: #fdfbf6;
+      color: var(--ink-strong);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .plan-add-input::placeholder { color: #a4947e; }
+    .plan-add-input:focus {
+      border-color: rgba(110, 82, 46, 0.50);
+      background: #fffdf9;
+    }
+    .plan-add-btn {
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--ink-strong);
+      color: #fbf8f0;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: opacity 0.15s, transform 0.12s;
+    }
+    .plan-add-btn:hover { opacity: 0.92; }
+    .plan-add-btn:active { transform: translateY(1px); }
+
+    /* 自定义暖棕色勾选框（彻底替换浏览器原生蓝色复选框） */
+    .brown-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      border-radius: 6px;
+      border: 1.5px solid #b59b78;
+      background: #fdfbf6;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      vertical-align: middle;
+    }
+    .brown-checkbox:hover:not(:disabled) { border-color: var(--ink-strong); }
+    .brown-checkbox:checked {
+      background-color: var(--ink-strong);
+      border-color: var(--ink-strong);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M3 7.3L5.8 10.1L11.2 4.2' stroke='%23fbf8f0' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 12px 12px;
+    }
+    .brown-checkbox:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      background-color: #f3ede0;
+    }
+
+    /* 紧凑平铺待办行（高约 58–64px，去卡片套卡片，虚线轻分隔） */
     .plan-todo-list {
       list-style: none;
-      margin: 10px 0 0;
+      margin: 0;
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
       max-height: 360px;
       overflow-y: auto;
     }
+    .plan-todo-list::-webkit-scrollbar { width: 6px; }
+    .plan-todo-list::-webkit-scrollbar-thumb { background: rgba(138, 110, 74, 0.24); border-radius: 99px; }
     .plan-todo-item {
       display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      padding: 9px 10px;
-      border-radius: 9px;
-      background: rgba(255, 253, 248, 0.84);
-      border: 1px solid var(--frame-border);
+      align-items: center;
+      gap: 12px;
+      min-height: 58px;
+      padding: 10px 6px;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px dashed rgba(138, 110, 74, 0.24);
       cursor: grab;
-      transition: background 0.16s, border-color 0.16s, transform 0.15s;
+      transition: background 0.15s ease;
     }
-    .plan-todo-item:hover { background: #fffdf8; border-color: var(--frame-border-hover); }
-    .plan-todo-item.is-done { opacity: 0.68; }
-    .plan-todo-item.is-done .todo-title { text-decoration: line-through; color: var(--ink-meta); }
+    .plan-todo-item:last-child { border-bottom: 0; }
+    .plan-todo-item:hover {
+      background: rgba(138, 110, 74, 0.055);
+      border-radius: 10px;
+    }
+    .plan-todo-item.is-done { opacity: 0.58; }
+    .plan-todo-item.is-done .todo-title { text-decoration: line-through; color: #8c7b66; }
+    .todo-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink-strong);
+      word-break: break-word;
+    }
+    .todo-sub {
+      font-size: 12px;
+      color: #8c7b66;
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+    .todo-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .todo-time-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ede3cf;
+      color: #6d5c47;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
     .plan-check {
-      width: 19px;
-      height: 19px;
-      flex: 0 0 19px;
-      margin-top: 1px;
-      border-radius: 5px;
-      border: 1.5px solid var(--ink-meta);
-      background: #fffdf8;
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      border-radius: 6px;
+      border: 1.5px solid #b59b78;
+      background: #fdfbf6;
       color: transparent;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 11px;
-      transition: all 0.15s;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
+    .plan-check:hover { border-color: var(--ink-strong); }
     .plan-check.checked {
       background: var(--ink-strong);
       border-color: var(--ink-strong);
-      color: var(--frame-bg);
+      color: #fbf8f0;
     }
     .todo-actions {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       opacity: 0;
       transition: opacity 0.15s;
     }
     .plan-todo-item:hover .todo-actions,
     .plan-todo-item:focus-within .todo-actions { opacity: 1; }
+    .todo-icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: #8c7b66;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .todo-icon-btn:hover { background: #ede3cf; color: var(--ink-strong); }
+    .plan-todo-empty {
+      padding: 20px 14px;
+      border-radius: 12px;
+      background: #f3ecdc;
+      text-align: center;
+      color: #7c6b56;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
 
-    /* Atelier Hour 完成度圆环（紧凑、0% 也有淡色刻度与下一项速览） */
+    /* 紧凑完成度卡（缩小圆环、合并单条进度、浅暖底预告卡去虚线框） */
+    .plan-prog-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
     .plan-ring-wrap {
       position: relative;
-      width: 112px;
-      height: 112px;
-      margin: 8px auto 6px;
+      width: 78px;
+      height: 78px;
+      flex: 0 0 78px;
     }
     .plan-ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-    .plan-ring-bg { fill: none; stroke: rgba(138, 110, 74, 0.18); stroke-width: 8; }
-    .plan-ring-ticks { fill: none; stroke: rgba(138, 110, 74, 0.28); stroke-width: 1.5; stroke-dasharray: 2 11.09; }
-    .plan-ring-fg { fill: none; stroke: var(--ink-strong); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .plan-ring-bg { fill: none; stroke: #ede3cf; stroke-width: 6.5; }
+    .plan-ring-ticks { fill: none; stroke: rgba(138, 110, 74, 0.28); stroke-width: 1.4; stroke-dasharray: 2 9.3; }
+    .plan-ring-fg { fill: none; stroke: var(--ink-strong); stroke-width: 6.5; stroke-linecap: round; transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
     .plan-ring-center {
       position: absolute;
       inset: 0;
@@ -1652,17 +1873,31 @@
       align-items: center;
       justify-content: center;
     }
-    .plan-ring-center b { font-family: var(--serif); font-size: 22px; color: var(--ink-strong); line-height: 1.1; }
-    .plan-ring-center small { font-size: 12px; color: var(--ink-meta); margin-top: 2px; }
-
+    .plan-ring-center b { font-family: var(--serif); font-size: 17px; color: var(--ink-strong); line-height: 1.1; }
+    .plan-ring-center small { font-size: 10.5px; color: #8c7b66; margin-top: 2px; }
+    .plan-prog-bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #ede3cf;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .plan-prog-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--ink-strong);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
     .plan-next-up {
-      margin-top: 10px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: rgba(255, 253, 248, 0.78);
-      border: 1px dashed var(--frame-border);
-      font-size: 12px;
-      color: var(--ink-meta);
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f2ead8;
+      border: 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-strong);
     }
 
     @media (hover: none), (pointer: coarse), (max-width: 880px) {
@@ -1770,7 +2005,7 @@
 
         <!-- 右侧烘焙画册主内容 -->
         <main class="content">
-          <div id="content-inner" class="content-inner space-y-6">
+          <div id="content-inner" class="content-inner space-y-4">
 
             <!-- 手账页头：月份 + 计数（去除无功能假箭头，提升中文口号对比度） -->
             <header id="journal-header" class="journal-header">
@@ -1785,23 +2020,23 @@
               </div>
             </header>
 
-            <!-- ============ 区块一：水彩复古面包机烘焙工坊（支持平滑折叠并记忆状态） ============ -->
-            <section id="workshop-section" class="workshop-frame p-5 sm:p-6">
+            <!-- ============ 区块一：水彩复古面包机烘焙工坊（紧凑高度，首屏直见下方已烤面包） ============ -->
+            <section id="workshop-section" class="workshop-frame px-4 py-3 sm:px-5 sm:py-3.5">
               <!-- 常驻顶部操作栏：展开时可收起，折叠时显示「烤一枚新面包」入口 -->
               <div class="workshop-bar">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <img id="workshop-mini-thumb" class="workshop-collapsed-thumb hidden" alt="" aria-hidden="true" />
-                  <div class="min-w-0">
-                    <span class="text-[11px] tracking-[0.14em] text-meta block" style="font-family:var(--serif)" id="form-mode-kicker">NEW ENTRY · 新烘焙记录</span>
-                    <h2 class="text-base font-semibold mt-0.5 truncate" style="color:var(--ink-strong)" id="form-mode-title">把一个网址烤成水彩面包</h2>
+                  <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 min-w-0">
+                    <h2 class="text-[15px] font-semibold truncate" style="color:var(--ink-strong)" id="form-mode-title">把一个网址烤成水彩面包</h2>
+                    <span class="text-[10.5px] tracking-[0.12em] text-meta" style="font-family:var(--serif)" id="form-mode-kicker">NEW ENTRY · 新烘焙记录</span>
                   </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                  <button id="cancel-edit-btn" type="button" onclick="cancelEdit()" class="btn-soft hidden text-xs">
+                  <button id="cancel-edit-btn" type="button" onclick="cancelEdit()" class="btn-soft hidden text-xs py-1 px-2.5">
                     取消编辑
                   </button>
                   <button id="workshop-toggle-btn" type="button" onclick="toggleWorkshopCollapsed(true)"
-                    class="btn-soft flex items-center gap-1.5 text-xs"
+                    class="btn-soft flex items-center gap-1.5 text-xs py-1 px-2.5"
                     aria-expanded="true" aria-controls="workshop-body" title="收起或展开水彩面包机">
                     <span id="workshop-toggle-icon" class="inline-flex items-center"></span>
                     <span id="workshop-toggle-label">收起面包机</span>
@@ -1812,10 +2047,10 @@
               <!-- 可平滑折叠的内容体（保留 DOM，不丢失已填表单内容） -->
               <div id="workshop-body" class="workshop-body-collapse">
                 <div class="workshop-body-inner">
-                  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-1">
+                  <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
 
                     <!-- 左：水彩手绘复古面包机舞台 -->
-                    <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="lg:col-span-4 flex flex-col items-center">
                       <div id="toaster-stage" class="toaster-art-stage state-idle">
 
                         <!-- 柔和手绘水彩热气 -->
@@ -1850,66 +2085,67 @@
                       </div>
 
                       <!-- 状态与火候控制 -->
-                      <div class="w-full max-w-[260px] text-center space-y-2 -mt-1">
-                        <div id="toaster-status" class="text-xs text-meta tracking-wide">
+                      <div class="w-full max-w-[216px] text-center space-y-1.5 -mt-1">
+                        <div id="toaster-status" class="text-[11.5px] text-meta tracking-wide">
                           就绪 · 输入网址或轻点烤杆开烤
                         </div>
                         <div class="w-full h-1 rounded-full overflow-hidden" style="background:rgba(138,110,74,0.18)">
                           <div id="bake-progress" class="h-full rounded-full transition-all duration-150" style="width:0%; background:var(--gold)"></div>
                         </div>
-                        <div class="flex items-center justify-center gap-1.5 pt-0.5">
-                          <button type="button" onclick="setRoastLevel(1)" id="roast-btn-1" class="btn-soft text-xs py-1 px-2.5">浅烤</button>
-                          <button type="button" onclick="setRoastLevel(2)" id="roast-btn-2" class="btn-soft text-xs py-1 px-2.5">金黄</button>
-                          <button type="button" onclick="setRoastLevel(3)" id="roast-btn-3" class="btn-soft text-xs py-1 px-2.5">焦香</button>
+                        <div class="flex items-center justify-center gap-1.5">
+                          <button type="button" onclick="setRoastLevel(1)" id="roast-btn-1" class="btn-soft text-[11.5px] py-0.5 px-2.5">浅烤</button>
+                          <button type="button" onclick="setRoastLevel(2)" id="roast-btn-2" class="btn-soft text-[11.5px] py-0.5 px-2.5">金黄</button>
+                          <button type="button" onclick="setRoastLevel(3)" id="roast-btn-3" class="btn-soft text-[11.5px] py-0.5 px-2.5">焦香</button>
                         </div>
                       </div>
                     </div>
 
-                    <!-- 右：配方录入区 -->
-                    <div class="lg:col-span-7 space-y-3.5">
-                      <form id="bake-form" class="space-y-3" onsubmit="handleFormSubmit(event)">
-                        <div>
-                          <label for="input-url" class="block text-xs font-medium mb-1" style="color:var(--ink)">网址 URL <span class="font-normal text-meta">（必填，支持直接粘贴域名）</span></label>
-                          <input id="input-url" type="text" class="atelier-input" placeholder="例如：figma.com 或 https://chatgpt.com" required autocomplete="off" />
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          <div>
-                            <label for="input-name" class="block text-xs font-medium mb-1" style="color:var(--ink)">面包名称 <span class="font-normal text-meta">（留空自动取域名）</span></label>
+                    <!-- 右：紧凑双列配方录入区 -->
+                    <div class="lg:col-span-8">
+                      <form id="bake-form" class="space-y-2" onsubmit="handleFormSubmit(event)">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                          <div class="sm:col-span-7">
+                            <label for="input-url" class="block text-[11.5px] font-medium mb-0.5" style="color:var(--ink)">网址 URL <span class="font-normal text-meta">（必填，支持直接粘贴域名）</span></label>
+                            <input id="input-url" type="text" class="atelier-input" placeholder="例如：figma.com 或 https://chatgpt.com" required autocomplete="off" />
+                          </div>
+                          <div class="sm:col-span-5">
+                            <label for="input-name" class="block text-[11.5px] font-medium mb-0.5" style="color:var(--ink)">面包名称 <span class="font-normal text-meta">（留空取域名）</span></label>
                             <input id="input-name" type="text" class="atelier-input" placeholder="例如：Figma 工作台" maxlength="28" />
                           </div>
-                          <div>
-                            <label for="input-category" class="block text-xs font-medium mb-1" style="color:var(--ink)">货架分类</label>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                          <div class="sm:col-span-5">
+                            <label for="input-category" class="block text-[11.5px] font-medium mb-0.5" style="color:var(--ink)">货架分类</label>
                             <div class="flex gap-1.5">
                               <select id="input-category" class="atelier-input flex-1 cursor-pointer"></select>
-                              <button type="button" onclick="promptNewCategory()" class="btn-soft px-2.5 shrink-0 flex items-center justify-center" title="新建货架分类" aria-label="新建货架分类">
+                              <button type="button" onclick="promptNewCategory()" class="btn-soft px-2 py-1 shrink-0 flex items-center justify-center" title="新建货架分类" aria-label="新建货架分类">
                                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                               </button>
                             </div>
                           </div>
-                        </div>
-
-                        <div>
-                          <label for="input-note" class="block text-xs font-medium mb-1" style="color:var(--ink)">英文诗意小签 / 备注 <span class="font-normal text-meta">（选填，留空自动匹配面包英文名）</span></label>
-                          <input id="input-note" type="text" class="atelier-input" placeholder="例如：MORNING DESIGN NOTES 或留空自动生成" maxlength="38" />
+                          <div class="sm:col-span-7">
+                            <label for="input-note" class="block text-[11.5px] font-medium mb-0.5" style="color:var(--ink)">英文诗意小签 / 备注 <span class="font-normal text-meta">（选填）</span></label>
+                            <input id="input-note" type="text" class="atelier-input" placeholder="例如：MORNING DESIGN NOTES 或留空自动生成" maxlength="38" />
+                          </div>
                         </div>
 
                         <!-- 28 款水彩干画笔烘焙图鉴造型选择器 -->
                         <div>
-                          <div class="flex items-center justify-between gap-2 mb-1.5">
-                            <span class="block text-xs font-medium" style="color:var(--ink)">选择一款水彩烘焙造型 <span class="font-normal text-meta" id="shape-selected-badge"></span></span>
+                          <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="block text-[11.5px] font-medium" style="color:var(--ink)">水彩烘焙造型 <span class="font-normal text-meta" id="shape-selected-badge"></span></span>
                             <button type="button" onclick="pickRandomShape()" class="shape-tab" title="随机抽一款烘焙造型" aria-label="随机抽一款烘焙造型">🎲 随机一款</button>
                           </div>
                           <div class="shape-filter-row" id="shape-filter-tabs"></div>
-                          <div class="grid grid-cols-4 gap-2 shape-tray" id="shape-picker"></div>
+                          <div class="grid grid-cols-4 sm:grid-cols-5 gap-1.5 shape-tray" id="shape-picker"></div>
                         </div>
 
-                        <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                          <button type="submit" id="bake-submit-btn" class="btn-ink flex items-center gap-2">
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 4-2.5 5.5-2.5 9a4.5 4.5 0 0 0 9 0c0-3-1.8-5.5-3.5-7 .2 1.8-.8 3-2 3.2C13.5 6 13 4.2 12 3z"/></svg>
+                        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                          <button type="submit" id="bake-submit-btn" class="btn-ink py-1.5 px-4 text-xs flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 4-2.5 5.5-2.5 9a4.5 4.5 0 0 0 9 0c0-3-1.8-5.5-3.5-7 .2 1.8-.8 3-2 3.2C13.5 6 13 4.2 12 3z"/></svg>
                             <span id="bake-submit-text">压下烤杆 · 烘焙出炉</span>
                           </button>
-                          <button type="button" onclick="quickBakeAndOpen()" id="quick-go-btn" class="btn-soft flex items-center gap-1.5">
+                          <button type="button" onclick="quickBakeAndOpen()" id="quick-go-btn" class="btn-soft py-1.5 px-3 text-xs flex items-center gap-1.5">
                             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                             <span>烤完并直接跳转</span>
                           </button>
@@ -2023,56 +2259,63 @@
                   </div>
                 </div>
 
-                <!-- 右：Atelier Hour 风格全局待办池 + 当日完成度圆环 -->
+                <!-- 右：水彩手账风全局待办池 + 紧凑完成度卡 -->
                 <div class="space-y-4">
-                  <div class="plan-side-card space-y-2.5">
-                    <div class="flex items-start justify-between gap-2">
+                  <div class="plan-side-card space-y-4">
+                    <div class="flex items-start justify-between gap-3">
                       <div>
-                        <div class="text-xs font-medium tracking-[0.12em] text-meta" style="font-family:var(--serif)">TO-DO POOL · 全局待办池</div>
-                        <div class="text-xs text-meta mt-0.5" id="plan-todo-subtitle">跨日期共享 · 拖入左侧或点时钟排入当天时间轴</div>
+                        <div class="plan-eyebrow">TO-DO POOL</div>
+                        <h3 class="plan-card-title">全局待办池</h3>
+                        <p class="plan-card-sub" id="plan-todo-subtitle">跨日期共享 · 拖到左侧排期</p>
                       </div>
-                      <select id="dida-scope-select" class="shape-tab cursor-pointer hidden" onchange="syncDidaTasks(false)" title="滴答拉取范围" aria-label="滴答拉取范围">
+                      <select id="dida-scope-select" class="plan-scope-pill hidden" onchange="syncDidaTasks(false)" title="滴答拉取范围" aria-label="滴答拉取范围">
                         <option value="today">今日</option>
                         <option value="week">本周</option>
                         <option value="all">全部</option>
                       </select>
                     </div>
 
-                    <div id="plan-filter-tabs" class="flex flex-wrap gap-1.5"></div>
+                    <div id="plan-filter-tabs" class="plan-seg-tabs" role="tablist" aria-label="待办来源筛选"></div>
 
-                    <form class="space-y-2" onsubmit="handleQuickAddTask(event)">
-                      <div class="flex gap-1.5">
-                        <input id="plan-quick-input" type="text" class="atelier-input py-1.5 text-[13px] flex-1" placeholder="写一条待办，回车添加…" maxlength="80" autocomplete="off" />
-                        <button type="submit" class="btn-ink px-3.5 py-1.5 text-xs shrink-0" title="添加待办">添加</button>
+                    <form class="space-y-3" onsubmit="handleQuickAddTask(event)">
+                      <div class="flex items-center gap-2">
+                        <input id="plan-quick-input" type="text" class="plan-add-input" placeholder="写一条待办，回车添加…" maxlength="80" autocomplete="off" />
+                        <button type="submit" class="plan-add-btn" title="添加待办">添加</button>
                       </div>
-                      <label id="plan-sync-dida-label" class="flex items-center gap-1.5 text-xs text-meta cursor-pointer select-none">
-                        <input id="plan-sync-to-dida" type="checkbox" class="rounded" />
-                        <span id="plan-sync-dida-hint">同时写入滴答清单（连接滴答后可用）</span>
+                      <label id="plan-sync-dida-label" class="inline-flex items-center gap-2 text-[13px] cursor-pointer select-none" style="color:#7c6b56">
+                        <input id="plan-sync-to-dida" type="checkbox" class="brown-checkbox" />
+                        <span id="plan-sync-dida-hint">同时写入滴答清单</span>
                       </label>
                     </form>
 
                     <ul id="plan-todo-list" class="plan-todo-list" aria-label="计划待办清单"></ul>
                   </div>
 
-                  <!-- Atelier Hour 经典完成度圆环与分组进度 -->
-                  <div class="plan-side-card">
-                    <div class="flex items-center justify-between gap-2">
-                      <div id="plan-progress-title" class="text-xs font-medium tracking-[0.12em] text-meta" style="font-family:var(--serif)">TODAY PROGRESS · 今日完成度</div>
-                    </div>
-                    <div class="plan-ring-wrap">
-                      <svg class="plan-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
-                        <circle class="plan-ring-bg" cx="60" cy="60" r="50"></circle>
-                        <circle class="plan-ring-ticks" cx="60" cy="60" r="50"></circle>
-                        <circle class="plan-ring-fg" id="plan-ring-fg" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
-                      </svg>
-                      <div class="plan-ring-center">
-                        <b id="plan-ring-pct">0%</b>
-                        <small id="plan-ring-num">0 / 0 项</small>
+                  <!-- 紧凑完成度卡（缩小圆环 + 单条合并进度 + 浅色底下一项预告） -->
+                  <div class="plan-side-card is-compact">
+                    <div class="plan-prog-row">
+                      <div class="plan-ring-wrap">
+                        <svg class="plan-ring-svg" viewBox="0 0 88 88" aria-hidden="true">
+                          <circle class="plan-ring-bg" cx="44" cy="44" r="36"></circle>
+                          <circle class="plan-ring-ticks" cx="44" cy="44" r="36"></circle>
+                          <circle class="plan-ring-fg" id="plan-ring-fg" cx="44" cy="44" r="36" stroke-dasharray="226.19" stroke-dashoffset="226.19"></circle>
+                        </svg>
+                        <div class="plan-ring-center">
+                          <b id="plan-ring-pct">0%</b>
+                          <small id="plan-ring-num">0/0</small>
+                        </div>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <div id="plan-progress-eyebrow" class="plan-eyebrow">TODAY PROGRESS</div>
+                        <div id="plan-progress-title" class="text-[16px] font-bold mt-0.5 leading-snug" style="font-family:var(--serif);color:var(--ink-strong)">今日完成度</div>
+                        <div class="plan-prog-bar-track">
+                          <div id="plan-progress-fill" class="plan-prog-bar-fill" style="width:0%"></div>
+                        </div>
+                        <div id="plan-progress-summary" class="text-[11.5px] mt-1.5 truncate" style="color:#8c7b66">时间轴 0/0 · 滴答 0/0 · 本地 0/0</div>
                       </div>
                     </div>
-                    <div id="plan-progress-bars" class="space-y-2 mt-2"></div>
                     <div id="plan-next-up" class="plan-next-up"></div>
-                    <div id="plan-encourage" class="text-xs text-meta text-center mt-2.5">尚未勾选，从第一件小事开始 ♪</div>
+                    <div id="plan-encourage" class="text-[12px] mt-2.5" style="color:#8c7b66">尚未勾选，从第一件小事开始 ♪</div>
                   </div>
                 </div>
               </div>
@@ -2123,7 +2366,7 @@
         </div>
 
         <label class="flex items-center gap-2 text-xs cursor-pointer select-none pt-0.5">
-          <input id="sync-auto" type="checkbox" class="rounded" checked />
+          <input id="sync-auto" type="checkbox" class="brown-checkbox" checked />
           <span>开启自动同步（打开页面自动拉取，每次修改后 1.5 秒自动推送）</span>
         </label>
       </div>
@@ -2318,7 +2561,7 @@
           <textarea id="bm-note" rows="2" class="atelier-input" placeholder="补充细节，滴答任务会双向同步备注…"></textarea>
         </div>
         <label id="bm-dida-row" class="flex items-center gap-2 text-xs text-meta cursor-pointer select-none">
-          <input id="bm-sync-dida" type="checkbox" class="rounded" checked />
+          <input id="bm-sync-dida" type="checkbox" class="brown-checkbox" checked />
           <span>同步新建/更新到滴答清单</span>
         </label>
         <div class="flex items-center gap-2 pt-1">
@@ -2426,6 +2669,7 @@
       close: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
       cloud: '<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
       note: '<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
+      check: '<svg class="w-3 h-3" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 7.3L5.7 10.2L11.2 4.1"/></svg>',
     };
 
     const WORKSHOP_COLLAPSED_KEY = 'linkbun_workshop_collapsed_v1';
@@ -3662,6 +3906,25 @@
       };
     }
 
+    function sanitizeLoadedStickers(days) {
+      if (!days || typeof days !== 'object') return days || {};
+      const minY = TIMELINE_PAD_TOP + 6;
+      for (const dayObj of Object.values(days)) {
+        if (!dayObj || !Array.isArray(dayObj.stickers)) continue;
+        for (const s of dayObj.stickers) {
+          if (!s || typeof s !== 'object') continue;
+          // 迁移早期默认欢迎贴纸（避免停留在 06:00 顶部导致选中工具条溢出）
+          if (s.id === 'stk-welcome-1' && Number(s.x) <= 10 && Number(s.y) <= 36 && s.text === 'LinkBun · 今日手账计划') {
+            s.x = 54;
+            s.y = 216;
+          } else if (Number(s.y) < minY || Number.isNaN(Number(s.y))) {
+            s.y = minY;
+          }
+        }
+      }
+      return days;
+    }
+
     function loadPlannerState() {
       try {
         const raw = localStorage.getItem(PLANNER_STORAGE_KEY);
@@ -3669,7 +3932,7 @@
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
             return {
-              days: parsed.days && typeof parsed.days === 'object' ? parsed.days : {},
+              days: sanitizeLoadedStickers(parsed.days && typeof parsed.days === 'object' ? parsed.days : {}),
               localTasks: Array.isArray(parsed.localTasks) ? parsed.localTasks : [],
               updatedAt: Number(parsed.updatedAt) || 0,
             };
@@ -3784,7 +4047,7 @@
           return true;
         }
         plannerState = {
-          days: json.data.days && typeof json.data.days === 'object' ? json.data.days : {},
+          days: sanitizeLoadedStickers(json.data.days && typeof json.data.days === 'object' ? json.data.days : {}),
           localTasks: Array.isArray(json.data.localTasks) ? json.data.localTasks : [],
           updatedAt: remoteTs,
         };
@@ -3859,9 +4122,7 @@
           syncCb.disabled = true;
           syncCb.checked = false;
           syncLabel.classList.add('opacity-60');
-          syncHint.textContent = state === 'need_cloud'
-            ? '同时写入滴答清单（需先开启云端同步并连接滴答）'
-            : '同时写入滴答清单（连接滴答后可用）';
+          syncHint.textContent = '同时写入滴答清单（未连接）';
         }
       }
 
@@ -4246,7 +4507,7 @@
               <button type="button" class="plan-check ${b.done ? 'checked' : ''}"
                 onclick="toggleBlockDone(event, '${escapeHtml(b.id)}')"
                 onpointerdown="event.stopPropagation()"
-                title="${b.done ? '标记未完成' : '勾选完成'}" aria-label="勾选完成 ${escapeHtml(b.title)}">${b.done ? '✓' : ''}</button>
+                title="${b.done ? '标记未完成' : '勾选完成'}" aria-label="勾选完成 ${escapeHtml(b.title)}">${b.done ? ICONS.check : ''}</button>
               <div class="tb-title" title="${escapeHtml(b.title)}">${escapeHtml(b.title)}</div>
               <div class="tb-tools" onpointerdown="event.stopPropagation()">
                 <button type="button" class="tb-tool-btn" onclick="cycleBlockColor(event, '${escapeHtml(b.id)}')" title="切换色卡" aria-label="切换日程色卡">${ICONS.palette}</button>
@@ -4539,11 +4800,12 @@
       const localCnt = all.filter(t => t.source === 'local').length;
       const tabs = [
         { id: 'all', name: `全部 · ${all.length}` },
-        { id: 'dida', name: `滴答清单 · ${didaCnt}` },
-        { id: 'local', name: `本地计划 · ${localCnt}` },
+        { id: 'dida', name: `滴答 · ${didaCnt}` },
+        { id: 'local', name: `本地 · ${localCnt}` },
       ];
       document.getElementById('plan-filter-tabs').innerHTML = tabs.map(tb => `
-        <button type="button" class="shape-tab ${planFilter === tb.id ? 'on' : ''}" onclick="setPlanFilter('${tb.id}')">${tb.name}</button>
+        <button type="button" role="tab" aria-selected="${planFilter === tb.id ? 'true' : 'false'}"
+          class="plan-seg-btn ${planFilter === tb.id ? 'on' : ''}" onclick="setPlanFilter('${tb.id}')">${tb.name}</button>
       `).join('');
 
       const list = all
@@ -4557,19 +4819,20 @@
         if (planFilter === 'dida' && getDidaUiState() !== 'connected') {
           const needCloud = getDidaUiState() === 'need_cloud';
           ul.innerHTML = `
-            <li class="text-xs text-meta text-center py-6 px-3 rounded-lg border border-dashed space-y-2.5" style="border-color:var(--frame-border)">
+            <li class="plan-todo-empty space-y-2.5">
               <div class="font-semibold" style="color:var(--ink-strong)">尚未连接滴答清单</div>
-              <div class="leading-relaxed">${needCloud ? '先完成云端同步配置，再绑定滴答 API 口令即可双向拉取任务' : '粘贴滴答清单 API 口令后，待办与时间轴排期将自动双向同步'}</div>
-              <div><button type="button" class="btn-ink text-xs py-1.5 px-3" onclick="openDidaModal()">去连接滴答清单</button></div>
+              <div>${needCloud ? '先开启云端同步，再绑定滴答口令即可双向拉取任务' : '粘贴滴答口令后，任务与排期将自动双向同步'}</div>
+              <div><button type="button" class="btn-soft text-xs py-1.5 px-3" onclick="openDidaModal()">去连接滴答清单</button></div>
             </li>`;
         } else {
-          ul.innerHTML = `<li class="text-xs text-meta text-center py-6 px-3 rounded-lg border border-dashed" style="border-color:var(--frame-border)">暂无待办 · 在上方写一条任务，或连接滴答清单同步</li>`;
+          ul.innerHTML = `<li class="plan-todo-empty">暂无待办，在上方写一条任务吧</li>`;
         }
         return;
       }
 
       ul.innerHTML = list.map(t => {
         const scheduled = dayBlocks.find(b => b.source === t.source && b.taskId === t.id);
+        const subText = t.source === 'dida' ? escapeHtml(t.category || '滴答清单') : '本地';
         return `
           <li class="plan-todo-item ${t.done ? 'is-done' : ''}"
             draggable="${t.done ? 'false' : 'true'}"
@@ -4577,19 +4840,17 @@
             ondragend="onTodoDragEnd()">
             <button type="button" class="plan-check ${t.done ? 'checked' : ''}"
               onclick="toggleTodoDone('${t.source}', '${escapeHtml(t.id)}')"
-              title="${t.done ? '取消完成' : '勾选完成'}" aria-label="勾选完成 ${escapeHtml(t.title)}">${t.done ? '✓' : ''}</button>
+              title="${t.done ? '取消完成' : '勾选完成'}" aria-label="勾选完成 ${escapeHtml(t.title)}">${t.done ? ICONS.check : ''}</button>
             <div class="flex-1 min-w-0">
-              <div class="todo-title text-[13px] font-medium leading-snug break-words" style="color:var(--ink-strong)">${escapeHtml(t.title)}</div>
-              <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11.5px] text-meta">
-                ${t.source === 'dida'
-                  ? `<span class="inline-flex items-center gap-1">${ICONS.cloud}<span>${escapeHtml(t.category)}</span></span>`
-                  : `<span class="inline-flex items-center gap-1">${ICONS.note}<span>本地</span></span>`}
-                ${scheduled ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full" style="background:var(--panel);color:var(--ink-strong)">${ICONS.clockSm}<span>${minToHHMM(scheduled.startMin)}</span></span>` : ''}
-              </div>
+              <div class="todo-title">${escapeHtml(t.title)}</div>
+              <div class="todo-sub">${subText}</div>
             </div>
-            <div class="todo-actions">
-              ${!t.done ? `<button type="button" class="tb-tool-btn" onclick="quickScheduleTodo('${t.source}', '${escapeHtml(t.id)}')" title="一键排入当前日期时间轴" aria-label="将 ${escapeHtml(t.title)} 排入时间轴">${ICONS.clock}</button>` : ''}
-              ${t.source === 'local' ? `<button type="button" class="tb-tool-btn" onclick="deleteLocalTask('${escapeHtml(t.id)}')" title="删除待办" aria-label="删除 ${escapeHtml(t.title)}">${ICONS.close}</button>` : ''}
+            <div class="todo-right">
+              ${scheduled ? `<span class="todo-time-pill" title="已排入 ${minToHHMM(scheduled.startMin)}">${ICONS.clockSm}<span>${minToHHMM(scheduled.startMin)}</span></span>` : ''}
+              <div class="todo-actions">
+                ${!t.done ? `<button type="button" class="todo-icon-btn" onclick="quickScheduleTodo('${t.source}', '${escapeHtml(t.id)}')" title="排入当前日期时间轴" aria-label="将 ${escapeHtml(t.title)} 排入时间轴">${ICONS.clock}</button>` : ''}
+                ${t.source === 'local' ? `<button type="button" class="todo-icon-btn" onclick="deleteLocalTask('${escapeHtml(t.id)}')" title="删除待办" aria-label="删除 ${escapeHtml(t.title)}">${ICONS.close}</button>` : ''}
+              </div>
             </div>
           </li>
         `;
@@ -4787,13 +5048,15 @@
     function renderPlanProgress() {
       const day = getDayData(planDateKey, false);
       const isToday = planDateKey === todayDateKey();
+      const eyeEl = document.getElementById('plan-progress-eyebrow');
       const titleEl = document.getElementById('plan-progress-title');
+      if (eyeEl) eyeEl.textContent = isToday ? 'TODAY PROGRESS' : 'DAY PROGRESS';
       if (titleEl) {
         if (isToday) {
-          titleEl.textContent = 'TODAY PROGRESS · 今日完成度';
+          titleEl.textContent = '今日完成度';
         } else {
           const d = parseDateKey(planDateKey);
-          titleEl.textContent = `DAY PROGRESS · ${d.getMonth() + 1} 月 ${d.getDate()} 日完成度`;
+          titleEl.textContent = `${d.getMonth() + 1} 月 ${d.getDate()} 日完成度`;
         }
       }
 
@@ -4803,31 +5066,25 @@
       const done = allTodos.filter(t => t.done).length + unlinkedBlocks.filter(b => b.done).length;
       const pct = total ? Math.round((done / total) * 100) : 0;
 
-      const circ = 2 * Math.PI * 50;
+      const circ = 2 * Math.PI * 36;
       const fg = document.getElementById('plan-ring-fg');
       if (fg) fg.style.strokeDashoffset = String(circ * (1 - pct / 100));
       document.getElementById('plan-ring-pct').textContent = `${pct}%`;
-      document.getElementById('plan-ring-num').textContent = `${done} / ${total} 项`;
+      document.getElementById('plan-ring-num').textContent = `${done}/${total}`;
 
-      const groups = [
-        { name: isToday ? '今日时间轴' : '当日时间轴', total: day.blocks.length, done: day.blocks.filter(b => b.done).length },
-        { name: '滴答清单', total: didaStatus.tasks.length, done: didaStatus.tasks.filter(t => t.done).length },
-        { name: '本地待办', total: plannerState.localTasks.length, done: plannerState.localTasks.filter(t => t.done).length },
-      ];
-      document.getElementById('plan-progress-bars').innerHTML = groups.map(g => {
-        const p = g.total ? Math.round((g.done / g.total) * 100) : 0;
-        return `
-          <div>
-            <div class="flex justify-between text-xs text-meta mb-1">
-              <span>${g.name}</span>
-              <span>${g.done} / ${g.total}</span>
-            </div>
-            <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:rgba(138,110,74,0.16)">
-              <div class="h-full rounded-full transition-all duration-300" style="width:${p}%; background:var(--ink-strong)"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
+      const fillEl = document.getElementById('plan-progress-fill');
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      const blockDone = day.blocks.filter(b => b.done).length;
+      const didaDone = didaStatus.tasks.filter(t => t.done).length;
+      const localDone = plannerState.localTasks.filter(t => t.done).length;
+      const summaryEl = document.getElementById('plan-progress-summary');
+      if (summaryEl) {
+        const parts = [`时间轴 ${blockDone}/${day.blocks.length}`];
+        if (didaStatus.connected || didaStatus.tasks.length > 0) parts.push(`滴答 ${didaDone}/${didaStatus.tasks.length}`);
+        parts.push(`本地 ${localDone}/${plannerState.localTasks.length}`);
+        summaryEl.textContent = parts.join(' · ');
+      }
 
       const nextEl = document.getElementById('plan-next-up');
       if (nextEl) {
@@ -4839,13 +5096,13 @@
         const nextTodo = allTodos.find(t => !t.done);
         if (upcomingBlock) {
           nextEl.classList.remove('hidden');
-          nextEl.innerHTML = `<span class="text-meta">下一项 · ${minToHHMM(upcomingBlock.startMin)}：</span><span class="font-medium">${escapeHtml(upcomingBlock.title)}</span>`;
+          nextEl.innerHTML = `<span style="color:#8c7b66">下一项 · ${minToHHMM(upcomingBlock.startMin)}：</span><span class="font-medium">${escapeHtml(upcomingBlock.title)}</span>`;
         } else if (nextTodo) {
           nextEl.classList.remove('hidden');
-          nextEl.innerHTML = `<span class="text-meta">待排期下一项：</span><span class="font-medium">${escapeHtml(nextTodo.title)}</span>`;
+          nextEl.innerHTML = `<span style="color:#8c7b66">待排期：</span><span class="font-medium">${escapeHtml(nextTodo.title)}</span>`;
         } else if (total > 0) {
           nextEl.classList.remove('hidden');
-          nextEl.innerHTML = `<span class="font-medium">全部日程与待办已勾选完成</span>`;
+          nextEl.innerHTML = `<span class="font-medium">全部计划已勾选完成</span>`;
         } else {
           nextEl.classList.add('hidden');
           nextEl.textContent = '';
@@ -5089,11 +5346,22 @@
       renderTimelineStickers();
     }
 
+    function stickerHudClasses(x, y) {
+      return [
+        'sticker-hud',
+        y < 64 ? 'hud-bottom' : '',
+        x < 16 ? 'hud-left' : (x > 74 ? 'hud-right' : ''),
+      ].filter(Boolean).join(' ');
+    }
+
     function renderTimelineStickers() {
       const layer = document.getElementById('timeline-stickers');
       const day = getDayData(planDateKey, false);
+      const minY = TIMELINE_PAD_TOP + 6;
       layer.innerHTML = day.stickers.map(s => {
         const isSel = selectedStickerId === s.id;
+        const safeY = Math.max(minY, Number(s.y) || minY);
+        const safeX = Math.max(1, Math.min(88, Number(s.x) || 20));
         let inner = '';
         if (s.type === 'bakery') {
           const src = ASSETS[s.shape] || ASSETS.croissant;
@@ -5104,7 +5372,7 @@
           inner = `<div class="sticker-photo-box"><img src="${s.src}" alt="${escapeHtml(s.caption || '贴纸图片')}" />${s.caption ? `<div class="sticker-photo-cap">${escapeHtml(s.caption)}</div>` : ''}</div>`;
         }
         const hud = isSel ? `
-          <div class="sticker-hud" onpointerdown="event.stopPropagation()">
+          <div class="${stickerHudClasses(safeX, safeY)}" onpointerdown="event.stopPropagation()">
             <button type="button" onclick="transformSticker(event, '${escapeHtml(s.id)}', { dScale: -0.15 })" title="缩小">−</button>
             <button type="button" onclick="transformSticker(event, '${escapeHtml(s.id)}', { dScale: 0.15 })" title="放大">＋</button>
             <button type="button" onclick="transformSticker(event, '${escapeHtml(s.id)}', { dRotate: -8 })" title="左旋">↺</button>
@@ -5116,7 +5384,7 @@
         ` : '';
         return `
           <div class="canvas-sticker ${isSel ? 'selected' : ''}"
-            style="left:${s.x}%; top:${s.y}px; z-index:${s.z || 10}; transform:scale(${s.scale || 1}) rotate(${s.rotate || 0}deg);"
+            style="left:${safeX}%; top:${safeY}px; z-index:${s.z || 10}; transform:scale(${s.scale || 1}) rotate(${s.rotate || 0}deg);"
             onpointerdown="startStickerDrag(event, '${escapeHtml(s.id)}')">
             ${hud}
             ${inner}
@@ -5141,11 +5409,12 @@
       const el = [...layer.children].find(c => c.getAttribute('onpointerdown')?.includes(id));
       if (!el) return;
 
+      const minY = TIMELINE_PAD_TOP + 6;
       const rect = layer.getBoundingClientRect();
       const startX = e.clientX;
       const startY = e.clientY;
-      const origX = stk.x;
-      const origY = stk.y;
+      const origX = Math.max(1, Math.min(88, Number(stk.x) || 20));
+      const origY = Math.max(minY, Number(stk.y) || minY);
       let moved = false;
       el.classList.add('is-dragging');
 
@@ -5155,9 +5424,11 @@
         if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
         const pctDx = rect.width ? (dx / rect.width) * 100 : 0;
         stk.x = Math.max(1, Math.min(88, Number((origX + pctDx).toFixed(2))));
-        stk.y = Math.max(TIMELINE_PAD_TOP, Math.min(1110, Math.round(origY + dy)));
+        stk.y = Math.max(minY, Math.min(1110, Math.round(origY + dy)));
         el.style.left = `${stk.x}%`;
         el.style.top = `${stk.y}px`;
+        const hudEl = el.querySelector('.sticker-hud');
+        if (hudEl) hudEl.className = stickerHudClasses(stk.x, stk.y);
       };
       const onUp = () => {
         el.classList.remove('is-dragging');
