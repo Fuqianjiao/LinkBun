@@ -16,8 +16,8 @@ const KV_PLANNER_KEY = "linkbun:planner:v1";
 const KV_DIDA_TOKEN_KEY = "linkbun:dida:token";
 
 const MAX_PAYLOAD_BYTES = 512 * 1024; // 512 KB for bookmarks
-const MAX_PLANNER_BYTES = 1536 * 1024; // 1.5 MB for timeline + DIY stickers
-const MAX_SITE_BYTES = 2 * 1024 * 1024; // 2 MB for single-file HTML
+const MAX_PLANNER_BYTES = 1536 * 1024; // 1.5 MB for timeline + DIY stickers + room tickets
+const MAX_SITE_BYTES = 3 * 1024 * 1024; // 3 MB for single-file HTML with watercolor scenes
 const DIDA_MCP_ENDPOINT = "https://mcp.dida365.com";
 
 function corsHeaders(env, request) {
@@ -180,7 +180,173 @@ function sanitizePlannerPayload(raw) {
       }))
     : [];
 
-  return { days, localTasks };
+  let room = undefined;
+  if (raw.room && typeof raw.room === "object") {
+    const r = raw.room;
+    const validScenes = ["carnival", "farm", "rainynight", "atelier"];
+    const validAmb = ["off", "rain", "cafe", "fire", "chime"];
+    room = {
+      scene: validScenes.includes(r.scene) ? r.scene : "carnival",
+      brightness: Math.max(0.35, Math.min(1.15, Number(r.brightness) || 0.78)),
+      uiOpacity: Math.max(0.55, Math.min(1, Number(r.uiOpacity) || 0.9)),
+      ambient: validAmb.includes(r.ambient) ? r.ambient : "off",
+      ambientVol: Math.max(0, Math.min(1, Number(r.ambientVol ?? 0.38))),
+      notes: Array.isArray(r.notes)
+        ? r.notes.slice(0, 12).map((n) => ({
+            id: String(n.id || "").slice(0, 48),
+            text: String(n.text || "").slice(0, 120),
+            pin: ["blush", "matcha", "gold", "sky"].includes(n.pin) ? n.pin : "blush",
+            rotate: Math.max(-8, Math.min(8, Number(n.rotate) || 0)),
+          }))
+        : [],
+      tickets: Array.isArray(r.tickets)
+        ? r.tickets.slice(0, 240).map((tk) => ({
+            id: String(tk.id || "").slice(0, 64),
+            date: /^\d{4}-\d{2}-\d{2}$/.test(String(tk.date || "")) ? String(tk.date) : "",
+            time: String(tk.time || "").slice(0, 16),
+            minutes: Math.max(1, Math.min(600, Math.round(Number(tk.minutes) || 25))),
+            scene: validScenes.includes(tk.scene) ? tk.scene : "carnival",
+            sceneName: String(tk.sceneName || "游园会小舞台").slice(0, 24),
+            title: String(tk.title || "沉静专注时刻").slice(0, 60),
+            motif: String(tk.motif || "carnival").slice(0, 24),
+            patch: ["burgundy", "forest", "cocoa", "plum"].includes(tk.patch) ? tk.patch : "burgundy",
+            createdAt: Number(tk.createdAt) || Date.now(),
+          }))
+        : [],
+      podcasts: Array.isArray(r.podcasts)
+        ? r.podcasts.slice(0, 30).map((p) => ({
+            id: String(p.id || "").slice(0, 64),
+            url: String(p.url || "").slice(0, 300),
+            title: String(p.title || "").slice(0, 120),
+            podcastName: String(p.podcastName || "小宇宙播客").slice(0, 60),
+            cover: String(p.cover || "").slice(0, 400),
+            audioUrl: String(p.audioUrl || "").slice(0, 500),
+          }))
+        : [],
+      playlists: Array.isArray(r.playlists)
+        ? r.playlists.slice(0, 30).map((pl) => ({
+            id: String(pl.id || "").slice(0, 64),
+            name: String(pl.name || "网易云音乐").slice(0, 60),
+            type: ["0", "2", "1"].includes(String(pl.type)) ? String(pl.type) : "0",
+            neteaseId: String(pl.neteaseId || "").replace(/\D/g, "").slice(0, 20),
+            url: String(pl.url || "").slice(0, 300),
+          }))
+        : [],
+    };
+  }
+
+  return room ? { days, localTasks, room } : { days, localTasks };
+}
+
+function unescapeHtmlEntities(str) {
+  return String(str || "")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&#x27;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .trim();
+}
+
+function extractMetaContent(html, propName) {
+  const esc = propName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const r1 = new RegExp(`<meta[^>]+(?:property|name)=["']${esc}["'][^>]+content=["']([^"']+)["']`, "i");
+  const r2 = new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']${esc}["']`, "i");
+  const m = html.match(r1) || html.match(r2);
+  return m ? unescapeHtmlEntities(m[1]) : "";
+}
+
+async function resolveXiaoyuzhouEpisode(rawUrl) {
+  let u;
+  try {
+    u = new URL(String(rawUrl || "").trim());
+  } catch {
+    throw new Error("请输入有效的小宇宙单集链接");
+  }
+  const host = u.hostname.toLowerCase();
+  if (host !== "www.xiaoyuzhoufm.com" && host !== "xiaoyuzhoufm.com") {
+    throw new Error("仅支持小宇宙官网单集链接（xiaoyuzhoufm.com/episode/...）");
+  }
+  if (!/^\/episode\/[a-zA-Z0-9_-]+/.test(u.pathname)) {
+    throw new Error("请粘贴具体单集链接（包含 /episode/）");
+  }
+
+  const res = await fetch(u.href, {
+    method: "GET",
+    headers: {
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+      Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      "Accept-Language": "zh-CN,zh;q=0.9",
+    },
+    redirect: "follow",
+  });
+  if (!res.ok) {
+    throw new Error(`无法读取小宇宙页面（HTTP ${res.status}）`);
+  }
+  const html = await res.text();
+
+  let audioUrl = extractMetaContent(html, "og:audio");
+  let title = extractMetaContent(html, "og:title");
+  let cover = extractMetaContent(html, "og:image");
+  let podcastName = "";
+
+  // 备选 1: JSON-LD
+  if (!audioUrl || !title) {
+    const ldMatches = html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi);
+    for (const m of ldMatches) {
+      try {
+        const obj = JSON.parse(m[1].trim());
+        if (!audioUrl && obj?.associatedMedia?.contentUrl) audioUrl = String(obj.associatedMedia.contentUrl);
+        if (!title && obj?.name) title = String(obj.name);
+        if (!podcastName && obj?.partOfSeries?.name) podcastName = String(obj.partOfSeries.name);
+      } catch {}
+    }
+  }
+
+  // 备选 2: __NEXT_DATA__
+  const nextMatch = html.match(/<script[^>]+id=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i);
+  if (nextMatch) {
+    try {
+      const nd = JSON.parse(nextMatch[1]);
+      const ep = nd?.props?.pageProps?.episode || nd?.props?.pageProps?.data?.episode;
+      if (ep) {
+        if (!audioUrl) audioUrl = String(ep.media?.source?.url || ep.enclosure?.url || "");
+        if (!title && ep.title) title = String(ep.title);
+        if (!cover) cover = String(ep.image?.picUrl || ep.podcast?.image?.picUrl || "");
+        if (!podcastName && ep.podcast?.title) podcastName = String(ep.podcast.title);
+      }
+    } catch {}
+  }
+
+  // 备选 3: xyzcdn 直链正则兜底
+  if (!audioUrl) {
+    const cdnMatch = html.match(/https:\/\/media\.xyzcdn\.net\/[^"'\s<>]+\.(?:m4a|mp3)(?:\?[^"'\s<>]*)?/i);
+    if (cdnMatch) audioUrl = unescapeHtmlEntities(cdnMatch[0]);
+  }
+
+  if (!audioUrl || !/^https?:\/\//i.test(audioUrl)) {
+    throw new Error("未在该单集页面找到公开音频流（可能为付费/下架单集）");
+  }
+
+  // 清理 og:title 末尾的 " - 播客名 | 小宇宙"
+  if (!podcastName && title.includes(" - ")) {
+    const parts = title.split(" - ");
+    if (parts.length >= 2) {
+      podcastName = parts[parts.length - 1].replace(/\s*\|\s*小宇宙.*$/, "").trim();
+      title = parts.slice(0, -1).join(" - ").trim();
+    }
+  } else {
+    title = title.replace(/\s*\|\s*小宇宙.*$/, "").trim();
+  }
+
+  return {
+    url: u.href,
+    title: (title || "小宇宙单集").slice(0, 120),
+    podcastName: (podcastName || "小宇宙播客").slice(0, 60),
+    cover: /^https?:\/\//i.test(cover) ? cover.slice(0, 400) : "",
+    audioUrl: audioUrl.slice(0, 500),
+  };
 }
 
 /* ============ 滴答清单官方 Streamable HTTP MCP 客户端（对齐 DidaFloat 协议） ============ */
@@ -644,7 +810,18 @@ export default {
 
     // 公开健康检查（不暴露数据）
     if (url.pathname === "/health") {
-      return jsonResponse({ ok: true, service: "linkbun", version: 5, features: ["bookmarks", "planner", "dida-mcp"] }, 200, env, request);
+      return jsonResponse({ ok: true, service: "linkbun", version: 6, features: ["bookmarks", "planner", "dida-mcp", "room"] }, 200, env, request);
+    }
+
+    // 公开白名单只读代理：解析小宇宙单集公开音频元数据（仅限 xiaoyuzhoufm.com/episode/*）
+    if (url.pathname === "/api/audio/xiaoyuzhou" && request.method === "GET") {
+      const targetUrl = url.searchParams.get("url") || "";
+      try {
+        const ep = await resolveXiaoyuzhouEpisode(targetUrl);
+        return jsonResponse({ ok: true, ...ep }, 200, env, request);
+      } catch (err) {
+        return jsonResponse({ ok: false, error: err.message || "小宇宙单集解析失败" }, 400, env, request);
+      }
     }
 
     // 仅允许受保护的 API 路由
