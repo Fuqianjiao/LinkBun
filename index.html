@@ -11,16 +11,19 @@
       --panel: #faf3dc;
       --panel-dot: rgba(173, 148, 102, 0.34);
       --frame-bg: #f5f2ea;
-      --frame-border: #dfd3b6;
-      --frame-border-hover: #bba57a;
-      --ink: #56422e;
-      --ink-strong: #3f2f1f;
-      --ink-soft: rgba(86, 66, 46, 0.66);
-      --ink-faint: rgba(86, 66, 46, 0.28);
-      --card: rgba(245, 242, 234, 0.78);
-      --card-edge: rgba(160, 134, 96, 0.34);
-      --chip: rgba(114, 88, 56, 0.085);
-      --gold: #c69a57;
+      --frame-border: #d9caa8;
+      --frame-border-hover: #ad9261;
+      --ink: #4d3926;
+      --ink-strong: #342516;
+      --ink-meta: #5c4631;
+      --ink-soft: #664f38;
+      --ink-decor: rgba(86, 66, 46, 0.56);
+      --ink-faint: rgba(86, 66, 46, 0.30);
+      --card: rgba(245, 242, 234, 0.82);
+      --card-edge: rgba(160, 134, 96, 0.36);
+      --chip: rgba(114, 88, 56, 0.09);
+      --gold: #b88435;
+      --focus-ring: #3f2b18;
 
       --script: "Snell Roundhand", "Didot", "Brush Script MT", Georgia, serif;
       --serif: "Didot", "Baskerville", Georgia, "Songti SC", "STSong", serif;
@@ -42,50 +45,71 @@
       --panel-mask-size: auto, auto, 4000px 3000px;
     }
 
-    /* 四款手账卡纸皮肤（默认：参考图同款奶油点阵黄纸） */
+    /* 四款手账卡纸皮肤（全主题功能辅助色均满足 WCAG AA >= 4.5:1） */
     body[data-card="cream"] {
       --panel: #faf3dc;
-      --panel-dot: rgba(173, 148, 102, 0.36);
+      --panel-dot: rgba(173, 148, 102, 0.34);
       --frame-bg: #f5f2ea;
-      --frame-border: #dfd2b5;
-      --frame-border-hover: #b89d6d;
-      --ink: #56422e;
-      --ink-strong: #3e2e1e;
-      --ink-soft: rgba(86, 66, 46, 0.66);
-      --ink-faint: rgba(86, 66, 46, 0.26);
+      --frame-border: #d9caa8;
+      --frame-border-hover: #ad9261;
+      --ink: #4d3926;
+      --ink-strong: #342516;
+      --ink-meta: #5c4631;
+      --ink-soft: #664f38;
+      --ink-decor: rgba(86, 66, 46, 0.56);
+      --ink-faint: rgba(86, 66, 46, 0.30);
+      --focus-ring: #3f2b18;
     }
     body[data-card="pink"] {
       --panel: #f1ced3;
-      --panel-dot: rgba(148, 92, 102, 0.22);
-      --frame-bg: #f7f3ee;
-      --frame-border: rgba(154, 102, 110, 0.34);
-      --frame-border-hover: rgba(118, 66, 76, 0.56);
-      --ink: #4a3536;
-      --ink-strong: #312122;
-      --ink-soft: rgba(74, 53, 54, 0.65);
-      --ink-faint: rgba(74, 53, 54, 0.24);
+      --panel-dot: rgba(138, 82, 92, 0.22);
+      --frame-bg: #f8f4f0;
+      --frame-border: rgba(138, 84, 94, 0.38);
+      --frame-border-hover: rgba(102, 54, 64, 0.62);
+      --ink: #43282c;
+      --ink-strong: #2c181b;
+      --ink-meta: #4e3136;
+      --ink-soft: #593a3f;
+      --ink-decor: rgba(67, 40, 44, 0.62);
+      --ink-faint: rgba(67, 40, 44, 0.30);
+      --focus-ring: #381e22;
     }
     body[data-card="oat"] {
       --panel: #ece2d3;
-      --panel-dot: rgba(132, 108, 82, 0.25);
+      --panel-dot: rgba(126, 102, 76, 0.25);
       --frame-bg: #f6f3ec;
-      --frame-border: #d5c7b2;
-      --frame-border-hover: #a58f73;
-      --ink: #4c3d30;
-      --ink-strong: #33271d;
-      --ink-soft: rgba(76, 61, 48, 0.66);
-      --ink-faint: rgba(76, 61, 48, 0.25);
+      --frame-border: #cfc0a9;
+      --frame-border-hover: #998165;
+      --ink: #443528;
+      --ink-strong: #2d2117;
+      --ink-meta: #524031;
+      --ink-soft: #5e4b3a;
+      --ink-decor: rgba(68, 53, 40, 0.58);
+      --ink-faint: rgba(68, 53, 40, 0.28);
+      --focus-ring: #38291d;
     }
     body[data-card="blue"] {
       --panel: #dce9ed;
-      --panel-dot: rgba(94, 118, 130, 0.24);
-      --frame-bg: #f5f3ed;
-      --frame-border: rgba(116, 136, 146, 0.34);
-      --frame-border-hover: rgba(76, 98, 110, 0.55);
-      --ink: #35454e;
-      --ink-strong: #233038;
-      --ink-soft: rgba(53, 69, 78, 0.66);
-      --ink-faint: rgba(53, 69, 78, 0.24);
+      --panel-dot: rgba(86, 110, 122, 0.24);
+      --frame-bg: #f5f4ef;
+      --frame-border: rgba(98, 120, 132, 0.38);
+      --frame-border-hover: rgba(62, 86, 98, 0.60);
+      --ink: #2b3d47;
+      --ink-strong: #1b2830;
+      --ink-meta: #354954;
+      --ink-soft: #3f5561;
+      --ink-decor: rgba(43, 61, 71, 0.58);
+      --ink-faint: rgba(43, 61, 71, 0.28);
+      --focus-ring: #1e2e37;
+    }
+
+    /* 键盘可达性统一可见焦点环 */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
     }
 
     * { box-sizing: border-box; }
@@ -221,7 +245,7 @@
       font-family: var(--serif);
       font-size: 11px;
       letter-spacing: 0.22em;
-      color: var(--ink-soft);
+      color: var(--ink-decor);
       margin-top: 5px;
     }
 
@@ -233,7 +257,7 @@
       width: 100%;
       padding: 8px 10px;
       border-radius: 10px;
-      color: var(--ink-soft);
+      color: var(--ink);
       background: transparent;
       border: 1px solid transparent;
       font-size: 13px;
@@ -243,7 +267,7 @@
     }
     .nav-btn:hover { background: var(--chip); color: var(--ink-strong); }
     .nav-btn.active {
-      background: rgba(245, 242, 234, 0.72);
+      background: rgba(248, 245, 238, 0.84);
       color: var(--ink-strong);
       font-weight: 600;
       border: 1px solid var(--frame-border);
@@ -251,16 +275,20 @@
     .nav-btn .cnt {
       margin-left: auto;
       font-family: var(--serif);
-      font-size: 12px;
-      color: var(--ink-soft);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-meta);
+      min-width: 16px;
+      text-align: right;
     }
 
     .menu-divider { border-top: 1px dashed var(--ink-faint); margin: 9px 0; }
     .menu-label {
       font-family: var(--serif);
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      color: var(--ink-soft);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--ink-meta);
       padding: 2px 10px 5px;
     }
 
@@ -337,24 +365,70 @@
       align-items: baseline;
       gap: 10px;
     }
-    .journal-date-title .chevron {
-      font-size: 16px;
-      color: var(--ink-faint);
-      user-select: none;
-    }
     .journal-date-title .count-badge {
       font-size: 14px;
-      color: var(--ink-soft);
-      font-weight: 400;
+      color: var(--ink-meta);
+      font-weight: 500;
       letter-spacing: 0.08em;
     }
+    .journal-slogan {
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      color: var(--ink-meta);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .journal-slogan .decor-en {
+      font-family: var(--serif);
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      color: var(--ink-decor);
+    }
+    .text-meta { color: var(--ink-meta); }
+    .text-decor { color: var(--ink-decor); }
 
-    /* ============ 水彩面包机烘焙舞台 ============ */
+    /* ============ 水彩面包机烘焙舞台（支持平滑折叠/展开） ============ */
     .workshop-frame {
       background: var(--frame-bg);
       border: 1.5px solid var(--frame-border);
       border-radius: 10px;
       box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.45), 0 4px 16px rgba(96, 72, 44, 0.05);
+      transition: padding 0.28s ease;
+    }
+    .workshop-frame.is-collapsed {
+      padding: 12px 18px !important;
+    }
+    .workshop-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .workshop-collapsed-thumb {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .workshop-body-collapse {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 14px;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, margin-top 0.34s ease;
+    }
+    .workshop-body-collapse > .workshop-body-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .workshop-frame.is-collapsed .workshop-body-collapse {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      pointer-events: none;
     }
 
     .toaster-art-stage {
@@ -572,7 +646,8 @@
       left: 11px;
       font-family: "Songti SC", "Didot", Georgia, serif;
       font-size: 13px;
-      color: var(--ink-soft);
+      font-weight: 500;
+      color: var(--ink-meta);
       display: flex;
       align-items: center;
       gap: 4px;
@@ -594,19 +669,21 @@
       object-fit: contain;
       transition: transform 0.32s cubic-bezier(0.22, 1.25, 0.36, 1);
     }
-    .catalog-card:hover .card-art-img {
+    .catalog-card:hover .card-art-img,
+    .catalog-card:focus-visible .card-art-img {
       transform: translateY(-3px) scale(1.06);
     }
 
-    /* 底部杂志风极细英文副标 + 温柔中文名 */
+    /* 底部杂志风英文副标 + 温柔中文名 + 可读域名 */
     .card-editorial-title {
       font-family: var(--serif);
-      font-size: 10px;
-      letter-spacing: 0.14em;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--ink-soft);
+      color: var(--ink-meta);
       text-align: center;
-      line-height: 1.35;
+      line-height: 1.38;
       max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -625,8 +702,8 @@
     }
     .card-site-host {
       font-family: var(--serif);
-      font-size: 11px;
-      color: var(--ink-soft);
+      font-size: 12px;
+      color: var(--ink-meta);
       margin-top: 2px;
       display: inline-flex;
       align-items: center;
@@ -634,7 +711,7 @@
       max-width: 100%;
     }
 
-    /* 卡片右上角悬浮微操作 */
+    /* 卡片右上角悬浮微操作（桌面悬停/键盘聚焦可见，触屏及窄屏常显） */
     .card-actions {
       position: absolute;
       top: 8px;
@@ -647,21 +724,55 @@
       z-index: 5;
     }
     .catalog-card:hover .card-actions,
-    .catalog-card:focus-within .card-actions { opacity: 1; }
+    .catalog-card:focus-within .card-actions,
+    .catalog-card:focus-visible .card-actions { opacity: 1; }
     .mini-icon-btn {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 6px;
-      background: rgba(250, 243, 220, 0.92);
+      background: rgba(252, 249, 240, 0.96);
       border: 1px solid var(--frame-border);
-      color: var(--ink);
+      color: var(--ink-strong);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s;
     }
     .mini-icon-btn:hover { background: #fff; border-color: var(--frame-border-hover); }
+    .mini-icon-btn:active { transform: scale(0.95); }
+
+    /* 搜索框内置清除按钮 */
+    .search-clear-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-meta);
+      font-size: 15px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .search-clear-btn:hover {
+      background: var(--chip);
+      color: var(--ink-strong);
+    }
+    .search-clear-btn.hidden { display: none; }
+
+    /* 触屏设备常显卡片操作入口，避免依赖悬停 */
+    @media (hover: none), (pointer: coarse) {
+      .card-actions { opacity: 1; }
+      .mini-icon-btn { width: 28px; height: 28px; }
+    }
 
     /* 火候滤镜（自然融入水彩笔触） */
     .roast-1 { filter: brightness(1.04) saturate(0.88); }
@@ -846,8 +957,13 @@
 
     @media (max-width: 880px) {
       :root { --pad: 8px; --pad-v: 8px; --panel-mask-img: none; }
+      body { overflow: auto; }
+      .stage { position: relative; inset: auto; min-height: 100vh; }
+      .panel-wrap { height: auto; min-height: calc(100vh - 16px); }
       .bloom-cutout, .bloom-slot, .perf { display: none; }
       .panel {
+        height: auto;
+        min-height: calc(100vh - 16px);
         flex-direction: column;
         clip-path: polygon(
           16px 0, calc(100% - 16px) 0,
@@ -859,12 +975,588 @@
       .menu {
         width: 100%;
         flex: 0 0 auto;
-        padding: 12px 16px;
+        padding: 12px 14px;
         border-bottom: 1px dashed var(--ink-faint);
-        max-height: 32vh;
+        max-height: none;
+        overflow: visible;
+        gap: 6px;
       }
-      .brand { margin: 0 0 8px; text-align: left; display: flex; align-items: baseline; gap: 10px; }
-      .content { padding: 18px 16px 26px; }
+      .brand { margin: 0 0 4px; text-align: left; display: flex; align-items: baseline; gap: 10px; }
+      .brand .script { font-size: 22px; }
+      .menu > .nav { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+      .menu > .nav .nav-btn { width: auto; flex: 1 1 auto; padding: 6px 10px; font-size: 12.5px; }
+      .menu-divider { margin: 4px 0; }
+      .menu-label { padding: 0 4px 2px; font-size: 11px; }
+      #category-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      #category-nav .nav-btn {
+        width: auto;
+        padding: 5px 9px;
+        font-size: 12px;
+        gap: 5px;
+        background: rgba(248, 245, 238, 0.45);
+        border: 1px solid var(--frame-border);
+      }
+      #category-nav .nav-btn .cnt { margin-left: 2px; min-width: auto; }
+      .menu > .flex-1 { display: none; }
+      .content { padding: 16px 14px 28px; overflow: visible; }
+      .journal-date-title { font-size: 21px; }
+      .card-actions { opacity: 1; }
+      .mini-icon-btn { width: 28px; height: 28px; }
+    }
+
+    @media (max-width: 520px) {
+      .catalog-card {
+        min-height: 214px;
+        padding: 36px 8px 12px;
+      }
+      .card-art-wrap {
+        height: 102px;
+        margin-top: 2px;
+      }
+      .card-art-img {
+        width: 96px;
+        height: 96px;
+      }
+      .card-site-host span { max-width: 112px; }
+      #shape-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .workshop-frame.is-collapsed { padding: 10px 12px !important; }
+    }
+
+    /* ============ 计划面板：Atelier Hour × Muse 时间轴与 DIY 贴纸画布 ============ */
+    .plan-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(160, 134, 96, 0.25);
+    }
+    .plan-script-title {
+      font-family: "Snell Roundhand", "Brush Script MT", "Didot", Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--ink-strong);
+    }
+    .plan-date-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--frame-bg);
+      border: 1px solid var(--frame-border);
+      border-radius: 999px;
+      padding: 4px 8px;
+    }
+    .plan-date-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-strong);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      transition: background 0.16s;
+    }
+    .plan-date-btn:hover { background: var(--chip); }
+    .plan-date-label {
+      font-family: "Songti SC", "STSong", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-strong);
+      padding: 0 4px;
+      white-space: nowrap;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 318px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1040px) {
+      .plan-grid { grid-template-columns: 1fr; }
+    }
+
+    /* DIY 贴纸抽屉 */
+    .sticker-drawer {
+      background: var(--frame-bg);
+      border: 1.5px solid var(--frame-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.45);
+    }
+    .sticker-bakery-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 6px;
+      max-height: 156px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .sticker-pick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 3px;
+      border-radius: 8px;
+      border: 1px solid var(--frame-border);
+      background: rgba(255, 253, 248, 0.72);
+      cursor: pointer;
+      font-size: 10.5px;
+      color: var(--ink-meta);
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .sticker-pick-btn:hover {
+      transform: translateY(-2px);
+      background: #fffdf8;
+      border-color: var(--frame-border-hover);
+      color: var(--ink-strong);
+    }
+    .sticker-pick-btn img { width: 36px; height: 36px; object-fit: contain; pointer-events: none; }
+
+    /* 苹果日历 × Muse 时间轴舞台 */
+    .timeline-card {
+      background: var(--frame-bg);
+      border: 1.5px solid var(--frame-border);
+      border-radius: 10px;
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.48), 0 4px 16px rgba(96, 72, 44, 0.05);
+      overflow: hidden;
+    }
+    .timeline-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 14px;
+      border-bottom: 1px dashed var(--ink-faint);
+      background: rgba(255, 253, 248, 0.55);
+    }
+    .timeline-scroll {
+      position: relative;
+      height: 640px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background-color: #fdfbf6;
+      background-image: radial-gradient(rgba(166, 140, 98, 0.16) 1px, transparent 1.1px);
+      background-size: 20px 20px;
+    }
+    .timeline-scroll::-webkit-scrollbar { width: 6px; }
+    .timeline-scroll::-webkit-scrollbar-thumb { background: var(--ink-faint); border-radius: 3px; }
+    .timeline-canvas {
+      position: relative;
+      height: 1152px; /* 18 小时 (06:00-24:00) × 64px */
+      width: 100%;
+      user-select: none;
+    }
+    .timeline-hour-row {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 64px;
+      display: flex;
+      align-items: flex-start;
+      pointer-events: auto;
+    }
+    .timeline-hour-label {
+      width: 54px;
+      flex: 0 0 54px;
+      text-align: right;
+      padding-right: 10px;
+      font-family: var(--serif);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-meta);
+      transform: translateY(-7px);
+      pointer-events: none;
+    }
+    .timeline-hour-line {
+      flex: 1;
+      height: 100%;
+      border-top: 1px solid rgba(154, 128, 92, 0.22);
+      position: relative;
+    }
+    .timeline-hour-line::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      border-top: 1px dashed rgba(154, 128, 92, 0.11);
+      pointer-events: none;
+    }
+    .timeline-canvas.drag-target-active .timeline-hour-line {
+      background: rgba(198, 154, 87, 0.04);
+    }
+
+    /* 实时当前时刻红金指针线 */
+    .timeline-now-line {
+      position: absolute;
+      left: 48px;
+      right: 8px;
+      height: 2px;
+      background: #c86d54;
+      z-index: 18;
+      pointer-events: none;
+    }
+    .timeline-now-line::before {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: -3.5px;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #c86d54;
+    }
+
+    /* 拖入待办时的吸附预览框 */
+    .timeline-drop-ghost {
+      position: absolute;
+      left: 60px;
+      right: 14px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--gold);
+      background: rgba(250, 236, 198, 0.62);
+      color: var(--ink-strong);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      z-index: 25;
+      pointer-events: none;
+      display: none;
+    }
+
+    /* 日程时间块（Muse 柔粉/奶油卡片 + 左侧色条） */
+    .timeline-blocks-layer {
+      position: absolute;
+      left: 60px;
+      right: 12px;
+      top: 0;
+      bottom: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .time-block {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-radius: 10px;
+      padding: 6px 10px 8px 13px;
+      pointer-events: auto;
+      cursor: grab;
+      box-shadow: 0 2px 8px rgba(86, 66, 46, 0.08);
+      border: 1px solid rgba(120, 92, 58, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 2px;
+      overflow: hidden;
+      transition: box-shadow 0.16s ease, opacity 0.16s ease;
+    }
+    .time-block::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 6px;
+      bottom: 6px;
+      width: 3.5px;
+      border-radius: 99px;
+      background: var(--block-accent, #c97f8d);
+    }
+    .time-block:hover { box-shadow: 0 6px 16px rgba(86, 66, 46, 0.14); z-index: 16; }
+    .time-block.is-dragging { cursor: grabbing; opacity: 0.92; box-shadow: 0 12px 24px rgba(86, 66, 46, 0.22); z-index: 40; }
+    .time-block.is-done { opacity: 0.68; }
+    .time-block.is-done .tb-title { text-decoration: line-through; }
+
+    .tb-tone-blush    { background: rgba(247, 223, 229, 0.92); --block-accent: #c77b8b; }
+    .tb-tone-butter   { background: rgba(251, 238, 198, 0.92); --block-accent: #c69141; }
+    .tb-tone-matcha   { background: rgba(224, 237, 217, 0.92); --block-accent: #6c9660; }
+    .tb-tone-sky      { background: rgba(219, 235, 242, 0.92); --block-accent: #5b8da3; }
+    .tb-tone-lavender { background: rgba(235, 226, 245, 0.92); --block-accent: #8a73ad; }
+
+    .tb-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .tb-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-strong);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .tb-time {
+      font-family: var(--serif);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-meta);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tb-dida-badge {
+      font-family: var(--zh);
+      font-size: 10px;
+      padding: 0 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(110, 84, 54, 0.22);
+      color: var(--ink-strong);
+    }
+    .tb-tools {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .time-block:hover .tb-tools,
+    .time-block:focus-within .tb-tools { opacity: 1; }
+    .tb-tool-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      border: 1px solid rgba(110, 84, 54, 0.22);
+      background: rgba(255, 253, 248, 0.92);
+      color: var(--ink-strong);
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .tb-tool-btn:hover { background: #fff; }
+    .tb-resize-handle {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 0;
+      height: 8px;
+      cursor: ns-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tb-resize-handle::after {
+      content: "";
+      width: 28px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: rgba(86, 66, 46, 0.24);
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .time-block:hover .tb-resize-handle::after { opacity: 1; }
+
+    /* DIY 自由贴纸层（覆盖在时间轴上，可自由拖拽/缩放/旋转） */
+    .timeline-stickers-layer {
+      position: absolute;
+      left: 56px;
+      right: 8px;
+      top: 0;
+      bottom: 0;
+      pointer-events: none;
+      z-index: 22;
+    }
+    .canvas-sticker {
+      position: absolute;
+      pointer-events: auto;
+      cursor: grab;
+      transform-origin: center center;
+      touch-action: none;
+    }
+    .canvas-sticker.selected {
+      outline: 1.5px dashed var(--gold);
+      outline-offset: 4px;
+      border-radius: 10px;
+    }
+    .canvas-sticker.is-dragging { cursor: grabbing; }
+    .sticker-bakery-img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 10px rgba(78, 56, 32, 0.16));
+      pointer-events: none;
+      display: block;
+    }
+    .sticker-photo-box {
+      width: 136px;
+      border-radius: 12px;
+      background: #fffdf8;
+      padding: 5px;
+      border: 1px solid rgba(140, 114, 78, 0.28);
+      box-shadow: 0 8px 20px rgba(78, 56, 32, 0.14);
+      pointer-events: none;
+    }
+    .sticker-photo-box img {
+      width: 100%;
+      height: auto;
+      max-height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+    .sticker-photo-cap {
+      font-size: 10.5px;
+      color: var(--ink-meta);
+      text-align: center;
+      padding-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sticker-note-box {
+      max-width: 210px;
+      min-width: 92px;
+      padding: 8px 12px;
+      color: var(--ink-strong);
+      font-size: 12.5px;
+      line-height: 1.45;
+      word-break: break-word;
+      white-space: pre-wrap;
+      box-shadow: 0 6px 16px rgba(78, 56, 32, 0.13);
+      pointer-events: none;
+    }
+    .sn-style-ribbon { border-radius: 12px; font-size: 15px; font-weight: 700; padding: 6px 14px; border: 1.5px solid rgba(110, 82, 46, 0.2); }
+    .sn-style-bubble { border-radius: 16px 16px 16px 4px; border: 1px solid rgba(110, 82, 46, 0.18); }
+    .sn-style-card   { border-radius: 10px; border: 1px solid rgba(110, 82, 46, 0.22); }
+    .sn-style-stamp  { border-radius: 999px; padding: 5px 14px; border: 1.5px dashed rgba(110, 82, 46, 0.42); font-family: var(--serif); font-weight: 600; text-align: center; }
+
+    .sn-tone-butter { background: #fbe9a9; }
+    .sn-tone-blush  { background: #f8dce2; }
+    .sn-tone-matcha { background: #e1eed7; }
+    .sn-tone-sky    { background: #d9ecf3; }
+    .sn-tone-cream  { background: #fffdf8; }
+
+    .sticker-hud {
+      position: absolute;
+      left: 50%;
+      top: -36px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 5px;
+      border-radius: 999px;
+      background: var(--ink-strong);
+      color: var(--frame-bg);
+      box-shadow: 0 6px 16px rgba(48, 34, 20, 0.25);
+      white-space: nowrap;
+      z-index: 60;
+    }
+    .sticker-hud button {
+      border: 0;
+      background: transparent;
+      color: var(--frame-bg);
+      font-size: 11px;
+      padding: 2px 5px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+    .sticker-hud button:hover { background: rgba(255, 255, 255, 0.18); }
+
+    /* Atelier Hour 风右侧待办池 & 完成度圆环 */
+    .plan-side-card {
+      background: var(--frame-bg);
+      border: 1.5px solid var(--frame-border);
+      border-radius: 10px;
+      padding: 14px 15px;
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.45);
+    }
+    .plan-todo-list {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 350px;
+      overflow-y: auto;
+    }
+    .plan-todo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 9px;
+      background: rgba(255, 253, 248, 0.80);
+      border: 1px solid var(--frame-border);
+      cursor: grab;
+      transition: background 0.16s, border-color 0.16s, transform 0.15s;
+    }
+    .plan-todo-item:hover { background: #fffdf8; border-color: var(--frame-border-hover); }
+    .plan-todo-item.is-done { opacity: 0.65; }
+    .plan-todo-item.is-done .todo-title { text-decoration: line-through; color: var(--ink-meta); }
+    .plan-check {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      margin-top: 1px;
+      border-radius: 5px;
+      border: 1.5px solid var(--ink-meta);
+      background: #fffdf8;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 11px;
+      transition: all 0.15s;
+    }
+    .plan-check.checked {
+      background: var(--ink-strong);
+      border-color: var(--ink-strong);
+      color: var(--frame-bg);
+    }
+    .todo-actions {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .plan-todo-item:hover .todo-actions,
+    .plan-todo-item:focus-within .todo-actions { opacity: 1; }
+
+    /* Atelier Hour 完成度圆环 */
+    .plan-ring-wrap {
+      position: relative;
+      width: 126px;
+      height: 126px;
+      margin: 10px auto 6px;
+    }
+    .plan-ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .plan-ring-bg { fill: none; stroke: rgba(138, 110, 74, 0.18); stroke-width: 9; }
+    .plan-ring-fg { fill: none; stroke: var(--ink-strong); stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .plan-ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .plan-ring-center b { font-family: var(--serif); font-size: 24px; color: var(--ink-strong); line-height: 1.1; }
+    .plan-ring-center small { font-size: 11px; color: var(--ink-meta); margin-top: 2px; }
+
+    @media (hover: none), (pointer: coarse), (max-width: 880px) {
+      .tb-tools, .todo-actions { opacity: 1; }
+      .timeline-scroll { height: 540px; }
     }
   </style>
 </head>
@@ -903,6 +1595,11 @@
               <svg class="w-4 h-4 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
               <span>烘焙图鉴画册</span>
             </button>
+            <button class="nav-btn" id="nav-plan" onclick="switchView('plan')">
+              <svg class="w-4 h-4 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+              <span>计划面板</span>
+              <span class="cnt" id="cnt-plan">0</span>
+            </button>
           </nav>
 
           <div class="menu-divider"></div>
@@ -913,44 +1610,44 @@
 
           <!-- 底部云端同步、换纸与备份 -->
           <div class="space-y-1.5 pt-2">
-            <button class="nav-btn" onclick="openSyncModal()" title="配置 Cloudflare Workers + KV 云端同步">
-              <svg class="w-4 h-4 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+            <button type="button" class="nav-btn" onclick="openSyncModal()" title="配置 Cloudflare Workers + KV 云端同步" aria-label="云端同步设置">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
               <span>云端同步</span>
-              <span class="ml-auto inline-flex items-center gap-1.5 text-[11px] opacity-80">
+              <span class="ml-auto inline-flex items-center gap-1.5 text-[11.5px] font-medium text-meta">
                 <span id="sync-dot" class="sync-dot"></span>
                 <span id="sync-mini-label">本地</span>
               </span>
             </button>
 
-            <button class="nav-btn" onclick="toggleSkinPanel()">
-              <svg class="w-4 h-4 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-5-4.5-8.6-10-8.6z"/><circle cx="13.5" cy="6.5" r=".7" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".7" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".7" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".7" fill="currentColor"/></svg>
+            <button type="button" class="nav-btn" onclick="toggleSkinPanel()" aria-expanded="false" id="skin-toggle-btn" title="切换手账纸张与织物外衬" aria-label="换张手账纸">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-5-4.5-8.6-10-8.6z"/><circle cx="13.5" cy="6.5" r=".7" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".7" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".7" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".7" fill="currentColor"/></svg>
               <span>换张手账纸</span>
-              <svg id="skin-arrow" class="w-3.5 h-3.5 ml-auto opacity-60 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+              <svg id="skin-arrow" class="w-3.5 h-3.5 ml-auto text-meta transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
             </button>
 
             <div id="skin-panel" class="skinpanel hidden space-y-2.5 px-1 pb-1">
               <div>
-                <div class="text-xs opacity-65 mb-1.5">纸面色调</div>
+                <div class="text-xs font-medium text-meta mb-1.5">纸面色调</div>
                 <div class="skin-grid" id="card-swatches"></div>
               </div>
               <div>
-                <div class="text-xs opacity-65 mb-1.5">织物外衬</div>
+                <div class="text-xs font-medium text-meta mb-1.5">织物外衬</div>
                 <div class="skin-grid" id="bg-swatches"></div>
               </div>
             </div>
 
             <div class="flex items-center gap-1.5 pt-1">
-              <button class="btn-soft flex-1 flex items-center justify-center gap-1.5" onclick="toggleSound()" title="开关烘焙出炉提示音">
+              <button type="button" class="btn-soft flex-1 flex items-center justify-center gap-1.5" onclick="toggleSound()" title="开关烘焙出炉提示音" aria-label="开关烘焙出炉提示音">
                 <span id="sound-icon-slot"></span>
                 <span id="sound-label">叮一声：开</span>
               </button>
-              <button class="btn-soft px-2.5 flex items-center justify-center" onclick="exportData()" title="导出 JSON 备份">
+              <button type="button" class="btn-soft px-2.5 flex items-center justify-center" onclick="exportData()" title="导出 JSON 备份" aria-label="导出 JSON 备份">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               </button>
-              <label class="btn-soft px-2.5 flex items-center justify-center cursor-pointer" title="导入 JSON 备份">
+              <button type="button" class="btn-soft px-2.5 flex items-center justify-center" onclick="document.getElementById('import-file-input').click()" title="导入 JSON 备份" aria-label="导入 JSON 备份">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                <input type="file" accept="application/json" class="hidden" onchange="importData(event)" />
-              </label>
+              </button>
+              <input id="import-file-input" type="file" accept="application/json" class="hidden" onchange="importData(event)" aria-label="选择要导入的 JSON 备份文件" />
             </div>
           </div>
         </aside>
@@ -962,160 +1659,323 @@
         <main class="content">
           <div class="content-inner space-y-6">
 
-            <!-- 参考图同款手账页头：< 2026 年 12 月 · N 枚 > -->
-            <header class="journal-header">
+            <!-- 手账页头：月份 + 计数（去除无功能假箭头，提升中文口号对比度） -->
+            <header id="journal-header" class="journal-header">
               <div class="journal-date-title">
-                <span class="chevron">&lsaquo;</span>
                 <span id="journal-ym">2026 年 12 月</span>
                 <span class="count-badge" id="journal-count">6 枚面包</span>
-                <span class="chevron">&rsaquo;</span>
               </div>
-              <div class="text-xs opacity-65 tracking-wider" style="font-family:var(--serif)">
-                ONE URL, ONE WATERCOLOR BAKE · 点击画框直达网站
+              <div class="journal-slogan">
+                <span class="decor-en">ONE URL, ONE WATERCOLOR BAKE</span>
+                <span aria-hidden="true">·</span>
+                <span>点击画框直达网站</span>
               </div>
             </header>
 
-            <!-- ============ 区块一：水彩复古面包机烘焙工坊 ============ -->
+            <!-- ============ 区块一：水彩复古面包机烘焙工坊（支持平滑折叠并记忆状态） ============ -->
             <section id="workshop-section" class="workshop-frame p-5 sm:p-6">
-              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-
-                <!-- 左：水彩手绘复古面包机舞台 -->
-                <div class="lg:col-span-5 flex flex-col items-center">
-                  <div id="toaster-stage" class="toaster-art-stage state-idle">
-
-                    <!-- 柔和手绘水彩热气 -->
-                    <svg class="editorial-steam" viewBox="0 0 160 72" fill="none">
-                      <path class="w1" d="M52 62 Q44 46 54 32 Q62 20 52 8" stroke="#9e8260" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" />
-                      <path class="w2" d="M80 58 Q72 42 82 28 Q90 16 80 4" stroke="#9e8260" stroke-opacity="0.5" stroke-width="2.2" stroke-linecap="round" />
-                      <path class="w3" d="M108 63 Q100 47 110 33 Q118 21 108 9" stroke="#9e8260" stroke-opacity="0.52" stroke-width="1.9" stroke-linecap="round" />
-                    </svg>
-
-                    <!-- 出炉暖金星点 -->
-                    <svg class="editorial-sparkles" viewBox="0 0 180 80" fill="none">
-                      <g stroke="#c69a57" stroke-width="1.6" stroke-linecap="round">
-                        <path d="M36 48 L28 40 M46 30 L42 20 M144 46 L152 38 M134 28 L138 18" />
-                        <path d="M90 16 L90 6 M85 11 L95 11" />
-                      </g>
-                    </svg>
-
-                    <!-- 烤槽内滑动的透明水彩面包（底边精准裁齐在烤槽后沿） -->
-                    <div class="toaster-slot-window">
-                      <img id="baking-bread-img" class="baking-bread-img" alt="待烘焙水彩面包" />
-                    </div>
-
-                    <!-- 炉丝暖橘水彩晕染光 -->
-                    <div class="watercolor-glow"></div>
-
-                    <!-- 水彩复古面包机主体 -->
-                    <div class="toaster-front-wrap">
-                      <img id="toaster-front-img" class="toaster-front-img" alt="水彩复古面包机" />
-                      <button type="button" class="lever-hotspot" onclick="handleBakeTrigger()" title="点一下水彩烤杆开始烘焙"></button>
-                      <button type="button" class="dial-hotspot" onclick="cycleRoastLevel()" title="点一下旋钮切换烘焙火候"></button>
-                    </div>
-                  </div>
-
-                  <!-- 状态与火候控制 -->
-                  <div class="w-full max-w-[260px] text-center space-y-2 -mt-1">
-                    <div id="toaster-status" class="text-xs opacity-75 tracking-wide">
-                      就绪 · 输入网址或轻点烤杆开烤
-                    </div>
-                    <div class="w-full h-1 rounded-full overflow-hidden" style="background:rgba(138,110,74,0.16)">
-                      <div id="bake-progress" class="h-full rounded-full transition-all duration-150" style="width:0%; background:var(--gold)"></div>
-                    </div>
-                    <div class="flex items-center justify-center gap-1.5 pt-0.5">
-                      <button type="button" onclick="setRoastLevel(1)" id="roast-btn-1" class="btn-soft text-xs py-1 px-2.5">浅烤</button>
-                      <button type="button" onclick="setRoastLevel(2)" id="roast-btn-2" class="btn-soft text-xs py-1 px-2.5">金黄</button>
-                      <button type="button" onclick="setRoastLevel(3)" id="roast-btn-3" class="btn-soft text-xs py-1 px-2.5">焦香</button>
-                    </div>
+              <!-- 常驻顶部操作栏：展开时可收起，折叠时显示「烤一枚新面包」入口 -->
+              <div class="workshop-bar">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <img id="workshop-mini-thumb" class="workshop-collapsed-thumb hidden" alt="" aria-hidden="true" />
+                  <div class="min-w-0">
+                    <span class="text-[11px] tracking-[0.14em] text-meta block" style="font-family:var(--serif)" id="form-mode-kicker">NEW ENTRY · 新烘焙记录</span>
+                    <h2 class="text-base font-semibold mt-0.5 truncate" style="color:var(--ink-strong)" id="form-mode-title">把一个网址烤成水彩面包</h2>
                   </div>
                 </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button id="cancel-edit-btn" type="button" onclick="cancelEdit()" class="btn-soft hidden text-xs">
+                    取消编辑
+                  </button>
+                  <button id="workshop-toggle-btn" type="button" onclick="toggleWorkshopCollapsed(true)"
+                    class="btn-soft flex items-center gap-1.5 text-xs"
+                    aria-expanded="true" aria-controls="workshop-body" title="收起或展开水彩面包机">
+                    <span id="workshop-toggle-icon" class="inline-flex items-center"></span>
+                    <span id="workshop-toggle-label">收起面包机</span>
+                  </button>
+                </div>
+              </div>
 
-                <!-- 右：配方录入区 -->
-                <div class="lg:col-span-7 space-y-3.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <div>
-                      <span class="text-xs tracking-[0.16em] opacity-60" style="font-family:var(--serif)" id="form-mode-kicker">NEW ENTRY · 新烘焙记录</span>
-                      <h2 class="text-base font-semibold mt-0.5" style="color:var(--ink-strong)" id="form-mode-title">把一个网址烤成水彩面包</h2>
-                    </div>
-                    <button id="cancel-edit-btn" type="button" onclick="cancelEdit()" class="btn-soft hidden text-xs">
-                      取消编辑
-                    </button>
-                  </div>
+              <!-- 可平滑折叠的内容体（保留 DOM，不丢失已填表单内容） -->
+              <div id="workshop-body" class="workshop-body-collapse">
+                <div class="workshop-body-inner">
+                  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-1">
 
-                  <form id="bake-form" class="space-y-3" onsubmit="handleFormSubmit(event)">
-                    <div>
-                      <label class="block text-xs opacity-75 mb-1">网址 URL <span class="opacity-60">（必填，支持直接粘贴域名）</span></label>
-                      <input id="input-url" type="text" class="atelier-input" placeholder="例如：figma.com 或 https://chatgpt.com" required autocomplete="off" />
-                    </div>
+                    <!-- 左：水彩手绘复古面包机舞台 -->
+                    <div class="lg:col-span-5 flex flex-col items-center">
+                      <div id="toaster-stage" class="toaster-art-stage state-idle">
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <label class="block text-xs opacity-75 mb-1">面包名称 <span class="opacity-60">（留空自动取域名）</span></label>
-                        <input id="input-name" type="text" class="atelier-input" placeholder="例如：Figma 工作台" maxlength="28" />
+                        <!-- 柔和手绘水彩热气 -->
+                        <svg class="editorial-steam" viewBox="0 0 160 72" fill="none" aria-hidden="true">
+                          <path class="w1" d="M52 62 Q44 46 54 32 Q62 20 52 8" stroke="#9e8260" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" />
+                          <path class="w2" d="M80 58 Q72 42 82 28 Q90 16 80 4" stroke="#9e8260" stroke-opacity="0.5" stroke-width="2.2" stroke-linecap="round" />
+                          <path class="w3" d="M108 63 Q100 47 110 33 Q118 21 108 9" stroke="#9e8260" stroke-opacity="0.52" stroke-width="1.9" stroke-linecap="round" />
+                        </svg>
+
+                        <!-- 出炉暖金星点 -->
+                        <svg class="editorial-sparkles" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+                          <g stroke="#c69a57" stroke-width="1.6" stroke-linecap="round">
+                            <path d="M36 48 L28 40 M46 30 L42 20 M144 46 L152 38 M134 28 L138 18" />
+                            <path d="M90 16 L90 6 M85 11 L95 11" />
+                          </g>
+                        </svg>
+
+                        <!-- 烤槽内滑动的透明水彩面包 -->
+                        <div class="toaster-slot-window">
+                          <img id="baking-bread-img" class="baking-bread-img" alt="待烘焙水彩面包" />
+                        </div>
+
+                        <!-- 炉丝暖橘水彩晕染光 -->
+                        <div class="watercolor-glow" aria-hidden="true"></div>
+
+                        <!-- 水彩复古面包机主体 -->
+                        <div class="toaster-front-wrap">
+                          <img id="toaster-front-img" class="toaster-front-img" alt="水彩复古面包机" />
+                          <button type="button" class="lever-hotspot" onclick="handleBakeTrigger()" title="点一下水彩烤杆开始烘焙" aria-label="点一下水彩烤杆开始烘焙"></button>
+                          <button type="button" class="dial-hotspot" onclick="cycleRoastLevel()" title="点一下旋钮切换烘焙火候" aria-label="切换烘焙火候"></button>
+                        </div>
                       </div>
-                      <div>
-                        <label class="block text-xs opacity-75 mb-1">货架分类</label>
-                        <div class="flex gap-1.5">
-                          <select id="input-category" class="atelier-input flex-1 cursor-pointer"></select>
-                          <button type="button" onclick="promptNewCategory()" class="btn-soft px-2.5 shrink-0 flex items-center justify-center" title="新建分类">
-                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                          </button>
+
+                      <!-- 状态与火候控制 -->
+                      <div class="w-full max-w-[260px] text-center space-y-2 -mt-1">
+                        <div id="toaster-status" class="text-xs text-meta tracking-wide">
+                          就绪 · 输入网址或轻点烤杆开烤
+                        </div>
+                        <div class="w-full h-1 rounded-full overflow-hidden" style="background:rgba(138,110,74,0.18)">
+                          <div id="bake-progress" class="h-full rounded-full transition-all duration-150" style="width:0%; background:var(--gold)"></div>
+                        </div>
+                        <div class="flex items-center justify-center gap-1.5 pt-0.5">
+                          <button type="button" onclick="setRoastLevel(1)" id="roast-btn-1" class="btn-soft text-xs py-1 px-2.5">浅烤</button>
+                          <button type="button" onclick="setRoastLevel(2)" id="roast-btn-2" class="btn-soft text-xs py-1 px-2.5">金黄</button>
+                          <button type="button" onclick="setRoastLevel(3)" id="roast-btn-3" class="btn-soft text-xs py-1 px-2.5">焦香</button>
                         </div>
                       </div>
                     </div>
 
-                    <div>
-                      <label class="block text-xs opacity-75 mb-1">英文诗意小签 / 备注 <span class="opacity-60">（选填，留空自动匹配面包英文名）</span></label>
-                      <input id="input-note" type="text" class="atelier-input" placeholder="例如：MORNING DESIGN NOTES 或留空自动生成" maxlength="38" />
+                    <!-- 右：配方录入区 -->
+                    <div class="lg:col-span-7 space-y-3.5">
+                      <form id="bake-form" class="space-y-3" onsubmit="handleFormSubmit(event)">
+                        <div>
+                          <label for="input-url" class="block text-xs font-medium mb-1" style="color:var(--ink)">网址 URL <span class="font-normal text-meta">（必填，支持直接粘贴域名）</span></label>
+                          <input id="input-url" type="text" class="atelier-input" placeholder="例如：figma.com 或 https://chatgpt.com" required autocomplete="off" />
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <div>
+                            <label for="input-name" class="block text-xs font-medium mb-1" style="color:var(--ink)">面包名称 <span class="font-normal text-meta">（留空自动取域名）</span></label>
+                            <input id="input-name" type="text" class="atelier-input" placeholder="例如：Figma 工作台" maxlength="28" />
+                          </div>
+                          <div>
+                            <label for="input-category" class="block text-xs font-medium mb-1" style="color:var(--ink)">货架分类</label>
+                            <div class="flex gap-1.5">
+                              <select id="input-category" class="atelier-input flex-1 cursor-pointer"></select>
+                              <button type="button" onclick="promptNewCategory()" class="btn-soft px-2.5 shrink-0 flex items-center justify-center" title="新建货架分类" aria-label="新建货架分类">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label for="input-note" class="block text-xs font-medium mb-1" style="color:var(--ink)">英文诗意小签 / 备注 <span class="font-normal text-meta">（选填，留空自动匹配面包英文名）</span></label>
+                          <input id="input-note" type="text" class="atelier-input" placeholder="例如：MORNING DESIGN NOTES 或留空自动生成" maxlength="38" />
+                        </div>
+
+                        <!-- 28 款水彩干画笔烘焙图鉴造型选择器 -->
+                        <div>
+                          <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="block text-xs font-medium" style="color:var(--ink)">选择一款水彩烘焙造型 <span class="font-normal text-meta" id="shape-selected-badge"></span></span>
+                            <button type="button" onclick="pickRandomShape()" class="shape-tab" title="随机抽一款烘焙造型" aria-label="随机抽一款烘焙造型">🎲 随机一款</button>
+                          </div>
+                          <div class="shape-filter-row" id="shape-filter-tabs"></div>
+                          <div class="grid grid-cols-4 gap-2 shape-tray" id="shape-picker"></div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                          <button type="submit" id="bake-submit-btn" class="btn-ink flex items-center gap-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 4-2.5 5.5-2.5 9a4.5 4.5 0 0 0 9 0c0-3-1.8-5.5-3.5-7 .2 1.8-.8 3-2 3.2C13.5 6 13 4.2 12 3z"/></svg>
+                            <span id="bake-submit-text">压下烤杆 · 烘焙出炉</span>
+                          </button>
+                          <button type="button" onclick="quickBakeAndOpen()" id="quick-go-btn" class="btn-soft flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            <span>烤完并直接跳转</span>
+                          </button>
+                        </div>
+                      </form>
                     </div>
 
-                    <!-- 28 款水彩干画笔烘焙图鉴造型选择器 -->
-                    <div>
-                      <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <label class="block text-xs opacity-75">选择一款水彩烘焙造型 <span class="opacity-65" id="shape-selected-badge"></span></label>
-                        <button type="button" onclick="pickRandomShape()" class="shape-tab" title="随机抽一款烘焙造型">🎲 随机一款</button>
-                      </div>
-                      <div class="shape-filter-row" id="shape-filter-tabs"></div>
-                      <div class="grid grid-cols-4 gap-2 shape-tray" id="shape-picker"></div>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                      <button type="submit" id="bake-submit-btn" class="btn-ink flex items-center gap-2">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 4-2.5 5.5-2.5 9a4.5 4.5 0 0 0 9 0c0-3-1.8-5.5-3.5-7 .2 1.8-.8 3-2 3.2C13.5 6 13 4.2 12 3z"/></svg>
-                        <span id="bake-submit-text">压下烤杆 · 烘焙出炉</span>
-                      </button>
-                      <button type="button" onclick="quickBakeAndOpen()" id="quick-go-btn" class="btn-soft flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                        <span>烤完并直接跳转</span>
-                      </button>
-                    </div>
-                  </form>
+                  </div>
                 </div>
-
               </div>
             </section>
 
             <!-- ============ 区块二：参考图同款「烘焙图鉴日历网格」 ============ -->
-            <section class="space-y-4">
+            <section id="shelf-section" class="space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div id="shelf-filter-chips" class="flex flex-wrap items-center gap-1.5"></div>
 
-                <div class="relative w-full sm:w-52">
-                  <svg class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 opacity-45 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                  <input id="search-input" type="text" class="atelier-input pl-8 py-1.5 text-xs" placeholder="搜索面包名或网址…" oninput="renderShelf()" />
+                <div class="relative w-full sm:w-56">
+                  <svg class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-meta pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input id="search-input" type="text" class="atelier-input pl-8 pr-8 py-1.5 text-xs" placeholder="搜索面包名或网址…" aria-label="搜索面包名或网址" oninput="renderShelf()" onkeydown="if (event.key === 'Escape' && this.value) { event.preventDefault(); clearSearch(); }" />
+                  <button type="button" id="search-clear-btn" class="search-clear-btn hidden" onclick="clearSearch()" title="清除搜索" aria-label="清除搜索">&times;</button>
                 </div>
               </div>
 
               <!-- 4 列杂志方格画框（与参考图日历网格比例一致） -->
               <div id="bread-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
 
-              <div id="empty-state" class="hidden workshop-frame p-12 text-center space-y-2 border-dashed">
-                <div class="text-sm font-medium">这一页烘焙图鉴还是空白</div>
-                <p class="text-xs opacity-60">在上方水彩面包机里输入一个网址，压下烤杆烤出第一枚面包吧。</p>
+              <div id="empty-state" class="hidden workshop-frame p-10 text-center space-y-2.5 border-dashed">
+                <div id="empty-title" class="text-sm font-semibold" style="color:var(--ink-strong)">这一页烘焙图鉴还是空白</div>
+                <p id="empty-desc" class="text-xs text-meta">在上方水彩面包机里输入一个网址，压下烤杆烤出第一枚面包吧。</p>
+                <div id="empty-actions" class="pt-1 flex flex-wrap items-center justify-center gap-2"></div>
               </div>
             </section>
 
-            <footer class="pt-2 pb-1 text-center text-xs opacity-50 tracking-widest" style="font-family:var(--serif)">
+            <!-- ============ 区块三：计划面板（Atelier Hour × Muse 时间轴 + DIY 贴纸 + 滴答 MCP） ============ -->
+            <section id="plan-section" class="hidden space-y-4">
+              <!-- 手账日期栏与滴答联动控制 -->
+              <header class="plan-header">
+                <div class="flex flex-wrap items-center gap-3">
+                  <div class="plan-script-title">Daily Plan</div>
+                  <div class="plan-date-nav" role="group" aria-label="切换计划日期">
+                    <button type="button" class="plan-date-btn" onclick="shiftPlanDate(-1)" title="前一天" aria-label="前一天">&lsaquo;</button>
+                    <span id="plan-date-label" class="plan-date-label">2026 年 12 月 9 日</span>
+                    <button type="button" class="plan-date-btn" onclick="shiftPlanDate(1)" title="后一天" aria-label="后一天">&rsaquo;</button>
+                  </div>
+                  <button type="button" id="plan-today-btn" class="btn-soft text-xs py-1 px-2.5 hidden" onclick="jumpPlanToday()">回到今天</button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" class="btn-soft text-xs flex items-center gap-1.5" onclick="toggleStickerDrawer()" id="sticker-drawer-btn" aria-expanded="false">
+                    <span>✨ DIY 贴纸</span>
+                  </button>
+                  <button type="button" class="btn-soft text-xs flex items-center gap-1.5" onclick="syncDidaTasks(false)" id="dida-sync-now-btn" title="从滴答清单 MCP 拉取最新任务">
+                    <span id="dida-dot" class="sync-dot"></span>
+                    <span id="dida-sync-label">滴答未连接</span>
+                  </button>
+                  <button type="button" class="btn-ink text-xs" onclick="openDidaModal()" title="配置滴答清单官方 MCP API 口令">滴答联动设置</button>
+                </div>
+              </header>
+
+              <!-- DIY 贴纸抽屉（28 款水彩烘焙贴纸 + 便签文字 + 自定义图片上传） -->
+              <div id="sticker-drawer" class="sticker-drawer hidden space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" class="shape-tab on" id="st-tab-bakery" onclick="switchStickerTab('bakery')">🥐 水彩烘焙（28）</button>
+                    <button type="button" class="shape-tab" id="st-tab-note" onclick="switchStickerTab('note')">📝 文字 / 便签贴纸</button>
+                    <button type="button" class="shape-tab" id="st-tab-image" onclick="switchStickerTab('image')">🖼️ 上传图片贴纸</button>
+                  </div>
+                  <span class="text-[11px] text-meta">点击即可贴到时间轴 · 选中贴纸可拖动 / 缩放 / 旋转</span>
+                </div>
+
+                <div id="st-panel-bakery" class="sticker-bakery-strip"></div>
+
+                <div id="st-panel-note" class="hidden space-y-2.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <input id="sticker-note-input" type="text" class="atelier-input flex-1 min-w-[200px]" placeholder="写一句心情、主题标题或便签（如：Muse 体验 / 专注喝咖啡）" maxlength="120" onkeydown="if (event.key === 'Enter') { event.preventDefault(); addNoteSticker(); }" />
+                    <select id="sticker-note-style" class="atelier-input w-auto cursor-pointer" aria-label="贴纸样式">
+                      <option value="ribbon">横幅标题条</option>
+                      <option value="bubble">对话气泡</option>
+                      <option value="card" selected>手账便签卡</option>
+                      <option value="stamp">圆形手账章</option>
+                    </select>
+                    <select id="sticker-note-tone" class="atelier-input w-auto cursor-pointer" aria-label="贴纸底色">
+                      <option value="butter">奶油黄</option>
+                      <option value="blush">樱花粉</option>
+                      <option value="matcha">抹茶绿</option>
+                      <option value="sky">雾霾蓝</option>
+                      <option value="cream">象牙白</option>
+                    </select>
+                    <button type="button" class="btn-ink text-xs" onclick="addNoteSticker()">贴到时间轴</button>
+                  </div>
+                </div>
+
+                <div id="st-panel-image" class="hidden flex flex-wrap items-center gap-2.5">
+                  <input id="sticker-photo-caption" type="text" class="atelier-input w-48" placeholder="可选配文（如：今日咖啡）" maxlength="24" />
+                  <button type="button" class="btn-ink text-xs" onclick="document.getElementById('sticker-image-input').click()">选择本地图片贴上画布</button>
+                  <input id="sticker-image-input" type="file" accept="image/*" class="hidden" onchange="handleStickerImageUpload(event)" />
+                  <span class="text-[11px] text-meta">自动压缩为轻量 WebP，随云端同步到 Mac 与 Windows</span>
+                </div>
+              </div>
+
+              <!-- 主体双栏：左时间轴画布 + 右 Atelier Hour 待办池与完成度环 -->
+              <div class="plan-grid">
+                <!-- 左：时间轴 + DIY 贴纸自由画布 -->
+                <div class="timeline-card">
+                  <div class="timeline-toolbar">
+                    <div class="text-xs font-medium text-meta">
+                      TIMELINE · <span style="color:var(--ink-strong)">双击空白时段新建 · 拖入右侧待办排期 · 拖动边缘改时长</span>
+                    </div>
+                    <button type="button" class="btn-soft text-xs py-1 px-2.5" onclick="openBlockModal()">+ 新建日程</button>
+                  </div>
+
+                  <div id="timeline-scroll" class="timeline-scroll">
+                    <div id="timeline-canvas" class="timeline-canvas"
+                      onclick="if (event.target === this || event.target.classList.contains('timeline-hour-line')) selectSticker(null)"
+                      ondragover="onTimelineDragOver(event)"
+                      ondragleave="onTimelineDragLeave(event)"
+                      ondrop="onTimelineDrop(event)">
+                      <div id="timeline-hours"></div>
+                      <div id="timeline-now-line" class="timeline-now-line hidden"></div>
+                      <div id="timeline-drop-ghost" class="timeline-drop-ghost"></div>
+                      <div id="timeline-blocks" class="timeline-blocks-layer"></div>
+                      <div id="timeline-stickers" class="timeline-stickers-layer"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 右：Atelier Hour 风格待办池 + 今日完成度圆环 -->
+                <div class="space-y-3.5">
+                  <div class="plan-side-card space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <div class="text-[11px] tracking-[0.14em] text-meta" style="font-family:var(--serif)">TO-DO POOL · 待办清单</div>
+                        <div class="text-xs text-meta mt-0.5" id="plan-todo-subtitle">拖拽任意待办到左侧时间轴排期</div>
+                      </div>
+                      <select id="dida-scope-select" class="shape-tab cursor-pointer" onchange="syncDidaTasks(false)" title="滴答拉取范围" aria-label="滴答拉取范围">
+                        <option value="today">今日</option>
+                        <option value="week">本周</option>
+                        <option value="all">全部</option>
+                      </select>
+                    </div>
+
+                    <div id="plan-filter-tabs" class="flex flex-wrap gap-1"></div>
+
+                    <form class="space-y-1.5" onsubmit="handleQuickAddTask(event)">
+                      <div class="flex gap-1.5">
+                        <input id="plan-quick-input" type="text" class="atelier-input py-1.5 text-xs flex-1" placeholder="新增待办，回车添加…" maxlength="80" autocomplete="off" />
+                        <button type="submit" class="btn-ink px-3 py-1.5 text-xs shrink-0" title="添加待办">添加</button>
+                      </div>
+                      <label class="flex items-center gap-1.5 text-[11px] text-meta cursor-pointer select-none">
+                        <input id="plan-sync-to-dida" type="checkbox" class="rounded" checked />
+                        <span>同时写入滴答清单（已连接滴答 MCP 时生效）</span>
+                      </label>
+                    </form>
+
+                    <ul id="plan-todo-list" class="plan-todo-list" aria-label="计划待办清单"></ul>
+                  </div>
+
+                  <!-- Atelier Hour 经典完成度圆环与分组进度 -->
+                  <div class="plan-side-card">
+                    <div class="text-[11px] tracking-[0.14em] text-meta" style="font-family:var(--serif)">TODAY PROGRESS · 今日完成度</div>
+                    <div class="plan-ring-wrap">
+                      <svg class="plan-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+                        <circle class="plan-ring-bg" cx="60" cy="60" r="50"></circle>
+                        <circle class="plan-ring-fg" id="plan-ring-fg" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+                      </svg>
+                      <div class="plan-ring-center">
+                        <b id="plan-ring-pct">0%</b>
+                        <small id="plan-ring-num">0 / 0 项</small>
+                      </div>
+                    </div>
+                    <div id="plan-progress-bars" class="space-y-2 mt-2"></div>
+                    <div class="text-[11.5px] text-meta text-center mt-2.5">慢火烘焙，勾掉一件是一件 ♪</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <footer class="pt-2 pb-1 text-center text-xs text-decor tracking-widest" style="font-family:var(--serif)">
               LINKBUN · WATERCOLOR BAKERY TOOLBOX · 拖拽画框可自由排序
             </footer>
 
@@ -1175,6 +2035,109 @@
         <span>Mac 与 Win 填相同地址与口令即可实时同步</span>
         <button type="button" onclick="disconnectCloud()" class="underline cursor-pointer bg-transparent border-0 text-inherit">断开并清除口令</button>
       </div>
+    </div>
+  </div>
+
+  <!-- 滴答清单官方 MCP 双向同步配置弹窗 -->
+  <div id="dida-backdrop" class="sync-backdrop hidden" onclick="if (event.target === this) closeDidaModal()">
+    <div class="sync-modal space-y-4" role="dialog" aria-modal="true" aria-labelledby="dida-modal-title">
+      <div class="flex items-start justify-between gap-3 pb-3" style="border-bottom:1px dashed var(--ink-faint)">
+        <div>
+          <div class="text-[11px] tracking-[0.18em] text-meta" style="font-family:var(--serif)">DIDA365 · STREAMABLE HTTP MCP</div>
+          <h3 id="dida-modal-title" class="text-base font-semibold mt-0.5" style="color:var(--ink-strong)">滴答清单双向同步</h3>
+        </div>
+        <button type="button" onclick="closeDidaModal()" class="btn-soft px-2 py-1 text-xs">关闭</button>
+      </div>
+
+      <div class="rounded-lg px-3 py-2 text-xs flex items-center gap-2" style="background:var(--chip);border:1px solid var(--frame-border)">
+        <span id="dida-modal-dot" class="sync-dot"></span>
+        <span id="dida-modal-status" class="text-meta">尚未绑定滴答清单 API 口令</span>
+      </div>
+
+      <div class="space-y-2 text-xs text-meta leading-relaxed">
+        <div>与 <b>DidaFloat</b> 相同协议（直连官方 <code>https://mcp.dida365.com</code>）：</div>
+        <div>1. 打开网页版滴答清单 → <b>头像 → 设置 → 账户与安全 → API 口令</b>，复制口令；</div>
+        <div>2. 确保左下角已填好 LinkBun <b>云端同步口令</b>，然后把滴答 API 口令贴在下方保存即可（Mac 与 Windows 共享）。</div>
+      </div>
+
+      <div>
+        <label for="dida-token-input" class="block text-xs font-medium mb-1" style="color:var(--ink)">滴答清单 API 口令</label>
+        <input id="dida-token-input" type="password" class="atelier-input" placeholder="粘贴滴答清单 API 口令（不会明文回显或进代码库）" autocomplete="off" />
+      </div>
+
+      <div id="dida-tools-box" class="hidden text-[11px] text-meta rounded-lg p-2.5" style="background:rgba(255,253,248,0.7);border:1px dashed var(--frame-border)">
+        <div class="font-medium mb-1" style="color:var(--ink)">已探测到的滴答 MCP 工具：</div>
+        <div id="dida-tools-list" class="break-all"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <button type="button" onclick="saveDidaToken()" id="dida-save-btn" class="btn-ink flex-1 text-xs">保存并验证连接</button>
+        <button type="button" onclick="syncDidaTasks(false)" class="btn-soft text-xs">立即同步任务</button>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 text-[11px] text-meta" style="border-top:1px dashed var(--ink-faint)">
+        <span>支持拉取、新建、完成勾选、时间轴排期回写</span>
+        <button type="button" onclick="disconnectDida()" class="underline cursor-pointer bg-transparent border-0 text-inherit">断开并清除口令</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 时间轴日程块快速新建/编辑弹窗 -->
+  <div id="block-backdrop" class="sync-backdrop hidden" onclick="if (event.target === this) closeBlockModal()">
+    <div class="sync-modal space-y-3.5" role="dialog" aria-modal="true" aria-labelledby="block-modal-title">
+      <div class="flex items-start justify-between gap-3 pb-2.5" style="border-bottom:1px dashed var(--ink-faint)">
+        <div>
+          <div class="text-[11px] tracking-[0.16em] text-meta" style="font-family:var(--serif)">TIME BLOCK · 日程时间块</div>
+          <h3 id="block-modal-title" class="text-base font-semibold mt-0.5" style="color:var(--ink-strong)">新建时间轴日程</h3>
+        </div>
+        <button type="button" onclick="closeBlockModal()" class="btn-soft px-2 py-1 text-xs">关闭</button>
+      </div>
+
+      <form id="block-form" class="space-y-3" onsubmit="saveBlockFromModal(event)">
+        <div>
+          <label for="bm-title" class="block text-xs font-medium mb-1" style="color:var(--ink)">日程标题</label>
+          <input id="bm-title" type="text" class="atelier-input" placeholder="例如：Running on caffeine / 晨间复盘" required maxlength="100" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="bm-start" class="block text-xs font-medium mb-1" style="color:var(--ink)">开始时间</label>
+            <input id="bm-start" type="time" class="atelier-input" min="06:00" max="23:30" step="900" required />
+          </div>
+          <div>
+            <label for="bm-duration" class="block text-xs font-medium mb-1" style="color:var(--ink)">持续时长</label>
+            <select id="bm-duration" class="atelier-input cursor-pointer">
+              <option value="30">30 分钟</option>
+              <option value="45">45 分钟</option>
+              <option value="60" selected>1 小时</option>
+              <option value="90">1.5 小时</option>
+              <option value="120">2 小时</option>
+              <option value="180">3 小时</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="bm-color" class="block text-xs font-medium mb-1" style="color:var(--ink)">手账色卡</label>
+          <select id="bm-color" class="atelier-input cursor-pointer">
+            <option value="blush">樱花粉（温柔浪漫）</option>
+            <option value="butter">奶油黄（清晨烘焙）</option>
+            <option value="matcha">抹茶绿（专注工作）</option>
+            <option value="sky">雾霾蓝（灵感阅读）</option>
+            <option value="lavender">芋泥紫（轻盈放松）</option>
+          </select>
+        </div>
+        <div>
+          <label for="bm-note" class="block text-xs font-medium mb-1" style="color:var(--ink)">备注（选填）</label>
+          <textarea id="bm-note" rows="2" class="atelier-input" placeholder="补充细节，滴答任务会双向同步备注…"></textarea>
+        </div>
+        <label id="bm-dida-row" class="flex items-center gap-2 text-xs text-meta cursor-pointer select-none">
+          <input id="bm-sync-dida" type="checkbox" class="rounded" checked />
+          <span>同步新建/更新到滴答清单</span>
+        </label>
+        <div class="flex items-center gap-2 pt-1">
+          <button type="submit" class="btn-ink flex-1 text-xs">保存日程</button>
+          <button type="button" id="bm-delete-btn" onclick="deleteEditingBlock()" class="btn-soft text-xs hidden">删除</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1258,16 +2221,28 @@
     ];
 
     const ICONS = {
-      tag: '<svg class="w-3.5 h-3.5 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>',
-      bookmark: '<svg class="w-3.5 h-3.5 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+      tag: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>',
+      bookmark: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
       volOn: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
-      volOff: '<svg class="w-3.5 h-3.5 shrink-0 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
-      starFill: '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
-      starOutline: '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
-      edit: '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
-      trash: '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>',
-      ext: '<svg class="w-2.5 h-2.5 shrink-0 opacity-65" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+      volOff: '<svg class="w-3.5 h-3.5 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+      starFill: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+      starOutline: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+      edit: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+      trash: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>',
+      ext: '<svg class="w-3 h-3 shrink-0 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+      flame: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.5 4-2.5 5.5-2.5 9a4.5 4.5 0 0 0 9 0c0-3-1.8-5.5-3.5-7 .2 1.8-.8 3-2 3.2C13.5 6 13 4.2 12 3z"/></svg>',
+      chevronUp: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>',
     };
+
+    const WORKSHOP_COLLAPSED_KEY = 'linkbun_workshop_collapsed_v1';
+
+    function loadWorkshopCollapsed() {
+      try {
+        return localStorage.getItem(WORKSHOP_COLLAPSED_KEY) === '1';
+      } catch {
+        return false;
+      }
+    }
 
     let appState = loadState();
     let currentView = 'workshop';
@@ -1275,6 +2250,7 @@
     let selectedShape = 'loaf';
     let activeShapeGroup = 'all';
     let selectedRoast = 2;
+    let workshopCollapsed = loadWorkshopCollapsed();
     let editingId = null;
     let isBaking = false;
     let lastDeleted = null;
@@ -1393,11 +2369,11 @@
       document.body.setAttribute('data-bg', appState.bg);
       document.getElementById('card-swatches').innerHTML = CARD_THEMES.map(t => `
         <button type="button" class="swatch-btn ${appState.card === t.id ? 'on' : ''}"
-          style="background:${t.color}" title="${t.name}" onclick="setCardTheme('${t.id}')"></button>
+          style="background:${t.color}" title="${t.name}" aria-label="切换纸面色调为${t.name}" onclick="setCardTheme('${t.id}')"></button>
       `).join('');
       document.getElementById('bg-swatches').innerHTML = BG_THEMES.map(t => `
         <button type="button" class="swatch-btn ${appState.bg === t.id ? 'on' : ''}"
-          style="background:${t.preview}" title="${t.name}" onclick="setBgTheme('${t.id}')"></button>
+          style="background:${t.preview}" title="${t.name}" aria-label="切换织物外衬为${t.name}" onclick="setBgTheme('${t.id}')"></button>
       `).join('');
     }
 
@@ -1420,8 +2396,83 @@
     function toggleSkinPanel() {
       const panel = document.getElementById('skin-panel');
       const arrow = document.getElementById('skin-arrow');
+      const btn = document.getElementById('skin-toggle-btn');
       const hidden = panel.classList.toggle('hidden');
       arrow.style.transform = hidden ? '' : 'rotate(180deg)';
+      if (btn) btn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+    }
+
+    function updateWorkshopHeaderBar() {
+      const section = document.getElementById('workshop-section');
+      const toggleBtn = document.getElementById('workshop-toggle-btn');
+      const toggleIcon = document.getElementById('workshop-toggle-icon');
+      const toggleLabel = document.getElementById('workshop-toggle-label');
+      const miniThumb = document.getElementById('workshop-mini-thumb');
+      const kicker = document.getElementById('form-mode-kicker');
+      const title = document.getElementById('form-mode-title');
+      if (!section || !toggleBtn) return;
+
+      section.classList.toggle('is-collapsed', workshopCollapsed);
+      toggleBtn.setAttribute('aria-expanded', workshopCollapsed ? 'false' : 'true');
+
+      const draftUrl = (document.getElementById('input-url')?.value || '').trim();
+      const draftName = (document.getElementById('input-name')?.value || '').trim();
+      const hasDraft = Boolean(draftUrl || draftName);
+
+      if (workshopCollapsed) {
+        toggleBtn.className = 'btn-ink flex items-center gap-1.5 text-xs';
+        toggleIcon.innerHTML = ICONS.flame;
+        toggleLabel.textContent = editingId ? '继续编辑面包' : '烤一枚新面包';
+        if (miniThumb) {
+          miniThumb.src = ASSETS[selectedShape] || ASSETS.loaf;
+          miniThumb.classList.remove('hidden');
+        }
+        if (editingId) {
+          const editing = appState.breads.find(b => b.id === editingId);
+          kicker.textContent = 'RE-BAKE · 回炉编辑中（已收起）';
+          title.textContent = editing ? `正在编辑「${editing.name}」` : '继续回炉微调配方';
+        } else {
+          kicker.textContent = hasDraft ? 'DRAFT SAVED · 表单内容已暂存' : 'WORKSHOP · 水彩面包机已收起';
+          title.textContent = hasDraft ? `待烘焙草稿：${draftName || draftUrl}` : '收起创建区，专心浏览你的烘焙图鉴';
+        }
+      } else {
+        toggleBtn.className = 'btn-soft flex items-center gap-1.5 text-xs';
+        toggleIcon.innerHTML = ICONS.chevronUp;
+        toggleLabel.textContent = '收起面包机';
+        if (miniThumb) miniThumb.classList.add('hidden');
+        if (editingId) {
+          const editing = appState.breads.find(b => b.id === editingId);
+          kicker.textContent = 'RE-BAKE · 回炉微调配方';
+          title.textContent = editing ? `正在回炉编辑「${editing.name}」` : '回炉微调配方';
+        } else {
+          kicker.textContent = 'NEW ENTRY · 新烘焙记录';
+          title.textContent = '把一个网址烤成水彩面包';
+        }
+      }
+    }
+
+    function setWorkshopCollapsed(collapsed, { focusUrl = false } = {}) {
+      workshopCollapsed = Boolean(collapsed);
+      try {
+        localStorage.setItem(WORKSHOP_COLLAPSED_KEY, workshopCollapsed ? '1' : '0');
+      } catch {}
+      updateWorkshopHeaderBar();
+      if (!workshopCollapsed && focusUrl) {
+        setTimeout(() => {
+          const urlInput = document.getElementById('input-url');
+          if (urlInput) urlInput.focus();
+        }, 220);
+      }
+    }
+
+    function toggleWorkshopCollapsed(focusOnExpand = false) {
+      setWorkshopCollapsed(!workshopCollapsed, { focusUrl: focusOnExpand && workshopCollapsed });
+    }
+
+    function openWorkshopToBake() {
+      if (currentView !== 'workshop') switchView('workshop');
+      setWorkshopCollapsed(false, { focusUrl: true });
+      document.getElementById('workshop-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function toggleSound() {
@@ -1441,12 +2492,26 @@
       currentView = view;
       document.getElementById('nav-workshop').classList.toggle('active', view === 'workshop');
       document.getElementById('nav-shelf').classList.toggle('active', view === 'shelf');
-      document.getElementById('workshop-section').classList.toggle('hidden', view === 'shelf');
-      renderShelf();
+      document.getElementById('nav-plan')?.classList.toggle('active', view === 'plan');
+
+      const isPlan = view === 'plan';
+      document.getElementById('journal-header')?.classList.toggle('hidden', isPlan);
+      document.getElementById('workshop-section').classList.toggle('hidden', view !== 'workshop');
+      document.getElementById('shelf-section')?.classList.toggle('hidden', isPlan);
+      document.getElementById('plan-section')?.classList.toggle('hidden', !isPlan);
+
+      if (isPlan) {
+        onEnterPlanView();
+      } else {
+        renderShelf();
+      }
     }
 
     function selectCategory(cat) {
       activeCategory = cat;
+      if (currentView === 'plan') {
+        switchView('workshop');
+      }
       renderCategoryNav();
       renderShelf();
     }
@@ -1470,9 +2535,9 @@
 
       document.getElementById('shelf-filter-chips').innerHTML = allCats.map(cat => `
         <button type="button" onclick="selectCategory('${escapeHtml(cat)}')"
-          class="px-3 py-1 rounded-full text-xs border transition-all cursor-pointer ${activeCategory === cat ? 'font-medium' : 'opacity-75 hover:opacity-100'}"
-          style="${activeCategory === cat ? 'background:var(--ink-strong);color:var(--frame-bg);border-color:var(--ink-strong);' : 'background:var(--frame-bg);color:var(--ink);border-color:var(--frame-border);'}">
-          ${escapeHtml(cat)} <span class="opacity-65 ml-0.5">${counts[cat] || 0}</span>
+          class="px-3 py-1 rounded-full text-xs border transition-all cursor-pointer ${activeCategory === cat ? 'font-semibold' : 'font-medium'}"
+          style="${activeCategory === cat ? 'background:var(--ink-strong);color:var(--frame-bg);border-color:var(--ink-strong);' : 'background:var(--frame-bg);color:var(--ink-strong);border-color:var(--frame-border);'}">
+          ${escapeHtml(cat)} <span class="ml-0.5" style="opacity:${activeCategory === cat ? '0.9' : '0.82'}">${counts[cat] || 0}</span>
         </button>
       `).join('');
 
@@ -1720,6 +2785,7 @@
       if (!bread) return;
       editingId = id;
       if (currentView !== 'workshop') switchView('workshop');
+      if (workshopCollapsed) setWorkshopCollapsed(false);
       document.getElementById('input-url').value = bread.url;
       document.getElementById('input-name').value = bread.name;
       document.getElementById('input-note').value = bread.note || '';
@@ -1733,21 +2799,19 @@
       setRoastLevel(bread.roast || 2);
       renderShapePicker(true);
       updateToasterPreviewBread(true);
-      document.getElementById('form-mode-kicker').textContent = 'RE-BAKE · 回炉微调配方';
-      document.getElementById('form-mode-title').textContent = `正在回炉编辑「${bread.name}」`;
       document.getElementById('bake-submit-text').textContent = '重新烘焙并保存';
       document.getElementById('cancel-edit-btn').classList.remove('hidden');
+      updateWorkshopHeaderBar();
       document.getElementById('workshop-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function cancelEdit(silent = false) {
       editingId = null;
       resetFormInputs();
-      document.getElementById('form-mode-kicker').textContent = 'NEW ENTRY · 新烘焙记录';
-      document.getElementById('form-mode-title').textContent = '把一个网址烤成水彩面包';
       document.getElementById('bake-submit-text').textContent = '压下烤杆 · 烘焙出炉';
       document.getElementById('cancel-edit-btn').classList.add('hidden');
       updateToasterPreviewBread(false);
+      updateWorkshopHeaderBar();
       if (!silent) showToast('已取消回炉编辑');
     }
 
@@ -1775,17 +2839,42 @@
       showToast(`已还原「${item.name}」`);
     }
 
+    function clearSearch() {
+      const input = document.getElementById('search-input');
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      renderShelf();
+    }
+
+    function onCardKeydown(event, id) {
+      if (event.target !== event.currentTarget) return;
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openBreadUrl(id);
+      }
+    }
+
+    function matchesSearchQuery(b, q) {
+      if (!q) return true;
+      return (
+        b.name.toLowerCase().includes(q) ||
+        b.url.toLowerCase().includes(q) ||
+        (b.note || '').toLowerCase().includes(q) ||
+        (b.category || '').toLowerCase().includes(q)
+      );
+    }
+
     function renderShelf() {
-      const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      const rawQ = (document.getElementById('search-input').value || '').trim();
+      const q = rawQ.toLowerCase();
+      const clearBtn = document.getElementById('search-clear-btn');
+      if (clearBtn) clearBtn.classList.toggle('hidden', rawQ.length === 0);
+
       let list = appState.breads.filter(b => {
         if (activeCategory !== '全部' && b.category !== activeCategory) return false;
-        if (!q) return true;
-        return (
-          b.name.toLowerCase().includes(q) ||
-          b.url.toLowerCase().includes(q) ||
-          (b.note || '').toLowerCase().includes(q) ||
-          (b.category || '').toLowerCase().includes(q)
-        );
+        return matchesSearchQuery(b, q);
       });
       list = [...list].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
 
@@ -1794,6 +2883,27 @@
       if (list.length === 0) {
         grid.innerHTML = '';
         empty.classList.remove('hidden');
+        const emptyTitle = document.getElementById('empty-title');
+        const emptyDesc = document.getElementById('empty-desc');
+        const emptyActions = document.getElementById('empty-actions');
+        if (q) {
+          const scopeLabel = activeCategory === '全部' ? '全部收藏' : `「${activeCategory}」`;
+          const globalCount = activeCategory !== '全部'
+            ? appState.breads.filter(b => matchesSearchQuery(b, q)).length
+            : 0;
+          emptyTitle.textContent = '没有找到匹配的面包';
+          emptyDesc.textContent = `在${scopeLabel}中搜索 “${rawQ}” 暂无匹配结果${globalCount > 0 ? `（全部分类中找到 ${globalCount} 枚）` : '，试试更换关键词或清除搜索。'}`;
+          emptyActions.innerHTML = `
+            <button type="button" class="btn-ink text-xs" onclick="clearSearch()">清除搜索</button>
+            ${globalCount > 0 ? `<button type="button" class="btn-soft text-xs" onclick="selectCategory('全部')">在「全部」中查看（${globalCount}）</button>` : ''}
+          `;
+        } else {
+          emptyTitle.textContent = '这一页烘焙图鉴还是空白';
+          emptyDesc.textContent = '在上方水彩面包机里输入一个网址，压下烤杆烤出第一枚面包吧。';
+          emptyActions.innerHTML = (workshopCollapsed || currentView === 'shelf')
+            ? `<button type="button" class="btn-ink text-xs" onclick="openWorkshopToBake()">烤一枚新面包</button>`
+            : '';
+        }
         return;
       }
       empty.classList.add('hidden');
@@ -1805,9 +2915,13 @@
         const freshCls = lastFreshId === b.id ? 'freshly-baked' : '';
         return `
           <article class="catalog-card ${freshCls}"
+            tabindex="0"
+            role="link"
+            aria-label="打开 ${escapeHtml(b.name)}（${escapeHtml(host)}）"
             draggable="true"
             data-id="${escapeHtml(b.id)}"
             onclick="openBreadUrl('${escapeHtml(b.id)}')"
+            onkeydown="onCardKeydown(event, '${escapeHtml(b.id)}')"
             ondragstart="onDragStart(event, '${escapeHtml(b.id)}')"
             ondragover="onDragOver(event)"
             ondragleave="onDragLeave(event)"
@@ -1817,17 +2931,17 @@
 
             <div class="card-index">
               <span>${idx + 1}</span>
-              ${b.pinned ? '<span style="color:var(--gold)" title="已置顶">✦</span>' : ''}
+              ${b.pinned ? '<span style="color:var(--gold)" title="已置顶" aria-label="已置顶">✦</span>' : ''}
             </div>
 
             <div class="card-actions">
-              <button type="button" class="mini-icon-btn" onclick="togglePin('${escapeHtml(b.id)}', event)" title="${b.pinned ? '取消置顶' : '置顶'}">
+              <button type="button" class="mini-icon-btn" onclick="togglePin('${escapeHtml(b.id)}', event)" title="${b.pinned ? '取消置顶' : '置顶'}" aria-label="${b.pinned ? '取消置顶' : '置顶'} ${escapeHtml(b.name)}">
                 ${b.pinned ? ICONS.starFill : ICONS.starOutline}
               </button>
-              <button type="button" class="mini-icon-btn" onclick="startEdit('${escapeHtml(b.id)}', event)" title="回炉编辑">
+              <button type="button" class="mini-icon-btn" onclick="startEdit('${escapeHtml(b.id)}', event)" title="回炉编辑" aria-label="回炉编辑 ${escapeHtml(b.name)}">
                 ${ICONS.edit}
               </button>
-              <button type="button" class="mini-icon-btn" onclick="deleteBread('${escapeHtml(b.id)}', event)" title="吃掉（删除）">
+              <button type="button" class="mini-icon-btn" onclick="deleteBread('${escapeHtml(b.id)}', event)" title="删除" aria-label="删除 ${escapeHtml(b.name)}">
                 ${ICONS.trash}
               </button>
             </div>
@@ -2206,7 +3320,11 @@
     async function connectAndSync() {
       if (!readSyncFormIntoConfig()) return;
       const ok = await cloudPull({ silent: false, smart: true });
-      if (ok) closeSyncModal();
+      if (ok) {
+        pullPlannerFromCloud({ silent: true, smart: true });
+        checkDidaStatus();
+        closeSyncModal();
+      }
     }
 
     async function manualCloudPull() {
@@ -2229,6 +3347,1414 @@
       showToast('已断开云端同步，本机口令已清除');
     }
 
+    /* ============================================================================
+     * 计划面板：时间轴 + DIY 贴纸画布 + Atelier Hour 待办池 + 滴答官方 MCP 双向同步
+     * ============================================================================ */
+
+    const PLANNER_STORAGE_KEY = 'linkbun_planner_v1';
+    const HOUR_START = 6;
+    const HOUR_END = 24;
+    const PX_PER_HOUR = 64;
+    const BLOCK_TONES = ['blush', 'butter', 'matcha', 'sky', 'lavender'];
+
+    function formatDateKey(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseDateKey(key) {
+      const [y, m, d] = key.split('-').map(Number);
+      return new Date(y, (m || 1) - 1, d || 1);
+    }
+
+    function todayDateKey() {
+      return formatDateKey(new Date());
+    }
+
+    function minToHHMM(min) {
+      const clamped = Math.max(HOUR_START * 60, Math.min(HOUR_END * 60, Math.round(min)));
+      const h = Math.floor(clamped / 60);
+      const m = clamped % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function hhmmToMin(str) {
+      const [h, m] = String(str || '09:00').split(':').map(Number);
+      return Math.max(HOUR_START * 60, Math.min((HOUR_END - 1) * 60 + 45, (h || 9) * 60 + (m || 0)));
+    }
+
+    function toDidaIso(dateKey, mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return `${dateKey}T${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:00+0800`;
+    }
+
+    function parseDidaDateTime(str) {
+      if (!str) return null;
+      const d = new Date(str);
+      if (isNaN(d.getTime())) return null;
+      // Convert to local Asia/Shanghai or browser local date/minutes
+      const y = d.getFullYear();
+      const mo = String(d.getMonth() + 1).padStart(2, '0');
+      const da = String(d.getDate()).padStart(2, '0');
+      return {
+        dateKey: `${y}-${mo}-${da}`,
+        mins: d.getHours() * 60 + d.getMinutes(),
+      };
+    }
+
+    function createDefaultPlannerState() {
+      const today = todayDateKey();
+      return {
+        days: {
+          [today]: {
+            blocks: [
+              {
+                id: 'blk-welcome-1',
+                taskId: '',
+                source: 'local',
+                projectId: '',
+                projectName: '日常节奏',
+                title: 'Running on caffeine · 晨间烘焙时光',
+                note: '双击空白时段可新建，拖动底边可调时长',
+                startMin: 7 * 60,
+                durationMin: 60,
+                color: 'blush',
+                done: false,
+              },
+            ],
+            stickers: [
+              { id: 'stk-welcome-1', type: 'note', text: 'LinkBun · 今日手账计划', style: 'ribbon', tone: 'butter', x: 4, y: 12, scale: 1, rotate: -1, z: 10 },
+              { id: 'stk-welcome-2', type: 'bakery', shape: 'croissant', x: 74, y: 88, scale: 0.95, rotate: 6, z: 12 },
+            ],
+          },
+        },
+        localTasks: [
+          { id: 'lt-welcome-1', title: '整理本周常用工具链接到 LinkBun', note: '', category: '本地计划', date: today, done: false, createdAt: Date.now() },
+          { id: 'lt-welcome-2', title: '把这条待办拖到左侧时间轴试试看', note: '', category: '本地计划', date: today, done: false, createdAt: Date.now() - 1000 },
+        ],
+        updatedAt: 0,
+      };
+    }
+
+    function loadPlannerState() {
+      try {
+        const raw = localStorage.getItem(PLANNER_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            return {
+              days: parsed.days && typeof parsed.days === 'object' ? parsed.days : {},
+              localTasks: Array.isArray(parsed.localTasks) ? parsed.localTasks : [],
+              updatedAt: Number(parsed.updatedAt) || 0,
+            };
+          }
+        }
+      } catch {}
+      return createDefaultPlannerState();
+    }
+
+    let plannerState = loadPlannerState();
+    let planDateKey = todayDateKey();
+    let planFilter = 'all';
+    let selectedStickerId = null;
+    let stickerDrawerOpen = false;
+    let stickerTab = 'bakery';
+    let planHasAutoScrolled = false;
+    let plannerPushTimer = null;
+    let plannerLastSyncedAt = 0;
+    let editingBlockId = null;
+    let dragTodoPayload = null;
+
+    let didaStatus = {
+      connected: false,
+      maskedToken: '',
+      tools: [],
+      tasks: [],
+      syncing: false,
+      lastSyncedAt: 0,
+    };
+
+    function getDayData(key = planDateKey, create = false) {
+      if (!plannerState.days[key]) {
+        if (!create) return { blocks: [], stickers: [] };
+        plannerState.days[key] = { blocks: [], stickers: [] };
+      }
+      return plannerState.days[key];
+    }
+
+    function savePlannerState({ skipCloud = false } = {}) {
+      if (!skipCloud) plannerState.updatedAt = Date.now();
+      try {
+        localStorage.setItem(PLANNER_STORAGE_KEY, JSON.stringify(plannerState));
+      } catch {}
+      updatePlanNavBadge();
+      if (!skipCloud && cloudCfg.endpoint && cloudCfg.secret && cloudCfg.autoSync) {
+        clearTimeout(plannerPushTimer);
+        plannerPushTimer = setTimeout(() => {
+          pushPlannerToCloud({ force: false, silent: true });
+        }, 1200);
+      }
+    }
+
+    function updatePlanNavBadge() {
+      const el = document.getElementById('cnt-plan');
+      if (!el) return;
+      const localUndone = plannerState.localTasks.filter(t => !t.done).length;
+      const didaUndone = didaStatus.tasks.filter(t => !t.done).length;
+      el.textContent = localUndone + didaUndone;
+    }
+
+    /* ---- 计划画布云端 KV 同步 ---- */
+    async function pushPlannerToCloud({ force = false, silent = true } = {}) {
+      if (!cloudCfg.endpoint || !cloudCfg.secret) return false;
+      try {
+        const res = await fetch(`${cloudCfg.endpoint}/api/planner`, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${cloudCfg.secret}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            data: { days: plannerState.days, localTasks: plannerState.localTasks },
+            baseUpdatedAt: plannerLastSyncedAt || 0,
+            force,
+          }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.status === 409) {
+          await pullPlannerFromCloud({ silent: true, smart: false });
+          return false;
+        }
+        if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
+        plannerLastSyncedAt = Number(json.updatedAt) || Date.now();
+        plannerState.updatedAt = plannerLastSyncedAt;
+        savePlannerState({ skipCloud: true });
+        return true;
+      } catch (err) {
+        if (!silent) showToast(`计划云端保存失败：${err.message}`);
+        return false;
+      }
+    }
+
+    async function pullPlannerFromCloud({ silent = true, smart = true } = {}) {
+      if (!cloudCfg.endpoint || !cloudCfg.secret) return false;
+      try {
+        const res = await fetch(`${cloudCfg.endpoint}/api/planner`, {
+          method: 'GET',
+          headers: { Authorization: `Bearer ${cloudCfg.secret}` },
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
+        if (json.empty || !json.data) {
+          if (smart && plannerState.updatedAt > 0) {
+            await pushPlannerToCloud({ force: true, silent: true });
+          }
+          return true;
+        }
+        const remoteTs = Number(json.updatedAt) || 0;
+        if (smart && plannerState.updatedAt > remoteTs && plannerLastSyncedAt >= remoteTs) {
+          await pushPlannerToCloud({ force: false, silent: true });
+          return true;
+        }
+        plannerState = {
+          days: json.data.days && typeof json.data.days === 'object' ? json.data.days : {},
+          localTasks: Array.isArray(json.data.localTasks) ? json.data.localTasks : [],
+          updatedAt: remoteTs,
+        };
+        plannerLastSyncedAt = remoteTs;
+        savePlannerState({ skipCloud: true });
+        if (currentView === 'plan') renderPlanView();
+        return true;
+      } catch (err) {
+        if (!silent) showToast(`拉取计划画布失败：${err.message}`);
+        return false;
+      }
+    }
+
+    /* ---- 滴答清单官方 Streamable HTTP MCP 双向同步 ---- */
+    function updateDidaVisuals() {
+      const dot = document.getElementById('dida-dot');
+      const label = document.getElementById('dida-sync-label');
+      const modalDot = document.getElementById('dida-modal-dot');
+      const modalStatus = document.getElementById('dida-modal-status');
+      const toolsBox = document.getElementById('dida-tools-box');
+      const toolsList = document.getElementById('dida-tools-list');
+
+      let cls = 'sync-dot';
+      let txt = '滴答未连接';
+      let detail = '尚未绑定滴答清单 API 口令';
+
+      if (!cloudCfg.endpoint || !cloudCfg.secret) {
+        txt = '需先连云端';
+        detail = '请先点击左下角「云端同步」填入 LinkBun 同步口令，再绑定滴答 API 口令';
+      } else if (didaStatus.syncing) {
+        cls = 'sync-dot syncing';
+        txt = '同步滴答中…';
+        detail = '正在通过官方 Streamable HTTP MCP 同步滴答清单…';
+      } else if (didaStatus.connected) {
+        cls = 'sync-dot ok';
+        txt = `滴答已连 · ${didaStatus.tasks.filter(t => !t.done).length}`;
+        detail = `已连接官方 MCP（${didaStatus.maskedToken || '已保存'}）${didaStatus.lastSyncedAt ? ' · ' + formatSyncClock(didaStatus.lastSyncedAt) : ''}`;
+      }
+
+      if (dot) dot.className = cls;
+      if (label) label.textContent = txt;
+      if (modalDot) modalDot.className = cls;
+      if (modalStatus) modalStatus.textContent = detail;
+      if (toolsBox && toolsList) {
+        if (didaStatus.tools && didaStatus.tools.length) {
+          toolsBox.classList.remove('hidden');
+          toolsList.textContent = didaStatus.tools.join(' · ');
+        } else {
+          toolsBox.classList.add('hidden');
+        }
+      }
+      updatePlanNavBadge();
+    }
+
+    async function checkDidaStatus() {
+      if (!cloudCfg.endpoint || !cloudCfg.secret) {
+        updateDidaVisuals();
+        return;
+      }
+      try {
+        const res = await fetch(`${cloudCfg.endpoint}/api/dida/token`, {
+          headers: { Authorization: `Bearer ${cloudCfg.secret}` },
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.ok) {
+          didaStatus.connected = Boolean(json.connected);
+          didaStatus.maskedToken = json.maskedToken || '';
+          didaStatus.tools = Array.isArray(json.tools) ? json.tools : [];
+          updateDidaVisuals();
+          if (didaStatus.connected && didaStatus.tasks.length === 0) {
+            await syncDidaTasks(true);
+          }
+        }
+      } catch {}
+    }
+
+    function openDidaModal() {
+      document.getElementById('dida-token-input').value = '';
+      updateDidaVisuals();
+      document.getElementById('dida-backdrop').classList.remove('hidden');
+      checkDidaStatus();
+    }
+
+    function closeDidaModal() {
+      document.getElementById('dida-backdrop').classList.add('hidden');
+    }
+
+    async function saveDidaToken() {
+      if (!cloudCfg.endpoint || !cloudCfg.secret) {
+        showToast('请先在左下角「云端同步」填入 LinkBun 同步口令');
+        closeDidaModal();
+        openSyncModal();
+        return;
+      }
+      const token = (document.getElementById('dida-token-input').value || '').trim();
+      if (!token) {
+        showToast('请先粘贴滴答清单 API 口令');
+        return;
+      }
+      const btn = document.getElementById('dida-save-btn');
+      btn.disabled = true;
+      btn.textContent = '正在握手验证…';
+      didaStatus.syncing = true;
+      updateDidaVisuals();
+      try {
+        const res = await fetch(`${cloudCfg.endpoint}/api/dida/token`, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${cloudCfg.secret}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ token }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
+        didaStatus.connected = true;
+        didaStatus.maskedToken = json.maskedToken || '';
+        didaStatus.tools = Array.isArray(json.tools) ? json.tools : [];
+        didaStatus.syncing = false;
+        document.getElementById('dida-token-input').value = '';
+        updateDidaVisuals();
+        showToast('滴答清单官方 MCP 已连通！正在拉取任务…');
+        await syncDidaTasks(false);
+        closeDidaModal();
+      } catch (err) {
+        didaStatus.syncing = false;
+        updateDidaVisuals();
+        showToast(`连接失败：${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '保存并验证连接';
+      }
+    }
+
+    async function disconnectDida() {
+      if (!cloudCfg.endpoint || !cloudCfg.secret) return;
+      try {
+        await fetch(`${cloudCfg.endpoint}/api/dida/token`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${cloudCfg.secret}` },
+        });
+        didaStatus = { connected: false, maskedToken: '', tools: [], tasks: [], syncing: false, lastSyncedAt: 0 };
+        updateDidaVisuals();
+        renderPlanView();
+        showToast('已断开滴答清单联动并清除云端口令');
+      } catch (err) {
+        showToast(`断开失败：${err.message}`);
+      }
+    }
+
+    async function syncDidaTasks(silent = false) {
+      if (!cloudCfg.endpoint || !cloudCfg.secret) {
+        if (!silent) {
+          showToast('请先配置 LinkBun 云端同步口令');
+          openSyncModal();
+        }
+        return;
+      }
+      if (!didaStatus.connected) {
+        if (!silent) openDidaModal();
+        return;
+      }
+      const scope = document.getElementById('dida-scope-select')?.value || 'today';
+      didaStatus.syncing = true;
+      updateDidaVisuals();
+      try {
+        const res = await fetch(`${cloudCfg.endpoint}/api/dida/tasks?scope=${encodeURIComponent(scope)}`, {
+          headers: { Authorization: `Bearer ${cloudCfg.secret}` },
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
+
+        didaStatus.tasks = (json.tasks || []).map(t => ({ ...t, done: Number(t.status) === 2 }));
+        if (Array.isArray(json.tools) && json.tools.length) didaStatus.tools = json.tools;
+        didaStatus.lastSyncedAt = Number(json.syncedAt) || Date.now();
+        didaStatus.syncing = false;
+
+        // 将滴答里已经带具体时刻的任务自动同步映射到对应日期的时间轴（若尚未排过）
+        let placedAny = false;
+        for (const t of didaStatus.tasks) {
+          if (t.isAllDay || !t.startDate) continue;
+          const parsedStart = parseDidaDateTime(t.startDate);
+          if (!parsedStart) continue;
+          if (parsedStart.mins < HOUR_START * 60 || parsedStart.mins >= HOUR_END * 60) continue;
+          const day = getDayData(parsedStart.dateKey, true);
+          const existing = day.blocks.find(b => b.source === 'dida' && b.taskId === t.id);
+          let dur = 60;
+          if (t.dueDate) {
+            const parsedDue = parseDidaDateTime(t.dueDate);
+            if (parsedDue && parsedDue.dateKey === parsedStart.dateKey && parsedDue.mins > parsedStart.mins) {
+              dur = Math.max(15, Math.min(480, parsedDue.mins - parsedStart.mins));
+            }
+          }
+          if (!existing) {
+            day.blocks.push({
+              id: 'blk-dida-' + t.id,
+              taskId: t.id,
+              source: 'dida',
+              projectId: t.projectId || '',
+              projectName: t.projectName || '滴答清单',
+              title: t.title,
+              note: t.note || '',
+              startMin: Math.round(parsedStart.mins / 15) * 15,
+              durationMin: Math.round(dur / 15) * 15,
+              color: 'sky',
+              done: Boolean(t.done),
+            });
+            placedAny = true;
+          } else {
+            existing.title = t.title;
+            existing.note = t.note || existing.note;
+            existing.done = Boolean(t.done);
+          }
+        }
+        if (placedAny) savePlannerState();
+
+        updateDidaVisuals();
+        renderPlanView();
+        if (!silent) showToast(`已从滴答清单同步 ${didaStatus.tasks.length} 条任务`);
+      } catch (err) {
+        didaStatus.syncing = false;
+        updateDidaVisuals();
+        if (!silent) showToast(`滴答同步失败：${err.message}`);
+      }
+    }
+
+    async function pushDidaComplete(task) {
+      if (!didaStatus.connected || !cloudCfg.endpoint || !cloudCfg.secret) return;
+      try {
+        const res = await fetch(`${cloudCfg.endpoint}/api/dida/task/complete`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${cloudCfg.secret}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ id: task.id, projectId: task.projectId, raw: task.raw }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
+        showToast(`已同步完成到滴答清单 · ${task.title}`);
+      } catch (err) {
+        showToast(`滴答完成回写失败：${err.message}`);
+      }
+    }
+
+    async function pushDidaScheduleUpdate(block, dateKey = planDateKey) {
+      if (!didaStatus.connected || block.source !== 'dida' || !block.taskId) return;
+      if (!cloudCfg.endpoint || !cloudCfg.secret) return;
+      try {
+        const res = await fetch(`${cloudCfg.endpoint}/api/dida/task/update`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${cloudCfg.secret}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            id: block.taskId,
+            projectId: block.projectId,
+            title: block.title,
+            note: block.note,
+            startDate: toDidaIso(dateKey, block.startMin),
+            dueDate: toDidaIso(dateKey, block.startMin + block.durationMin),
+            isAllDay: false,
+            timeZone: 'Asia/Shanghai',
+          }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
+        showToast(`已双向同步日程至滴答 · ${minToHHMM(block.startMin)}-${minToHHMM(block.startMin + block.durationMin)}`);
+      } catch (err) {
+        showToast(`时间轴已本地保存，但回写滴答失败：${err.message}`);
+      }
+    }
+
+    /* ---- 日期切换与视图进入 ---- */
+    function onEnterPlanView() {
+      renderStickerDrawerBakery();
+      renderPlanView();
+      checkDidaStatus();
+      if (!planHasAutoScrolled) {
+        planHasAutoScrolled = true;
+        const scroller = document.getElementById('timeline-scroll');
+        if (scroller) {
+          const nowH = new Date().getHours();
+          const targetH = (nowH >= HOUR_START && nowH <= 21) ? Math.max(HOUR_START, nowH - 1) : 7;
+          scroller.scrollTop = (targetH - HOUR_START) * PX_PER_HOUR;
+        }
+      }
+    }
+
+    function shiftPlanDate(deltaDays) {
+      const d = parseDateKey(planDateKey);
+      d.setDate(d.getDate() + deltaDays);
+      planDateKey = formatDateKey(d);
+      selectedStickerId = null;
+      renderPlanView();
+    }
+
+    function jumpPlanToday() {
+      planDateKey = todayDateKey();
+      selectedStickerId = null;
+      renderPlanView();
+    }
+
+    function renderPlanDateHeader() {
+      const d = parseDateKey(planDateKey);
+      const weeks = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      const isToday = planDateKey === todayDateKey();
+      const label = `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日 · ${weeks[d.getDay()]}${isToday ? '（今天）' : ''}`;
+      document.getElementById('plan-date-label').textContent = label;
+      document.getElementById('plan-today-btn').classList.toggle('hidden', isToday);
+    }
+
+    /* ---- 时间轴渲染、拖拽改时段与拉伸改时长 ---- */
+    function renderTimelineGrid() {
+      const hoursEl = document.getElementById('timeline-hours');
+      if (!hoursEl.dataset.built) {
+        let html = '';
+        for (let h = HOUR_START; h < HOUR_END; h++) {
+          const top = (h - HOUR_START) * PX_PER_HOUR;
+          const label = `${String(h).padStart(2, '0')}:00`;
+          html += `
+            <div class="timeline-hour-row" style="top:${top}px" ondblclick="openBlockModal(null, ${h * 60})">
+              <div class="timeline-hour-label">${label}</div>
+              <div class="timeline-hour-line" title="双击 ${label} 快速新建日程"></div>
+            </div>`;
+        }
+        hoursEl.innerHTML = html;
+        hoursEl.dataset.built = '1';
+      }
+
+      const nowLine = document.getElementById('timeline-now-line');
+      if (planDateKey === todayDateKey()) {
+        const now = new Date();
+        const mins = now.getHours() * 60 + now.getMinutes();
+        if (mins >= HOUR_START * 60 && mins <= HOUR_END * 60) {
+          nowLine.style.top = `${((mins - HOUR_START * 60) / 60) * PX_PER_HOUR}px`;
+          nowLine.classList.remove('hidden');
+        } else {
+          nowLine.classList.add('hidden');
+        }
+      } else {
+        nowLine.classList.add('hidden');
+      }
+    }
+
+    function renderTimelineBlocks() {
+      const container = document.getElementById('timeline-blocks');
+      const day = getDayData(planDateKey, false);
+      const blocks = [...day.blocks].sort((a, b) => a.startMin - b.startMin);
+
+      container.innerHTML = blocks.map(b => {
+        const top = ((b.startMin - HOUR_START * 60) / 60) * PX_PER_HOUR;
+        const height = Math.max(30, (b.durationMin / 60) * PX_PER_HOUR - 3);
+        const timeText = `${minToHHMM(b.startMin)} - ${minToHHMM(b.startMin + b.durationMin)}`;
+        return `
+          <div class="time-block tb-tone-${escapeHtml(b.color || 'blush')} ${b.done ? 'is-done' : ''}"
+            data-block-id="${escapeHtml(b.id)}"
+            style="top:${top}px; height:${height}px;"
+            onpointerdown="startBlockDrag(event, '${escapeHtml(b.id)}')">
+            <div class="tb-head">
+              <button type="button" class="plan-check ${b.done ? 'checked' : ''}"
+                onclick="toggleBlockDone(event, '${escapeHtml(b.id)}')"
+                onpointerdown="event.stopPropagation()"
+                title="${b.done ? '标记未完成' : '勾选完成'}" aria-label="勾选完成 ${escapeHtml(b.title)}">${b.done ? '✓' : ''}</button>
+              <div class="tb-title" title="${escapeHtml(b.title)}">${escapeHtml(b.title)}</div>
+              <div class="tb-tools" onpointerdown="event.stopPropagation()">
+                <button type="button" class="tb-tool-btn" onclick="cycleBlockColor(event, '${escapeHtml(b.id)}')" title="切换色卡" aria-label="切换日程色卡">🎨</button>
+                <button type="button" class="tb-tool-btn" onclick="openBlockModal('${escapeHtml(b.id)}')" title="编辑日程" aria-label="编辑日程">✎</button>
+                <button type="button" class="tb-tool-btn" onclick="removeBlock(event, '${escapeHtml(b.id)}')" title="移出时间轴" aria-label="移出时间轴">×</button>
+              </div>
+            </div>
+            <div class="tb-time">
+              <span>${timeText}</span>
+              ${b.source === 'dida' ? `<span class="tb-dida-badge">滴答</span>` : ''}
+            </div>
+            <div class="tb-resize-handle" onpointerdown="startBlockResize(event, '${escapeHtml(b.id)}')" title="拖动底边调整时长"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startBlockDrag(e, blockId) {
+      if (e.button !== 0) return;
+      if (e.target.closest('button') || e.target.closest('.tb-resize-handle')) return;
+      const day = getDayData(planDateKey, false);
+      const block = day.blocks.find(b => b.id === blockId);
+      if (!block) return;
+
+      const el = e.currentTarget;
+      const startY = e.clientY;
+      const origMin = block.startMin;
+      let moved = false;
+      el.classList.add('is-dragging');
+      el.setPointerCapture?.(e.pointerId);
+
+      const onMove = (ev) => {
+        const dy = ev.clientY - startY;
+        if (Math.abs(dy) > 3) moved = true;
+        const deltaMin = Math.round(((dy / PX_PER_HOUR) * 60) / 15) * 15;
+        const nextMin = Math.max(HOUR_START * 60, Math.min(HOUR_END * 60 - block.durationMin, origMin + deltaMin));
+        block.startMin = nextMin;
+        el.style.top = `${((nextMin - HOUR_START * 60) / 60) * PX_PER_HOUR}px`;
+        const timeSpan = el.querySelector('.tb-time span');
+        if (timeSpan) timeSpan.textContent = `${minToHHMM(nextMin)} - ${minToHHMM(nextMin + block.durationMin)}`;
+      };
+      const onUp = () => {
+        el.classList.remove('is-dragging');
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        if (moved && block.startMin !== origMin) {
+          savePlannerState();
+          renderTimelineBlocks();
+          pushDidaScheduleUpdate(block);
+        }
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    }
+
+    function startBlockResize(e, blockId) {
+      e.stopPropagation();
+      if (e.button !== 0) return;
+      const day = getDayData(planDateKey, false);
+      const block = day.blocks.find(b => b.id === blockId);
+      if (!block) return;
+
+      const el = e.currentTarget.closest('.time-block');
+      const startY = e.clientY;
+      const origDur = block.durationMin;
+      el.classList.add('is-dragging');
+
+      const onMove = (ev) => {
+        const dy = ev.clientY - startY;
+        const deltaMin = Math.round(((dy / PX_PER_HOUR) * 60) / 15) * 15;
+        const maxDur = HOUR_END * 60 - block.startMin;
+        const nextDur = Math.max(30, Math.min(maxDur, origDur + deltaMin));
+        block.durationMin = nextDur;
+        el.style.height = `${Math.max(30, (nextDur / 60) * PX_PER_HOUR - 3)}px`;
+        const timeSpan = el.querySelector('.tb-time span');
+        if (timeSpan) timeSpan.textContent = `${minToHHMM(block.startMin)} - ${minToHHMM(block.startMin + nextDur)}`;
+      };
+      const onUp = () => {
+        el.classList.remove('is-dragging');
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        if (block.durationMin !== origDur) {
+          savePlannerState();
+          renderTimelineBlocks();
+          pushDidaScheduleUpdate(block);
+        }
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    }
+
+    async function toggleBlockDone(e, blockId) {
+      e.stopPropagation();
+      const day = getDayData(planDateKey, false);
+      const block = day.blocks.find(b => b.id === blockId);
+      if (!block) return;
+      block.done = !block.done;
+      if (block.source === 'local' && block.taskId) {
+        const lt = plannerState.localTasks.find(t => t.id === block.taskId);
+        if (lt) lt.done = block.done;
+      } else if (block.source === 'dida' && block.taskId) {
+        const dt = didaStatus.tasks.find(t => t.id === block.taskId);
+        if (dt) {
+          dt.done = block.done;
+          if (block.done) await pushDidaComplete(dt);
+        }
+      }
+      savePlannerState();
+      renderPlanView();
+    }
+
+    function cycleBlockColor(e, blockId) {
+      e.stopPropagation();
+      const day = getDayData(planDateKey, false);
+      const block = day.blocks.find(b => b.id === blockId);
+      if (!block) return;
+      const idx = BLOCK_TONES.indexOf(block.color || 'blush');
+      block.color = BLOCK_TONES[(idx + 1) % BLOCK_TONES.length];
+      savePlannerState();
+      renderTimelineBlocks();
+    }
+
+    function removeBlock(e, blockId) {
+      e.stopPropagation();
+      const day = getDayData(planDateKey, false);
+      day.blocks = day.blocks.filter(b => b.id !== blockId);
+      savePlannerState();
+      renderPlanView();
+      showToast('已从时间轴移除');
+    }
+
+    /* ---- 日程块弹窗（新建/编辑） ---- */
+    function openBlockModal(blockId = null, defaultStartMin = null) {
+      editingBlockId = blockId;
+      const titleEl = document.getElementById('block-modal-title');
+      const delBtn = document.getElementById('bm-delete-btn');
+      const didaRow = document.getElementById('bm-dida-row');
+
+      if (blockId) {
+        const block = getDayData(planDateKey, false).blocks.find(b => b.id === blockId);
+        if (!block) return;
+        titleEl.textContent = '编辑时间轴日程';
+        document.getElementById('bm-title').value = block.title;
+        document.getElementById('bm-start').value = minToHHMM(block.startMin);
+        document.getElementById('bm-duration').value = String(block.durationMin);
+        document.getElementById('bm-color').value = block.color || 'blush';
+        document.getElementById('bm-note').value = block.note || '';
+        document.getElementById('bm-sync-dida').checked = block.source === 'dida';
+        didaRow.classList.toggle('hidden', !didaStatus.connected);
+        delBtn.classList.remove('hidden');
+      } else {
+        titleEl.textContent = '新建时间轴日程';
+        const fallbackMin = defaultStartMin ?? Math.max(7 * 60, Math.min(21 * 60, new Date().getHours() * 60));
+        document.getElementById('bm-title').value = '';
+        document.getElementById('bm-start').value = minToHHMM(fallbackMin);
+        document.getElementById('bm-duration').value = '60';
+        document.getElementById('bm-color').value = 'blush';
+        document.getElementById('bm-note').value = '';
+        document.getElementById('bm-sync-dida').checked = didaStatus.connected;
+        didaRow.classList.toggle('hidden', !didaStatus.connected);
+        delBtn.classList.add('hidden');
+      }
+      document.getElementById('block-backdrop').classList.remove('hidden');
+      setTimeout(() => document.getElementById('bm-title').focus(), 40);
+    }
+
+    function closeBlockModal() {
+      editingBlockId = null;
+      document.getElementById('block-backdrop').classList.add('hidden');
+    }
+
+    async function saveBlockFromModal(e) {
+      e.preventDefault();
+      const title = document.getElementById('bm-title').value.trim();
+      if (!title) return;
+      const startMin = hhmmToMin(document.getElementById('bm-start').value);
+      const durationMin = Math.max(30, Number(document.getElementById('bm-duration').value) || 60);
+      const color = document.getElementById('bm-color').value || 'blush';
+      const note = document.getElementById('bm-note').value.trim();
+      const wantDida = didaStatus.connected && document.getElementById('bm-sync-dida').checked;
+      const day = getDayData(planDateKey, true);
+
+      if (editingBlockId) {
+        const block = day.blocks.find(b => b.id === editingBlockId);
+        if (block) {
+          block.title = title;
+          block.startMin = startMin;
+          block.durationMin = durationMin;
+          block.color = color;
+          block.note = note;
+          savePlannerState();
+          renderPlanView();
+          if (block.source === 'dida') await pushDidaScheduleUpdate(block);
+        }
+      } else {
+        const newBlock = {
+          id: 'blk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          taskId: '',
+          source: wantDida ? 'dida' : 'local',
+          projectId: '',
+          projectName: wantDida ? '滴答清单' : '本地日程',
+          title,
+          note,
+          startMin,
+          durationMin,
+          color,
+          done: false,
+        };
+        if (wantDida) {
+          try {
+            const res = await fetch(`${cloudCfg.endpoint}/api/dida/task`, {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${cloudCfg.secret}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                title,
+                note,
+                startDate: toDidaIso(planDateKey, startMin),
+                dueDate: toDidaIso(planDateKey, startMin + durationMin),
+                isAllDay: false,
+                timeZone: 'Asia/Shanghai',
+              }),
+            });
+            const json = await res.json().catch(() => ({}));
+            if (res.ok && json.ok && json.task?.id) {
+              newBlock.taskId = json.task.id;
+              newBlock.projectId = json.task.projectId || '';
+              didaStatus.tasks.unshift(json.task);
+              showToast('已创建日程并同步到滴答清单');
+            } else {
+              newBlock.source = 'local';
+              showToast(`已添加到时间轴（滴答写入失败：${json.error || '请检查 MCP 工具权限'}）`);
+            }
+          } catch (err) {
+            newBlock.source = 'local';
+            showToast(`已添加到时间轴（滴答写入失败：${err.message}）`);
+          }
+        }
+        day.blocks.push(newBlock);
+        savePlannerState();
+        renderPlanView();
+      }
+      closeBlockModal();
+    }
+
+    function deleteEditingBlock() {
+      if (!editingBlockId) return;
+      const day = getDayData(planDateKey, false);
+      day.blocks = day.blocks.filter(b => b.id !== editingBlockId);
+      savePlannerState();
+      closeBlockModal();
+      renderPlanView();
+      showToast('已删除日程块');
+    }
+
+    /* ---- 右侧待办池 + 拖拽入时间轴 + Atelier Hour 完成度圆环 ---- */
+    function getAllTodoItems() {
+      const didaItems = didaStatus.tasks.map(t => ({
+        id: t.id,
+        source: 'dida',
+        title: t.title,
+        note: t.note || '',
+        projectId: t.projectId || '',
+        category: t.projectName || '滴答清单',
+        done: Boolean(t.done),
+        raw: t.raw || { id: t.id, projectId: t.projectId || '' },
+      }));
+      const localItems = plannerState.localTasks.map(t => ({
+        id: t.id,
+        source: 'local',
+        title: t.title,
+        note: t.note || '',
+        projectId: '',
+        category: t.category || '本地计划',
+        done: Boolean(t.done),
+      }));
+      return [...didaItems, ...localItems];
+    }
+
+    function setPlanFilter(f) {
+      planFilter = f;
+      renderPlanTodos();
+    }
+
+    function renderPlanTodos() {
+      const all = getAllTodoItems();
+      const didaCnt = all.filter(t => t.source === 'dida').length;
+      const localCnt = all.filter(t => t.source === 'local').length;
+      const tabs = [
+        { id: 'all', name: `全部 · ${all.length}` },
+        { id: 'dida', name: `滴答清单 · ${didaCnt}` },
+        { id: 'local', name: `本地计划 · ${localCnt}` },
+      ];
+      document.getElementById('plan-filter-tabs').innerHTML = tabs.map(tb => `
+        <button type="button" class="shape-tab ${planFilter === tb.id ? 'on' : ''}" onclick="setPlanFilter('${tb.id}')">${tb.name}</button>
+      `).join('');
+
+      const list = all
+        .filter(t => planFilter === 'all' || t.source === planFilter)
+        .sort((a, b) => Number(a.done) - Number(b.done));
+
+      const dayBlocks = getDayData(planDateKey, false).blocks;
+      const ul = document.getElementById('plan-todo-list');
+
+      if (!list.length) {
+        ul.innerHTML = `<li class="text-xs text-meta text-center py-6 rounded-lg border border-dashed" style="border-color:var(--frame-border)">暂无待办 · 在上方写一条任务，或连接滴答清单同步</li>`;
+        return;
+      }
+
+      ul.innerHTML = list.map(t => {
+        const scheduled = dayBlocks.find(b => b.source === t.source && b.taskId === t.id);
+        return `
+          <li class="plan-todo-item ${t.done ? 'is-done' : ''}"
+            draggable="${t.done ? 'false' : 'true'}"
+            ondragstart="onTodoDragStart(event, '${t.source}', '${escapeHtml(t.id)}')"
+            ondragend="onTodoDragEnd()">
+            <button type="button" class="plan-check ${t.done ? 'checked' : ''}"
+              onclick="toggleTodoDone('${t.source}', '${escapeHtml(t.id)}')"
+              title="${t.done ? '取消完成' : '勾选完成'}" aria-label="勾选完成 ${escapeHtml(t.title)}">${t.done ? '✓' : ''}</button>
+            <div class="flex-1 min-w-0">
+              <div class="todo-title text-xs font-medium leading-snug break-words" style="color:var(--ink-strong)">${escapeHtml(t.title)}</div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[10.5px] text-meta">
+                <span>${t.source === 'dida' ? '☁️ ' + escapeHtml(t.category) : '📝 本地'}</span>
+                ${scheduled ? `<span class="px-1.5 py-0.5 rounded-full" style="background:var(--panel);color:var(--ink-strong)">⏰ ${minToHHMM(scheduled.startMin)}</span>` : ''}
+              </div>
+            </div>
+            <div class="todo-actions">
+              ${!t.done ? `<button type="button" class="tb-tool-btn" onclick="quickScheduleTodo('${t.source}', '${escapeHtml(t.id)}')" title="一键排入今日时间轴" aria-label="将 ${escapeHtml(t.title)} 排入时间轴">⏰</button>` : ''}
+              ${t.source === 'local' ? `<button type="button" class="tb-tool-btn" onclick="deleteLocalTask('${escapeHtml(t.id)}')" title="删除待办" aria-label="删除 ${escapeHtml(t.title)}">×</button>` : ''}
+            </div>
+          </li>
+        `;
+      }).join('');
+    }
+
+    async function handleQuickAddTask(e) {
+      e.preventDefault();
+      const input = document.getElementById('plan-quick-input');
+      const title = (input.value || '').trim();
+      if (!title) return;
+      input.value = '';
+
+      const syncDida = didaStatus.connected && document.getElementById('plan-sync-to-dida').checked;
+      if (syncDida) {
+        try {
+          const res = await fetch(`${cloudCfg.endpoint}/api/dida/task`, {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${cloudCfg.secret}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ title }),
+          });
+          const json = await res.json().catch(() => ({}));
+          if (res.ok && json.ok) {
+            if (json.task?.id) {
+              didaStatus.tasks.unshift({ ...json.task, done: false });
+              renderPlanView();
+            } else {
+              await syncDidaTasks(true);
+            }
+            showToast(`已添加到滴答清单 · ${title}`);
+            return;
+          }
+          showToast(`滴答新建失败（${json.error || '未知错误'}），已存入本地计划`);
+        } catch (err) {
+          showToast(`滴答新建失败（${err.message}），已存入本地计划`);
+        }
+      }
+
+      plannerState.localTasks.unshift({
+        id: 'lt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        title,
+        note: '',
+        category: '本地计划',
+        date: planDateKey,
+        done: false,
+        createdAt: Date.now(),
+      });
+      savePlannerState();
+      renderPlanView();
+      showToast(`已添加待办 · ${title}`);
+    }
+
+    async function toggleTodoDone(source, id) {
+      if (source === 'local') {
+        const task = plannerState.localTasks.find(t => t.id === id);
+        if (!task) return;
+        task.done = !task.done;
+        const blk = getDayData(planDateKey, false).blocks.find(b => b.source === 'local' && b.taskId === id);
+        if (blk) blk.done = task.done;
+        savePlannerState();
+        renderPlanView();
+        if (task.done && appState.sound) playDingSound();
+      } else {
+        const task = didaStatus.tasks.find(t => t.id === id);
+        if (!task) return;
+        task.done = !task.done;
+        const blk = getDayData(planDateKey, false).blocks.find(b => b.source === 'dida' && b.taskId === id);
+        if (blk) blk.done = task.done;
+        savePlannerState();
+        renderPlanView();
+        if (task.done) {
+          if (appState.sound) playDingSound();
+          await pushDidaComplete(task);
+        }
+      }
+    }
+
+    function deleteLocalTask(id) {
+      plannerState.localTasks = plannerState.localTasks.filter(t => t.id !== id);
+      savePlannerState();
+      renderPlanView();
+    }
+
+    function findNextFreeMinute(dateKey) {
+      const blocks = getDayData(dateKey, false).blocks;
+      const nowH = Math.max(9, Math.min(20, new Date().getHours()));
+      for (let m = nowH * 60; m <= 22 * 60; m += 30) {
+        const clash = blocks.some(b => m < b.startMin + b.durationMin && m + 60 > b.startMin);
+        if (!clash) return m;
+      }
+      return 10 * 60;
+    }
+
+    async function scheduleTodoToTimeline(source, id, startMin) {
+      const all = getAllTodoItems();
+      const task = all.find(t => t.source === source && t.id === id);
+      if (!task) return;
+      const day = getDayData(planDateKey, true);
+      const snapped = Math.max(HOUR_START * 60, Math.min((HOUR_END - 1) * 60, Math.round(startMin / 15) * 15));
+      let block = day.blocks.find(b => b.source === source && b.taskId === id);
+
+      if (block) {
+        block.startMin = snapped;
+      } else {
+        block = {
+          id: 'blk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          taskId: task.id,
+          source: task.source,
+          projectId: task.projectId || '',
+          projectName: task.category || '',
+          title: task.title,
+          note: task.note || '',
+          startMin: snapped,
+          durationMin: 60,
+          color: source === 'dida' ? 'sky' : 'matcha',
+          done: Boolean(task.done),
+        };
+        day.blocks.push(block);
+      }
+      savePlannerState();
+      renderPlanView();
+      if (source === 'dida') {
+        await pushDidaScheduleUpdate(block);
+      } else {
+        showToast(`已排入时间轴 · ${minToHHMM(snapped)}`);
+      }
+    }
+
+    function quickScheduleTodo(source, id) {
+      const freeMin = findNextFreeMinute(planDateKey);
+      scheduleTodoToTimeline(source, id, freeMin);
+    }
+
+    function onTodoDragStart(e, source, id) {
+      dragTodoPayload = { source, id };
+      e.dataTransfer.effectAllowed = 'copyMove';
+      e.dataTransfer.setData('text/plain', JSON.stringify(dragTodoPayload));
+    }
+
+    function onTodoDragEnd() {
+      dragTodoPayload = null;
+      document.getElementById('timeline-canvas')?.classList.remove('drag-target-active');
+      const ghost = document.getElementById('timeline-drop-ghost');
+      if (ghost) ghost.style.display = 'none';
+    }
+
+    function calcMinuteFromClientY(clientY) {
+      const canvas = document.getElementById('timeline-canvas');
+      const rect = canvas.getBoundingClientRect();
+      const y = Math.max(0, Math.min(rect.height - 32, clientY - rect.top));
+      const rawMin = HOUR_START * 60 + (y / PX_PER_HOUR) * 60;
+      return Math.max(HOUR_START * 60, Math.min((HOUR_END - 1) * 60, Math.round(rawMin / 15) * 15));
+    }
+
+    function onTimelineDragOver(e) {
+      if (!dragTodoPayload) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'copy';
+      const min = calcMinuteFromClientY(e.clientY);
+      const canvas = document.getElementById('timeline-canvas');
+      const ghost = document.getElementById('timeline-drop-ghost');
+      canvas.classList.add('drag-target-active');
+      ghost.style.display = 'block';
+      ghost.style.top = `${((min - HOUR_START * 60) / 60) * PX_PER_HOUR}px`;
+      ghost.style.height = `${PX_PER_HOUR - 4}px`;
+      ghost.textContent = `松手排入 ${minToHHMM(min)} - ${minToHHMM(min + 60)}`;
+    }
+
+    function onTimelineDragLeave(e) {
+      if (e.target === document.getElementById('timeline-canvas')) {
+        document.getElementById('timeline-drop-ghost').style.display = 'none';
+      }
+    }
+
+    function onTimelineDrop(e) {
+      e.preventDefault();
+      const ghost = document.getElementById('timeline-drop-ghost');
+      if (ghost) ghost.style.display = 'none';
+      document.getElementById('timeline-canvas')?.classList.remove('drag-target-active');
+
+      let payload = dragTodoPayload;
+      if (!payload) {
+        try { payload = JSON.parse(e.dataTransfer.getData('text/plain')); } catch {}
+      }
+      if (!payload || !payload.id) return;
+      const min = calcMinuteFromClientY(e.clientY);
+      scheduleTodoToTimeline(payload.source, payload.id, min);
+      dragTodoPayload = null;
+    }
+
+    function renderPlanProgress() {
+      const day = getDayData(planDateKey, false);
+      const allTodos = getAllTodoItems();
+      const unlinkedBlocks = day.blocks.filter(b => !b.taskId);
+      const total = allTodos.length + unlinkedBlocks.length;
+      const done = allTodos.filter(t => t.done).length + unlinkedBlocks.filter(b => b.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      const circ = 2 * Math.PI * 50;
+      const fg = document.getElementById('plan-ring-fg');
+      if (fg) fg.style.strokeDashoffset = String(circ * (1 - pct / 100));
+      document.getElementById('plan-ring-pct').textContent = `${pct}%`;
+      document.getElementById('plan-ring-num').textContent = `${done} / ${total} 项`;
+
+      const groups = [
+        { name: '时间轴日程', total: day.blocks.length, done: day.blocks.filter(b => b.done).length },
+        { name: '滴答清单', total: didaStatus.tasks.length, done: didaStatus.tasks.filter(t => t.done).length },
+        { name: '本地待办', total: plannerState.localTasks.length, done: plannerState.localTasks.filter(t => t.done).length },
+      ];
+      document.getElementById('plan-progress-bars').innerHTML = groups.map(g => {
+        const p = g.total ? Math.round((g.done / g.total) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between text-[11px] text-meta mb-1">
+              <span>${g.name}</span>
+              <span>${g.done} / ${g.total}</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:rgba(138,110,74,0.16)">
+              <div class="h-full rounded-full transition-all duration-300" style="width:${p}%; background:var(--ink-strong)"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ---- DIY 自由贴纸系统（28 款水彩烘焙 + 文字便签 + 本地上传图片） ---- */
+    function toggleStickerDrawer() {
+      stickerDrawerOpen = !stickerDrawerOpen;
+      document.getElementById('sticker-drawer').classList.toggle('hidden', !stickerDrawerOpen);
+      document.getElementById('sticker-drawer-btn').setAttribute('aria-expanded', stickerDrawerOpen ? 'true' : 'false');
+    }
+
+    function switchStickerTab(tab) {
+      stickerTab = tab;
+      ['bakery', 'note', 'image'].forEach(t => {
+        document.getElementById('st-tab-' + t)?.classList.toggle('on', t === tab);
+        document.getElementById('st-panel-' + t)?.classList.toggle('hidden', t !== tab);
+      });
+    }
+
+    function renderStickerDrawerBakery() {
+      const el = document.getElementById('st-panel-bakery');
+      if (!el || el.dataset.built) return;
+      el.innerHTML = BREAD_SHAPES.map(s => `
+        <button type="button" class="sticker-pick-btn" onclick="addBakerySticker('${s.id}')" title="点击把「${s.name}」贴到时间轴">
+          <img src="${ASSETS[s.id]}" alt="${s.name}" loading="lazy" />
+          <span class="truncate max-w-full">${s.name}</span>
+        </button>
+      `).join('');
+      el.dataset.built = '1';
+    }
+
+    function nextStickerSpot() {
+      const scroller = document.getElementById('timeline-scroll');
+      const viewTop = scroller ? scroller.scrollTop : 80;
+      const day = getDayData(planDateKey, true);
+      const maxZ = day.stickers.reduce((m, s) => Math.max(m, s.z || 10), 10);
+      return {
+        x: Math.round(18 + Math.random() * 52),
+        y: Math.round(viewTop + 70 + Math.random() * 140),
+        rotate: Math.round((Math.random() - 0.5) * 14),
+        z: maxZ + 1,
+      };
+    }
+
+    function addBakerySticker(shapeId) {
+      const day = getDayData(planDateKey, true);
+      const spot = nextStickerSpot();
+      const stk = {
+        id: 'stk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+        type: 'bakery',
+        shape: shapeId,
+        x: spot.x,
+        y: spot.y,
+        scale: 1,
+        rotate: spot.rotate,
+        z: spot.z,
+      };
+      day.stickers.push(stk);
+      selectedStickerId = stk.id;
+      savePlannerState();
+      renderTimelineStickers();
+      showToast(`已贴上水彩贴纸 · ${shapeMeta(shapeId).name}`);
+    }
+
+    function addNoteSticker() {
+      const input = document.getElementById('sticker-note-input');
+      const text = (input.value || '').trim();
+      if (!text) {
+        showToast('请先写一句话或便签文字');
+        return;
+      }
+      const style = document.getElementById('sticker-note-style').value || 'card';
+      const tone = document.getElementById('sticker-note-tone').value || 'butter';
+      const day = getDayData(planDateKey, true);
+      const spot = nextStickerSpot();
+      const stk = {
+        id: 'stk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+        type: 'note',
+        text,
+        style,
+        tone,
+        x: spot.x,
+        y: spot.y,
+        scale: 1,
+        rotate: Math.round((Math.random() - 0.5) * 6),
+        z: spot.z,
+      };
+      day.stickers.push(stk);
+      input.value = '';
+      selectedStickerId = stk.id;
+      savePlannerState();
+      renderTimelineStickers();
+      showToast('已贴上文字便签贴纸');
+    }
+
+    function handleStickerImageUpload(e) {
+      const file = e.target.files?.[0];
+      e.target.value = '';
+      if (!file) return;
+      const caption = (document.getElementById('sticker-photo-caption').value || '').trim();
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 340;
+          const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
+          const w = Math.max(1, Math.round(img.width * ratio));
+          const h = Math.max(1, Math.round(img.height * ratio));
+          const cvs = document.createElement('canvas');
+          cvs.width = w;
+          cvs.height = h;
+          cvs.getContext('2d').drawImage(img, 0, 0, w, h);
+          let dataUrl = cvs.toDataURL('image/webp', 0.82);
+          if (!dataUrl.startsWith('data:image/webp')) {
+            dataUrl = cvs.toDataURL('image/png');
+          }
+          const day = getDayData(planDateKey, true);
+          const spot = nextStickerSpot();
+          const stk = {
+            id: 'stk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+            type: 'image',
+            src: dataUrl,
+            caption,
+            x: spot.x,
+            y: spot.y,
+            scale: 1,
+            rotate: Math.round((Math.random() - 0.5) * 8),
+            z: spot.z,
+          };
+          day.stickers.push(stk);
+          document.getElementById('sticker-photo-caption').value = '';
+          selectedStickerId = stk.id;
+          savePlannerState();
+          renderTimelineStickers();
+          showToast('已贴上自定义图片贴纸');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function selectSticker(id) {
+      if (selectedStickerId === id) return;
+      selectedStickerId = id;
+      renderTimelineStickers();
+    }
+
+    function transformSticker(e, id, patch) {
+      e.stopPropagation();
+      const day = getDayData(planDateKey, false);
+      const stk = day.stickers.find(s => s.id === id);
+      if (!stk) return;
+      if (patch.dScale) stk.scale = Math.max(0.5, Math.min(2.4, Number((stk.scale + patch.dScale).toFixed(2))));
+      if (patch.dRotate) stk.rotate = Math.max(-45, Math.min(45, (stk.rotate || 0) + patch.dRotate));
+      if (patch.top) {
+        const maxZ = day.stickers.reduce((m, s) => Math.max(m, s.z || 10), 10);
+        stk.z = maxZ + 1;
+      }
+      savePlannerState();
+      renderTimelineStickers();
+    }
+
+    function editNoteStickerText(e, id) {
+      e.stopPropagation();
+      const day = getDayData(planDateKey, false);
+      const stk = day.stickers.find(s => s.id === id);
+      if (!stk || stk.type !== 'note') return;
+      const next = prompt('修改贴纸文字：', stk.text || '');
+      if (next === null) return;
+      const clean = next.trim().slice(0, 120);
+      if (!clean) return;
+      stk.text = clean;
+      savePlannerState();
+      renderTimelineStickers();
+    }
+
+    function deleteSticker(e, id) {
+      e.stopPropagation();
+      const day = getDayData(planDateKey, false);
+      day.stickers = day.stickers.filter(s => s.id !== id);
+      if (selectedStickerId === id) selectedStickerId = null;
+      savePlannerState();
+      renderTimelineStickers();
+    }
+
+    function renderTimelineStickers() {
+      const layer = document.getElementById('timeline-stickers');
+      const day = getDayData(planDateKey, false);
+      layer.innerHTML = day.stickers.map(s => {
+        const isSel = selectedStickerId === s.id;
+        let inner = '';
+        if (s.type === 'bakery') {
+          const src = ASSETS[s.shape] || ASSETS.croissant;
+          inner = `<img src="${src}" class="sticker-bakery-img" alt="${escapeHtml(shapeMeta(s.shape).name)}" />`;
+        } else if (s.type === 'note') {
+          inner = `<div class="sticker-note-box sn-style-${escapeHtml(s.style || 'card')} sn-tone-${escapeHtml(s.tone || 'butter')}">${escapeHtml(s.text || '')}</div>`;
+        } else if (s.type === 'image' && s.src) {
+          inner = `<div class="sticker-photo-box"><img src="${s.src}" alt="${escapeHtml(s.caption || '贴纸图片')}" />${s.caption ? `<div class="sticker-photo-cap">${escapeHtml(s.caption)}</div>` : ''}</div>`;
+        }
+        const hud = isSel ? `
+          <div class="sticker-hud" onpointerdown="event.stopPropagation()">
+            <button type="button" onclick="transformSticker(event, '${escapeHtml(s.id)}', { dScale: -0.15 })" title="缩小">−</button>
+            <button type="button" onclick="transformSticker(event, '${escapeHtml(s.id)}', { dScale: 0.15 })" title="放大">＋</button>
+            <button type="button" onclick="transformSticker(event, '${escapeHtml(s.id)}', { dRotate: -8 })" title="左旋">↺</button>
+            <button type="button" onclick="transformSticker(event, '${escapeHtml(s.id)}', { dRotate: 8 })" title="右旋">↻</button>
+            <button type="button" onclick="transformSticker(event, '${escapeHtml(s.id)}', { top: true })" title="置顶">置顶</button>
+            ${s.type === 'note' ? `<button type="button" onclick="editNoteStickerText(event, '${escapeHtml(s.id)}')" title="改字">✎</button>` : ''}
+            <button type="button" onclick="deleteSticker(event, '${escapeHtml(s.id)}')" title="删除">×</button>
+          </div>
+        ` : '';
+        return `
+          <div class="canvas-sticker ${isSel ? 'selected' : ''}"
+            style="left:${s.x}%; top:${s.y}px; z-index:${s.z || 10}; transform:scale(${s.scale || 1}) rotate(${s.rotate || 0}deg);"
+            onpointerdown="startStickerDrag(event, '${escapeHtml(s.id)}')">
+            ${hud}
+            ${inner}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startStickerDrag(e, id) {
+      e.stopPropagation();
+      if (e.button !== 0 || e.target.closest('.sticker-hud')) return;
+      const day = getDayData(planDateKey, false);
+      const stk = day.stickers.find(s => s.id === id);
+      if (!stk) return;
+
+      if (selectedStickerId !== id) {
+        selectedStickerId = id;
+        renderTimelineStickers();
+      }
+      const layer = document.getElementById('timeline-stickers');
+      const el = [...layer.children].find(c => c.getAttribute('onpointerdown')?.includes(id));
+      if (!el) return;
+
+      const rect = layer.getBoundingClientRect();
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const origX = stk.x;
+      const origY = stk.y;
+      let moved = false;
+      el.classList.add('is-dragging');
+
+      const onMove = (ev) => {
+        const dx = ev.clientX - startX;
+        const dy = ev.clientY - startY;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
+        const pctDx = rect.width ? (dx / rect.width) * 100 : 0;
+        stk.x = Math.max(-2, Math.min(92, Number((origX + pctDx).toFixed(2))));
+        stk.y = Math.max(0, Math.min(1080, Math.round(origY + dy)));
+        el.style.left = `${stk.x}%`;
+        el.style.top = `${stk.y}px`;
+      };
+      const onUp = () => {
+        el.classList.remove('is-dragging');
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        if (moved) savePlannerState();
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    }
+
+    function renderPlanView() {
+      renderPlanDateHeader();
+      renderTimelineGrid();
+      renderTimelineBlocks();
+      renderTimelineStickers();
+      renderPlanTodos();
+      renderPlanProgress();
+      updateDidaVisuals();
+    }
+
     function init() {
       document.getElementById('toaster-front-img').src = ASSETS.toaster;
       updateHeaderMeta();
@@ -2237,11 +4763,18 @@
       renderCategoryNav();
       setRoastLevel(selectedRoast);
       updateToasterPreviewBread(false);
+      updateWorkshopHeaderBar();
       renderShelf();
+      updatePlanNavBadge();
       setSyncVisual(cloudCfg.endpoint && cloudCfg.secret ? 'synced' : 'idle');
       if (cloudCfg.endpoint && cloudCfg.secret && cloudCfg.autoSync) {
         cloudPull({ silent: true, smart: true });
+        pullPlannerFromCloud({ silent: true, smart: true });
+        checkDidaStatus();
       }
+      setInterval(() => {
+        if (currentView === 'plan') renderTimelineGrid();
+      }, 60000);
     }
 
     init();
