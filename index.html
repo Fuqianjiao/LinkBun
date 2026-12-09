@@ -1027,6 +1027,12 @@
     }
 
     /* ============ 计划面板：Atelier Hour × Muse 时间轴与 DIY 贴纸画布 ============ */
+    .content-inner.is-plan-wide { max-width: 1360px; }
+
+    .bookmark-cats-wrap { transition: opacity 0.2s ease; }
+    .bookmark-cats-wrap.is-dimmed { opacity: 0.68; }
+    .bookmark-cats-wrap.is-dimmed:hover { opacity: 1; }
+
     .plan-header {
       display: flex;
       flex-wrap: wrap;
@@ -1053,8 +1059,8 @@
       padding: 4px 8px;
     }
     .plan-date-btn {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 999px;
       border: 0;
       background: transparent;
@@ -1063,13 +1069,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: 16px;
       transition: background 0.16s;
     }
     .plan-date-btn:hover { background: var(--chip); }
     .plan-date-label {
       font-family: "Songti SC", "STSong", Georgia, serif;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 600;
       color: var(--ink-strong);
       padding: 0 4px;
@@ -1078,61 +1084,85 @@
 
     .plan-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 318px;
-      gap: 16px;
+      grid-template-columns: minmax(0, 1fr) 356px;
+      gap: 18px;
       align-items: start;
     }
-    @media (max-width: 1040px) {
+    @media (max-width: 1080px) {
       .plan-grid { grid-template-columns: 1fr; }
     }
 
-    /* DIY 贴纸抽屉 */
-    .sticker-drawer {
+    /* 右侧滑出 DIY 贴纸浮层抽屉（绝不下推/裁切时间轴） */
+    .sticker-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 54;
+      background: rgba(58, 42, 26, 0.16);
+      backdrop-filter: blur(1px);
+    }
+    .sticker-drawer-backdrop.hidden { display: none; }
+    .sticker-drawer-panel {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      bottom: 14px;
+      width: min(358px, calc(100vw - 24px));
+      z-index: 55;
       background: var(--frame-bg);
       border: 1.5px solid var(--frame-border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.45);
-    }
-    .sticker-bakery-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-      gap: 6px;
-      max-height: 156px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-    .sticker-pick-btn {
+      border-radius: 12px;
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.5), -10px 12px 36px rgba(58, 42, 26, 0.22);
+      padding: 16px;
       display: flex;
       flex-direction: column;
+      gap: 12px;
+      color: var(--ink);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .sticker-drawer-panel.hidden { display: none; }
+    .sticker-bakery-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+      align-content: start;
+    }
+    .sticker-bakery-strip::-webkit-scrollbar { width: 6px; }
+    .sticker-bakery-strip::-webkit-scrollbar-thumb { background: rgba(110, 82, 52, 0.36); border-radius: 99px; }
+    .sticker-pick-btn {
+      display: flex;
       align-items: center;
-      gap: 2px;
-      padding: 5px 3px;
-      border-radius: 8px;
+      justify-content: center;
+      padding: 8px;
+      border-radius: 10px;
       border: 1px solid var(--frame-border);
-      background: rgba(255, 253, 248, 0.72);
+      background: rgba(255, 253, 248, 0.78);
       cursor: pointer;
-      font-size: 10.5px;
-      color: var(--ink-meta);
-      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
     }
     .sticker-pick-btn:hover {
       transform: translateY(-2px);
       background: #fffdf8;
       border-color: var(--frame-border-hover);
-      color: var(--ink-strong);
+      box-shadow: 0 4px 10px rgba(86, 66, 46, 0.10);
     }
-    .sticker-pick-btn img { width: 36px; height: 36px; object-fit: contain; pointer-events: none; }
+    .sticker-pick-btn img { width: 54px; height: 54px; object-fit: contain; pointer-events: none; }
 
-    /* 苹果日历 × Muse 时间轴舞台 */
+    /* 苹果日历 × Muse 时间轴舞台（顶栏与滚动区彻底分离，上下留白永不裁切） */
     .timeline-card {
       background: var(--frame-bg);
       border: 1.5px solid var(--frame-border);
       border-radius: 10px;
       box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.48), 0 4px 16px rgba(96, 72, 44, 0.05);
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
     .timeline-toolbar {
+      position: relative;
+      z-index: 30;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1140,24 +1170,53 @@
       gap: 8px;
       padding: 11px 14px;
       border-bottom: 1px dashed var(--ink-faint);
-      background: rgba(255, 253, 248, 0.55);
+      background: var(--frame-bg);
     }
+    .timeline-help-wrap { position: relative; display: inline-flex; align-items: center; }
+    .timeline-help-pop {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 6px);
+      width: 248px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--ink-strong);
+      color: var(--frame-bg);
+      font-size: 12px;
+      line-height: 1.55;
+      box-shadow: 0 10px 26px rgba(48, 34, 20, 0.28);
+      z-index: 45;
+    }
+    .timeline-help-pop.hidden { display: none; }
+
     .timeline-scroll {
       position: relative;
-      height: 640px;
+      height: 660px;
       overflow-y: auto;
       overflow-x: hidden;
+      scroll-padding-top: 20px;
       background-color: #fdfbf6;
       background-image: radial-gradient(rgba(166, 140, 98, 0.16) 1px, transparent 1.1px);
       background-size: 20px 20px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(110, 82, 52, 0.44) rgba(160, 134, 96, 0.10);
     }
-    .timeline-scroll::-webkit-scrollbar { width: 6px; }
-    .timeline-scroll::-webkit-scrollbar-thumb { background: var(--ink-faint); border-radius: 3px; }
+    .timeline-scroll::-webkit-scrollbar { width: 8px; }
+    .timeline-scroll::-webkit-scrollbar-track { background: rgba(160, 134, 96, 0.10); }
+    .timeline-scroll::-webkit-scrollbar-thumb {
+      background: rgba(110, 82, 52, 0.44);
+      border-radius: 99px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    .timeline-scroll::-webkit-scrollbar-thumb:hover { background: rgba(86, 66, 46, 0.65); background-clip: content-box; }
+
     .timeline-canvas {
       position: relative;
-      height: 1152px; /* 18 小时 (06:00-24:00) × 64px */
+      height: 1196px; /* 20px 顶留白 + 18 小时 × 64px + 24px 底留白 */
       width: 100%;
       user-select: none;
+      overflow: hidden;
     }
     .timeline-hour-row {
       position: absolute;
@@ -1169,21 +1228,21 @@
       pointer-events: auto;
     }
     .timeline-hour-label {
-      width: 54px;
-      flex: 0 0 54px;
+      width: 58px;
+      flex: 0 0 58px;
       text-align: right;
       padding-right: 10px;
       font-family: var(--serif);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--ink-meta);
-      transform: translateY(-7px);
+      transform: translateY(-8px);
       pointer-events: none;
     }
     .timeline-hour-line {
       flex: 1;
       height: 100%;
-      border-top: 1px solid rgba(154, 128, 92, 0.22);
+      border-top: 1px solid rgba(154, 128, 92, 0.24);
       position: relative;
     }
     .timeline-hour-line::after {
@@ -1192,21 +1251,21 @@
       left: 0;
       right: 0;
       top: 50%;
-      border-top: 1px dashed rgba(154, 128, 92, 0.11);
+      border-top: 1px dashed rgba(154, 128, 92, 0.12);
       pointer-events: none;
     }
     .timeline-canvas.drag-target-active .timeline-hour-line {
-      background: rgba(198, 154, 87, 0.04);
+      background: rgba(198, 154, 87, 0.05);
     }
 
-    /* 实时当前时刻红金指针线 */
+    /* 实时当前时刻红金指针线 + 左侧时间小签 */
     .timeline-now-line {
       position: absolute;
-      left: 48px;
+      left: 54px;
       right: 8px;
       height: 2px;
-      background: #c86d54;
-      z-index: 18;
+      background: #c85c42;
+      z-index: 20;
       pointer-events: none;
     }
     .timeline-now-line::before {
@@ -1217,22 +1276,57 @@
       width: 9px;
       height: 9px;
       border-radius: 999px;
-      background: #c86d54;
+      background: #c85c42;
     }
+    .timeline-now-badge {
+      position: absolute;
+      left: -50px;
+      top: -10px;
+      width: 44px;
+      text-align: center;
+      padding: 1px 4px;
+      border-radius: 999px;
+      background: #c85c42;
+      color: #fffdf8;
+      font-family: var(--serif);
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      box-shadow: 0 2px 6px rgba(180, 74, 48, 0.26);
+    }
+
+    /* 当日空白时间轴轻引导 */
+    .timeline-empty-hint {
+      position: absolute;
+      left: 50%;
+      top: 230px;
+      transform: translateX(-50%);
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: rgba(250, 245, 232, 0.92);
+      border: 1px dashed var(--frame-border-hover);
+      color: var(--ink-meta);
+      font-size: 12.5px;
+      text-align: center;
+      pointer-events: none;
+      z-index: 8;
+      max-width: 82%;
+    }
+    .timeline-empty-hint.hidden { display: none; }
 
     /* 拖入待办时的吸附预览框 */
     .timeline-drop-ghost {
       position: absolute;
-      left: 60px;
+      left: 64px;
       right: 14px;
       border-radius: 10px;
       border: 1.5px dashed var(--gold);
-      background: rgba(250, 236, 198, 0.62);
+      background: rgba(250, 236, 198, 0.70);
       color: var(--ink-strong);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       padding: 6px 12px;
-      z-index: 25;
+      z-index: 26;
       pointer-events: none;
       display: none;
     }
@@ -1240,12 +1334,12 @@
     /* 日程时间块（Muse 柔粉/奶油卡片 + 左侧色条） */
     .timeline-blocks-layer {
       position: absolute;
-      left: 60px;
+      left: 64px;
       right: 12px;
       top: 0;
       bottom: 0;
       pointer-events: none;
-      z-index: 10;
+      z-index: 12;
     }
     .time-block {
       position: absolute;
@@ -1274,25 +1368,25 @@
       border-radius: 99px;
       background: var(--block-accent, #c97f8d);
     }
-    .time-block:hover { box-shadow: 0 6px 16px rgba(86, 66, 46, 0.14); z-index: 16; }
+    .time-block:hover { box-shadow: 0 6px 16px rgba(86, 66, 46, 0.14); z-index: 18; }
     .time-block.is-dragging { cursor: grabbing; opacity: 0.92; box-shadow: 0 12px 24px rgba(86, 66, 46, 0.22); z-index: 40; }
     .time-block.is-done { opacity: 0.68; }
     .time-block.is-done .tb-title { text-decoration: line-through; }
 
-    .tb-tone-blush    { background: rgba(247, 223, 229, 0.92); --block-accent: #c77b8b; }
-    .tb-tone-butter   { background: rgba(251, 238, 198, 0.92); --block-accent: #c69141; }
-    .tb-tone-matcha   { background: rgba(224, 237, 217, 0.92); --block-accent: #6c9660; }
-    .tb-tone-sky      { background: rgba(219, 235, 242, 0.92); --block-accent: #5b8da3; }
-    .tb-tone-lavender { background: rgba(235, 226, 245, 0.92); --block-accent: #8a73ad; }
+    .tb-tone-blush    { background: rgba(247, 223, 229, 0.94); --block-accent: #c77b8b; }
+    .tb-tone-butter   { background: rgba(251, 238, 198, 0.94); --block-accent: #c69141; }
+    .tb-tone-matcha   { background: rgba(224, 237, 217, 0.94); --block-accent: #6c9660; }
+    .tb-tone-sky      { background: rgba(219, 235, 242, 0.94); --block-accent: #5b8da3; }
+    .tb-tone-lavender { background: rgba(235, 226, 245, 0.94); --block-accent: #8a73ad; }
 
     .tb-head {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       min-width: 0;
     }
     .tb-title {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--ink-strong);
       overflow: hidden;
@@ -1302,7 +1396,7 @@
     }
     .tb-time {
       font-family: var(--serif);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--ink-meta);
       display: flex;
@@ -1311,42 +1405,42 @@
     }
     .tb-dida-badge {
       font-family: var(--zh);
-      font-size: 10px;
-      padding: 0 5px;
+      font-size: 11px;
+      padding: 0 6px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.78);
       border: 1px solid rgba(110, 84, 54, 0.22);
       color: var(--ink-strong);
     }
     .tb-tools {
       display: flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       opacity: 0;
       transition: opacity 0.15s;
     }
     .time-block:hover .tb-tools,
     .time-block:focus-within .tb-tools { opacity: 1; }
     .tb-tool-btn {
-      width: 22px;
-      height: 22px;
-      border-radius: 5px;
-      border: 1px solid rgba(110, 84, 54, 0.22);
-      background: rgba(255, 253, 248, 0.92);
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid rgba(110, 84, 54, 0.24);
+      background: rgba(255, 253, 248, 0.95);
       color: var(--ink-strong);
-      font-size: 11px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
     }
-    .tb-tool-btn:hover { background: #fff; }
+    .tb-tool-btn:hover { background: #fff; border-color: var(--frame-border-hover); }
     .tb-resize-handle {
       position: absolute;
       left: 12px;
       right: 12px;
       bottom: 0;
-      height: 8px;
+      height: 9px;
       cursor: ns-resize;
       display: flex;
       align-items: center;
@@ -1354,24 +1448,25 @@
     }
     .tb-resize-handle::after {
       content: "";
-      width: 28px;
+      width: 30px;
       height: 2.5px;
       border-radius: 99px;
-      background: rgba(86, 66, 46, 0.24);
+      background: rgba(86, 66, 46, 0.28);
       opacity: 0;
       transition: opacity 0.15s;
     }
     .time-block:hover .tb-resize-handle::after { opacity: 1; }
 
-    /* DIY 自由贴纸层（覆盖在时间轴上，可自由拖拽/缩放/旋转） */
+    /* DIY 自由贴纸层（严格限制在时间轴内容区内，悬停/选中才显示控制柄） */
     .timeline-stickers-layer {
       position: absolute;
-      left: 56px;
-      right: 8px;
-      top: 0;
-      bottom: 0;
+      left: 60px;
+      right: 10px;
+      top: 16px;
+      bottom: 12px;
       pointer-events: none;
-      z-index: 22;
+      overflow: hidden;
+      z-index: 15;
     }
     .canvas-sticker {
       position: absolute;
@@ -1379,18 +1474,23 @@
       cursor: grab;
       transform-origin: center center;
       touch-action: none;
+      border-radius: 10px;
+    }
+    .canvas-sticker:hover {
+      outline: 1px dashed rgba(184, 132, 53, 0.65);
+      outline-offset: 4px;
     }
     .canvas-sticker.selected {
       outline: 1.5px dashed var(--gold);
       outline-offset: 4px;
-      border-radius: 10px;
+      z-index: 35 !important;
     }
     .canvas-sticker.is-dragging { cursor: grabbing; }
     .sticker-bakery-img {
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
       object-fit: contain;
-      filter: drop-shadow(0 5px 10px rgba(78, 56, 32, 0.16));
+      filter: drop-shadow(0 5px 10px rgba(78, 56, 32, 0.15));
       pointer-events: none;
       display: block;
     }
@@ -1412,7 +1512,7 @@
       display: block;
     }
     .sticker-photo-cap {
-      font-size: 10.5px;
+      font-size: 11px;
       color: var(--ink-meta);
       text-align: center;
       padding-top: 4px;
@@ -1422,17 +1522,17 @@
     }
     .sticker-note-box {
       max-width: 210px;
-      min-width: 92px;
+      min-width: 96px;
       padding: 8px 12px;
       color: var(--ink-strong);
-      font-size: 12.5px;
+      font-size: 13px;
       line-height: 1.45;
       word-break: break-word;
       white-space: pre-wrap;
       box-shadow: 0 6px 16px rgba(78, 56, 32, 0.13);
       pointer-events: none;
     }
-    .sn-style-ribbon { border-radius: 12px; font-size: 15px; font-weight: 700; padding: 6px 14px; border: 1.5px solid rgba(110, 82, 46, 0.2); }
+    .sn-style-ribbon { border-radius: 12px; font-size: 14.5px; font-weight: 700; padding: 6px 14px; border: 1.5px solid rgba(110, 82, 46, 0.2); }
     .sn-style-bubble { border-radius: 16px 16px 16px 4px; border: 1px solid rgba(110, 82, 46, 0.18); }
     .sn-style-card   { border-radius: 10px; border: 1px solid rgba(110, 82, 46, 0.22); }
     .sn-style-stamp  { border-radius: 999px; padding: 5px 14px; border: 1.5px dashed rgba(110, 82, 46, 0.42); font-family: var(--serif); font-weight: 600; text-align: center; }
@@ -1451,7 +1551,7 @@
       display: flex;
       align-items: center;
       gap: 3px;
-      padding: 3px 5px;
+      padding: 3px 6px;
       border-radius: 999px;
       background: var(--ink-strong);
       color: var(--frame-bg);
@@ -1463,19 +1563,19 @@
       border: 0;
       background: transparent;
       color: var(--frame-bg);
-      font-size: 11px;
+      font-size: 11.5px;
       padding: 2px 5px;
       border-radius: 99px;
       cursor: pointer;
     }
-    .sticker-hud button:hover { background: rgba(255, 255, 255, 0.18); }
+    .sticker-hud button:hover { background: rgba(255, 255, 255, 0.20); }
 
     /* Atelier Hour 风右侧待办池 & 完成度圆环 */
     .plan-side-card {
       background: var(--frame-bg);
       border: 1.5px solid var(--frame-border);
       border-radius: 10px;
-      padding: 14px 15px;
+      padding: 15px 16px;
       box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.45);
     }
     .plan-todo-list {
@@ -1484,28 +1584,28 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      max-height: 350px;
+      gap: 8px;
+      max-height: 360px;
       overflow-y: auto;
     }
     .plan-todo-item {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
-      padding: 8px 9px;
+      gap: 9px;
+      padding: 9px 10px;
       border-radius: 9px;
-      background: rgba(255, 253, 248, 0.80);
+      background: rgba(255, 253, 248, 0.84);
       border: 1px solid var(--frame-border);
       cursor: grab;
       transition: background 0.16s, border-color 0.16s, transform 0.15s;
     }
     .plan-todo-item:hover { background: #fffdf8; border-color: var(--frame-border-hover); }
-    .plan-todo-item.is-done { opacity: 0.65; }
+    .plan-todo-item.is-done { opacity: 0.68; }
     .plan-todo-item.is-done .todo-title { text-decoration: line-through; color: var(--ink-meta); }
     .plan-check {
-      width: 18px;
-      height: 18px;
-      flex: 0 0 18px;
+      width: 19px;
+      height: 19px;
+      flex: 0 0 19px;
       margin-top: 1px;
       border-radius: 5px;
       border: 1.5px solid var(--ink-meta);
@@ -1526,23 +1626,24 @@
     .todo-actions {
       display: flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       opacity: 0;
       transition: opacity 0.15s;
     }
     .plan-todo-item:hover .todo-actions,
     .plan-todo-item:focus-within .todo-actions { opacity: 1; }
 
-    /* Atelier Hour 完成度圆环 */
+    /* Atelier Hour 完成度圆环（紧凑、0% 也有淡色刻度与下一项速览） */
     .plan-ring-wrap {
       position: relative;
-      width: 126px;
-      height: 126px;
-      margin: 10px auto 6px;
+      width: 112px;
+      height: 112px;
+      margin: 8px auto 6px;
     }
     .plan-ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-    .plan-ring-bg { fill: none; stroke: rgba(138, 110, 74, 0.18); stroke-width: 9; }
-    .plan-ring-fg { fill: none; stroke: var(--ink-strong); stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .plan-ring-bg { fill: none; stroke: rgba(138, 110, 74, 0.18); stroke-width: 8; }
+    .plan-ring-ticks { fill: none; stroke: rgba(138, 110, 74, 0.28); stroke-width: 1.5; stroke-dasharray: 2 11.09; }
+    .plan-ring-fg { fill: none; stroke: var(--ink-strong); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
     .plan-ring-center {
       position: absolute;
       inset: 0;
@@ -1551,12 +1652,22 @@
       align-items: center;
       justify-content: center;
     }
-    .plan-ring-center b { font-family: var(--serif); font-size: 24px; color: var(--ink-strong); line-height: 1.1; }
-    .plan-ring-center small { font-size: 11px; color: var(--ink-meta); margin-top: 2px; }
+    .plan-ring-center b { font-family: var(--serif); font-size: 22px; color: var(--ink-strong); line-height: 1.1; }
+    .plan-ring-center small { font-size: 12px; color: var(--ink-meta); margin-top: 2px; }
+
+    .plan-next-up {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(255, 253, 248, 0.78);
+      border: 1px dashed var(--frame-border);
+      font-size: 12px;
+      color: var(--ink-meta);
+    }
 
     @media (hover: none), (pointer: coarse), (max-width: 880px) {
       .tb-tools, .todo-actions { opacity: 1; }
-      .timeline-scroll { height: 540px; }
+      .timeline-scroll { height: 520px; }
     }
   </style>
 </head>
@@ -1602,9 +1713,11 @@
             </button>
           </nav>
 
-          <div class="menu-divider"></div>
-          <div class="menu-label">CATEGORIES · 分类货架</div>
-          <div id="category-nav" class="nav"></div>
+          <div id="bookmark-cats-wrap" class="bookmark-cats-wrap">
+            <div class="menu-divider"></div>
+            <div id="bookmark-cats-label" class="menu-label">CATEGORIES · 分类货架</div>
+            <div id="category-nav" class="nav"></div>
+          </div>
 
           <div class="flex-1 min-h-[12px]"></div>
 
@@ -1657,7 +1770,7 @@
 
         <!-- 右侧烘焙画册主内容 -->
         <main class="content">
-          <div class="content-inner space-y-6">
+          <div id="content-inner" class="content-inner space-y-6">
 
             <!-- 手账页头：月份 + 计数（去除无功能假箭头，提升中文口号对比度） -->
             <header id="journal-header" class="journal-header">
@@ -1831,9 +1944,9 @@
               </div>
             </section>
 
-            <!-- ============ 区块三：计划面板（Atelier Hour × Muse 时间轴 + DIY 贴纸 + 滴答 MCP） ============ -->
+            <!-- ============ 区块三：计划面板（Atelier Hour × Muse 时间轴 + DIY 贴纸 + 滴答双向同步） ============ -->
             <section id="plan-section" class="hidden space-y-4">
-              <!-- 手账日期栏与滴答联动控制 -->
+              <!-- 手账日期栏与次级功能入口 -->
               <header class="plan-header">
                 <div class="flex flex-wrap items-center gap-3">
                   <div class="plan-script-title">Daily Plan</div>
@@ -1846,67 +1959,47 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
-                  <button type="button" class="btn-soft text-xs flex items-center gap-1.5" onclick="toggleStickerDrawer()" id="sticker-drawer-btn" aria-expanded="false">
-                    <span>✨ DIY 贴纸</span>
+                  <button type="button" class="btn-soft text-xs flex items-center gap-1.5" onclick="toggleStickerDrawer()" id="sticker-drawer-btn" aria-expanded="false" aria-controls="sticker-drawer-panel" title="打开右侧 DIY 贴纸抽屉（不遮挡时间轴）">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L19 9.5l-4.2 3.1 1.3 4.9L12 14.8l-4.1 2.7 1.3-4.9L5 9.5l5.1-1.9L12 3z"/></svg>
+                    <span>DIY 贴纸</span>
                   </button>
-                  <button type="button" class="btn-soft text-xs flex items-center gap-1.5" onclick="syncDidaTasks(false)" id="dida-sync-now-btn" title="从滴答清单 MCP 拉取最新任务">
+                  <button type="button" class="btn-soft text-xs flex items-center gap-1.5" onclick="handleDidaStatusClick()" id="dida-sync-now-btn" title="滴答清单连接与同步状态">
                     <span id="dida-dot" class="sync-dot"></span>
                     <span id="dida-sync-label">滴答未连接</span>
                   </button>
-                  <button type="button" class="btn-ink text-xs" onclick="openDidaModal()" title="配置滴答清单官方 MCP API 口令">滴答联动设置</button>
+                  <button type="button" class="btn-soft text-xs" onclick="openDidaModal()" id="dida-settings-btn" title="配置滴答清单双向同步">滴答联动设置</button>
                 </div>
               </header>
 
-              <!-- DIY 贴纸抽屉（28 款水彩烘焙贴纸 + 便签文字 + 自定义图片上传） -->
-              <div id="sticker-drawer" class="sticker-drawer hidden space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <button type="button" class="shape-tab on" id="st-tab-bakery" onclick="switchStickerTab('bakery')">🥐 水彩烘焙（28）</button>
-                    <button type="button" class="shape-tab" id="st-tab-note" onclick="switchStickerTab('note')">📝 文字 / 便签贴纸</button>
-                    <button type="button" class="shape-tab" id="st-tab-image" onclick="switchStickerTab('image')">🖼️ 上传图片贴纸</button>
-                  </div>
-                  <span class="text-[11px] text-meta">点击即可贴到时间轴 · 选中贴纸可拖动 / 缩放 / 旋转</span>
-                </div>
-
-                <div id="st-panel-bakery" class="sticker-bakery-strip"></div>
-
-                <div id="st-panel-note" class="hidden space-y-2.5">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <input id="sticker-note-input" type="text" class="atelier-input flex-1 min-w-[200px]" placeholder="写一句心情、主题标题或便签（如：Muse 体验 / 专注喝咖啡）" maxlength="120" onkeydown="if (event.key === 'Enter') { event.preventDefault(); addNoteSticker(); }" />
-                    <select id="sticker-note-style" class="atelier-input w-auto cursor-pointer" aria-label="贴纸样式">
-                      <option value="ribbon">横幅标题条</option>
-                      <option value="bubble">对话气泡</option>
-                      <option value="card" selected>手账便签卡</option>
-                      <option value="stamp">圆形手账章</option>
-                    </select>
-                    <select id="sticker-note-tone" class="atelier-input w-auto cursor-pointer" aria-label="贴纸底色">
-                      <option value="butter">奶油黄</option>
-                      <option value="blush">樱花粉</option>
-                      <option value="matcha">抹茶绿</option>
-                      <option value="sky">雾霾蓝</option>
-                      <option value="cream">象牙白</option>
-                    </select>
-                    <button type="button" class="btn-ink text-xs" onclick="addNoteSticker()">贴到时间轴</button>
-                  </div>
-                </div>
-
-                <div id="st-panel-image" class="hidden flex flex-wrap items-center gap-2.5">
-                  <input id="sticker-photo-caption" type="text" class="atelier-input w-48" placeholder="可选配文（如：今日咖啡）" maxlength="24" />
-                  <button type="button" class="btn-ink text-xs" onclick="document.getElementById('sticker-image-input').click()">选择本地图片贴上画布</button>
-                  <input id="sticker-image-input" type="file" accept="image/*" class="hidden" onchange="handleStickerImageUpload(event)" />
-                  <span class="text-[11px] text-meta">自动压缩为轻量 WebP，随云端同步到 Mac 与 Windows</span>
-                </div>
-              </div>
-
-              <!-- 主体双栏：左时间轴画布 + 右 Atelier Hour 待办池与完成度环 -->
+              <!-- 主体双栏：左弹性宽时间轴 + 右 356px Atelier Hour 待办池与完成度环 -->
               <div class="plan-grid">
                 <!-- 左：时间轴 + DIY 贴纸自由画布 -->
                 <div class="timeline-card">
                   <div class="timeline-toolbar">
-                    <div class="text-xs font-medium text-meta">
-                      TIMELINE · <span style="color:var(--ink-strong)">双击空白时段新建 · 拖入右侧待办排期 · 拖动边缘改时长</span>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-semibold tracking-[0.12em] text-meta" style="font-family:var(--serif)">TIMELINE</span>
+                      <span class="text-xs font-medium" style="color:var(--ink-strong)">今日时间轴</span>
+                      <div class="timeline-help-wrap">
+                        <button type="button" id="timeline-help-btn" class="tb-tool-btn" style="width:22px;height:22px;border-radius:999px;font-size:11.5px;font-weight:600"
+                          onclick="toggleTimelineHelp(event)" title="查看时间轴操作说明" aria-label="查看时间轴操作说明" aria-expanded="false">?</button>
+                        <div id="timeline-help-pop" class="timeline-help-pop hidden" role="tooltip">
+                          <div>• <b>双击空白时段</b>：快速预填时间新建日程</div>
+                          <div>• <b>拖入右侧待办</b>：自动 15 分钟吸附排期</div>
+                          <div>• <b>拖动卡片 / 底边</b>：改时段或拉伸时长</div>
+                          <div>• <b>贴纸按日保存</b>：点右上角「DIY 贴纸」自由装点</div>
+                        </div>
+                      </div>
                     </div>
-                    <button type="button" class="btn-soft text-xs py-1 px-2.5" onclick="openBlockModal()">+ 新建日程</button>
+                    <div class="flex items-center gap-2">
+                      <button type="button" class="btn-soft text-xs py-1 px-2.5 flex items-center gap-1" onclick="scrollToNow()" title="定位到当前时间红线">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                        <span>回到现在</span>
+                      </button>
+                      <button type="button" class="btn-ink text-xs py-1.5 px-3 flex items-center gap-1" onclick="openBlockModal()">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        <span>新建日程</span>
+                      </button>
+                    </div>
                   </div>
 
                   <div id="timeline-scroll" class="timeline-scroll">
@@ -1916,7 +2009,13 @@
                       ondragleave="onTimelineDragLeave(event)"
                       ondrop="onTimelineDrop(event)">
                       <div id="timeline-hours"></div>
-                      <div id="timeline-now-line" class="timeline-now-line hidden"></div>
+                      <div id="timeline-now-line" class="timeline-now-line hidden">
+                        <span id="timeline-now-badge" class="timeline-now-badge"></span>
+                      </div>
+                      <div id="timeline-empty-hint" class="timeline-empty-hint hidden">
+                        <div class="font-semibold mb-0.5" style="color:var(--ink-strong)">这一天还没有安排</div>
+                        <div>双击任意空白时段新建日程，或从右侧待办池拖入排期</div>
+                      </div>
                       <div id="timeline-drop-ghost" class="timeline-drop-ghost"></div>
                       <div id="timeline-blocks" class="timeline-blocks-layer"></div>
                       <div id="timeline-stickers" class="timeline-stickers-layer"></div>
@@ -1924,31 +2023,31 @@
                   </div>
                 </div>
 
-                <!-- 右：Atelier Hour 风格待办池 + 今日完成度圆环 -->
-                <div class="space-y-3.5">
+                <!-- 右：Atelier Hour 风格全局待办池 + 当日完成度圆环 -->
+                <div class="space-y-4">
                   <div class="plan-side-card space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-start justify-between gap-2">
                       <div>
-                        <div class="text-[11px] tracking-[0.14em] text-meta" style="font-family:var(--serif)">TO-DO POOL · 待办清单</div>
-                        <div class="text-xs text-meta mt-0.5" id="plan-todo-subtitle">拖拽任意待办到左侧时间轴排期</div>
+                        <div class="text-xs font-medium tracking-[0.12em] text-meta" style="font-family:var(--serif)">TO-DO POOL · 全局待办池</div>
+                        <div class="text-xs text-meta mt-0.5" id="plan-todo-subtitle">跨日期共享 · 拖入左侧或点时钟排入当天时间轴</div>
                       </div>
-                      <select id="dida-scope-select" class="shape-tab cursor-pointer" onchange="syncDidaTasks(false)" title="滴答拉取范围" aria-label="滴答拉取范围">
+                      <select id="dida-scope-select" class="shape-tab cursor-pointer hidden" onchange="syncDidaTasks(false)" title="滴答拉取范围" aria-label="滴答拉取范围">
                         <option value="today">今日</option>
                         <option value="week">本周</option>
                         <option value="all">全部</option>
                       </select>
                     </div>
 
-                    <div id="plan-filter-tabs" class="flex flex-wrap gap-1"></div>
+                    <div id="plan-filter-tabs" class="flex flex-wrap gap-1.5"></div>
 
-                    <form class="space-y-1.5" onsubmit="handleQuickAddTask(event)">
+                    <form class="space-y-2" onsubmit="handleQuickAddTask(event)">
                       <div class="flex gap-1.5">
-                        <input id="plan-quick-input" type="text" class="atelier-input py-1.5 text-xs flex-1" placeholder="新增待办，回车添加…" maxlength="80" autocomplete="off" />
-                        <button type="submit" class="btn-ink px-3 py-1.5 text-xs shrink-0" title="添加待办">添加</button>
+                        <input id="plan-quick-input" type="text" class="atelier-input py-1.5 text-[13px] flex-1" placeholder="写一条待办，回车添加…" maxlength="80" autocomplete="off" />
+                        <button type="submit" class="btn-ink px-3.5 py-1.5 text-xs shrink-0" title="添加待办">添加</button>
                       </div>
-                      <label class="flex items-center gap-1.5 text-[11px] text-meta cursor-pointer select-none">
-                        <input id="plan-sync-to-dida" type="checkbox" class="rounded" checked />
-                        <span>同时写入滴答清单（已连接滴答 MCP 时生效）</span>
+                      <label id="plan-sync-dida-label" class="flex items-center gap-1.5 text-xs text-meta cursor-pointer select-none">
+                        <input id="plan-sync-to-dida" type="checkbox" class="rounded" />
+                        <span id="plan-sync-dida-hint">同时写入滴答清单（连接滴答后可用）</span>
                       </label>
                     </form>
 
@@ -1957,10 +2056,13 @@
 
                   <!-- Atelier Hour 经典完成度圆环与分组进度 -->
                   <div class="plan-side-card">
-                    <div class="text-[11px] tracking-[0.14em] text-meta" style="font-family:var(--serif)">TODAY PROGRESS · 今日完成度</div>
+                    <div class="flex items-center justify-between gap-2">
+                      <div id="plan-progress-title" class="text-xs font-medium tracking-[0.12em] text-meta" style="font-family:var(--serif)">TODAY PROGRESS · 今日完成度</div>
+                    </div>
                     <div class="plan-ring-wrap">
                       <svg class="plan-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
                         <circle class="plan-ring-bg" cx="60" cy="60" r="50"></circle>
+                        <circle class="plan-ring-ticks" cx="60" cy="60" r="50"></circle>
                         <circle class="plan-ring-fg" id="plan-ring-fg" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
                       </svg>
                       <div class="plan-ring-center">
@@ -1969,13 +2071,14 @@
                       </div>
                     </div>
                     <div id="plan-progress-bars" class="space-y-2 mt-2"></div>
-                    <div class="text-[11.5px] text-meta text-center mt-2.5">慢火烘焙，勾掉一件是一件 ♪</div>
+                    <div id="plan-next-up" class="plan-next-up"></div>
+                    <div id="plan-encourage" class="text-xs text-meta text-center mt-2.5">尚未勾选，从第一件小事开始 ♪</div>
                   </div>
                 </div>
               </div>
             </section>
 
-            <footer class="pt-2 pb-1 text-center text-xs text-decor tracking-widest" style="font-family:var(--serif)">
+            <footer id="app-footer" class="pt-2 pb-1 text-center text-xs text-decor tracking-widest" style="font-family:var(--serif)">
               LINKBUN · WATERCOLOR BAKERY TOOLBOX · 拖拽画框可自由排序
             </footer>
 
@@ -2038,12 +2141,80 @@
     </div>
   </div>
 
-  <!-- 滴答清单官方 MCP 双向同步配置弹窗 -->
+  <!-- 右侧滑出 DIY 贴纸抽屉浮层（不推动时间轴，支持 Esc 关闭） -->
+  <div id="sticker-drawer-backdrop" class="sticker-drawer-backdrop hidden" onclick="closeStickerDrawer()"></div>
+  <aside id="sticker-drawer-panel" class="sticker-drawer-panel hidden" role="dialog" aria-modal="false" aria-label="DIY 贴纸抽屉">
+    <div class="flex items-start justify-between gap-2 pb-2.5" style="border-bottom:1px dashed var(--ink-faint)">
+      <div>
+        <div class="text-[11px] tracking-[0.16em] text-meta" style="font-family:var(--serif)">DIY STICKERS · 手账贴纸</div>
+        <div class="text-sm font-semibold mt-0.5" style="color:var(--ink-strong)">装点当天时间轴</div>
+        <div class="text-xs text-meta mt-0.5">贴纸按日期独立保存，Esc 可关闭</div>
+      </div>
+      <button type="button" onclick="closeStickerDrawer()" class="btn-soft px-2.5 py-1 text-xs" aria-label="关闭贴纸抽屉">关闭</button>
+    </div>
+
+    <div id="sticker-selected-banner" class="hidden rounded-lg px-3 py-2 text-xs flex items-center justify-between gap-2" style="background:var(--panel);border:1px solid var(--frame-border)">
+      <span id="sticker-selected-text" class="truncate font-medium" style="color:var(--ink-strong)"></span>
+      <button type="button" onclick="selectSticker(null)" class="underline text-meta bg-transparent border-0 cursor-pointer shrink-0">取消选中</button>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button type="button" class="shape-tab on" id="st-tab-bakery" onclick="switchStickerTab('bakery')">水彩烘焙</button>
+      <button type="button" class="shape-tab" id="st-tab-note" onclick="switchStickerTab('note')">文字便签</button>
+      <button type="button" class="shape-tab" id="st-tab-image" onclick="switchStickerTab('image')">上传图片</button>
+    </div>
+
+    <div id="st-panel-bakery-wrap" class="flex-1 min-h-0 flex flex-col gap-2">
+      <div id="st-bakery-groups" class="flex flex-wrap gap-1"></div>
+      <div id="st-panel-bakery" class="sticker-bakery-strip"></div>
+    </div>
+
+    <div id="st-panel-note" class="hidden space-y-2.5">
+      <div>
+        <label for="sticker-note-input" class="block text-xs font-medium mb-1" style="color:var(--ink)">便签文字</label>
+        <textarea id="sticker-note-input" rows="3" class="atelier-input text-xs" placeholder="写一句今日心情、标题或提醒（如：晨间手冲咖啡）" maxlength="120"></textarea>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label for="sticker-note-style" class="block text-xs font-medium mb-1" style="color:var(--ink)">样式</label>
+          <select id="sticker-note-style" class="atelier-input cursor-pointer text-xs">
+            <option value="ribbon">横幅标题条</option>
+            <option value="bubble">对话气泡</option>
+            <option value="card" selected>手账便签卡</option>
+            <option value="stamp">圆形手账章</option>
+          </select>
+        </div>
+        <div>
+          <label for="sticker-note-tone" class="block text-xs font-medium mb-1" style="color:var(--ink)">底色</label>
+          <select id="sticker-note-tone" class="atelier-input cursor-pointer text-xs">
+            <option value="butter">奶油黄</option>
+            <option value="blush">樱花粉</option>
+            <option value="matcha">抹茶绿</option>
+            <option value="sky">雾霾蓝</option>
+            <option value="cream">象牙白</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="btn-ink w-full text-xs" onclick="addNoteSticker()">贴到当天时间轴</button>
+    </div>
+
+    <div id="st-panel-image" class="hidden space-y-2.5">
+      <div>
+        <label for="sticker-photo-caption" class="block text-xs font-medium mb-1" style="color:var(--ink)">可选配文</label>
+        <input id="sticker-photo-caption" type="text" class="atelier-input text-xs" placeholder="例如：今日拿铁" maxlength="24" />
+      </div>
+      <button type="button" class="btn-ink w-full text-xs" onclick="document.getElementById('sticker-image-input').click()">选择本地图片贴上画布</button>
+      <input id="sticker-image-input" type="file" accept="image/*" class="hidden" onchange="handleStickerImageUpload(event)" />
+      <p class="text-xs text-meta leading-relaxed">图片会自动压缩为轻量格式，并按日期随云端同步到 Mac 与 Windows。</p>
+    </div>
+  </aside>
+
+  <!-- 滴答清单双向同步设置弹窗（清晰三态状态机，去术语化） -->
   <div id="dida-backdrop" class="sync-backdrop hidden" onclick="if (event.target === this) closeDidaModal()">
     <div class="sync-modal space-y-4" role="dialog" aria-modal="true" aria-labelledby="dida-modal-title">
       <div class="flex items-start justify-between gap-3 pb-3" style="border-bottom:1px dashed var(--ink-faint)">
         <div>
-          <div class="text-[11px] tracking-[0.18em] text-meta" style="font-family:var(--serif)">DIDA365 · STREAMABLE HTTP MCP</div>
+          <div class="text-[11px] tracking-[0.16em] text-meta" style="font-family:var(--serif)">DIDA365 · 滴答清单联动</div>
           <h3 id="dida-modal-title" class="text-base font-semibold mt-0.5" style="color:var(--ink-strong)">滴答清单双向同步</h3>
         </div>
         <button type="button" onclick="closeDidaModal()" class="btn-soft px-2 py-1 text-xs">关闭</button>
@@ -2051,34 +2222,51 @@
 
       <div class="rounded-lg px-3 py-2 text-xs flex items-center gap-2" style="background:var(--chip);border:1px solid var(--frame-border)">
         <span id="dida-modal-dot" class="sync-dot"></span>
-        <span id="dida-modal-status" class="text-meta">尚未绑定滴答清单 API 口令</span>
+        <span id="dida-modal-status" class="text-meta">检查连接状态中…</span>
       </div>
 
-      <div class="space-y-2 text-xs text-meta leading-relaxed">
-        <div>与 <b>DidaFloat</b> 相同协议（直连官方 <code>https://mcp.dida365.com</code>）：</div>
-        <div>1. 打开网页版滴答清单 → <b>头像 → 设置 → 账户与安全 → API 口令</b>，复制口令；</div>
-        <div>2. 确保左下角已填好 LinkBun <b>云端同步口令</b>，然后把滴答 API 口令贴在下方保存即可（Mac 与 Windows 共享）。</div>
+      <!-- 状态 1：未连接 LinkBun 云端同步 -->
+      <div id="dida-step-cloud" class="hidden space-y-3">
+        <p class="text-xs text-meta leading-relaxed">
+          为了安全保存你的滴答清单口令并在 Mac / Windows 之间互通，请先完成第 1 步：开启 LinkBun 云端同步。
+        </p>
+        <button type="button" onclick="closeDidaModal(); openSyncModal();" class="btn-ink w-full text-xs">第 1 步：去连接云端同步</button>
       </div>
 
-      <div>
-        <label for="dida-token-input" class="block text-xs font-medium mb-1" style="color:var(--ink)">滴答清单 API 口令</label>
-        <input id="dida-token-input" type="password" class="atelier-input" placeholder="粘贴滴答清单 API 口令（不会明文回显或进代码库）" autocomplete="off" />
+      <!-- 状态 2：已连云端，尚未绑定滴答口令 -->
+      <div id="dida-step-token" class="hidden space-y-3">
+        <div class="space-y-1.5 text-xs text-meta leading-relaxed">
+          <div>1. 打开网页版滴答清单，进入 <b>头像 → 设置 → 账户与安全 → API 口令</b>，复制口令；</div>
+          <div>2. 粘贴到下方点击保存，即可双向拉取任务、勾选完成与同步时间轴排期。</div>
+        </div>
+        <div>
+          <label for="dida-token-input" class="block text-xs font-medium mb-1" style="color:var(--ink)">滴答清单 API 口令</label>
+          <input id="dida-token-input" type="password" class="atelier-input" placeholder="粘贴滴答清单 API 口令" autocomplete="off" />
+        </div>
+        <button type="button" onclick="saveDidaToken()" id="dida-save-btn" class="btn-ink w-full text-xs">保存并连接滴答清单</button>
       </div>
 
-      <div id="dida-tools-box" class="hidden text-[11px] text-meta rounded-lg p-2.5" style="background:rgba(255,253,248,0.7);border:1px dashed var(--frame-border)">
-        <div class="font-medium mb-1" style="color:var(--ink)">已探测到的滴答 MCP 工具：</div>
-        <div id="dida-tools-list" class="break-all"></div>
+      <!-- 状态 3：已连接滴答清单 -->
+      <div id="dida-step-connected" class="hidden space-y-3">
+        <div class="text-xs text-meta leading-relaxed">
+          双向同步已就绪：可拉取滴答待办、新建任务、勾选完成，并将拖入时间轴的起止时间自动回写到滴答清单。
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="syncDidaTasks(false)" class="btn-ink flex-1 text-xs">立即同步任务</button>
+          <button type="button" onclick="showDidaRelinkInput()" class="btn-soft text-xs">更换口令</button>
+        </div>
+        <div id="dida-relink-box" class="hidden space-y-2 pt-2" style="border-top:1px dashed var(--ink-faint)">
+          <input id="dida-relink-input" type="password" class="atelier-input text-xs" placeholder="粘贴新的滴答清单 API 口令" autocomplete="off" />
+          <button type="button" onclick="saveDidaToken(true)" class="btn-ink w-full text-xs">验证并更新口令</button>
+        </div>
+        <div class="flex items-center justify-end pt-2 text-xs text-meta" style="border-top:1px dashed var(--ink-faint)">
+          <button type="button" onclick="disconnectDida()" class="underline cursor-pointer bg-transparent border-0 text-inherit">断开并清除云端口令</button>
+        </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2 pt-1">
-        <button type="button" onclick="saveDidaToken()" id="dida-save-btn" class="btn-ink flex-1 text-xs">保存并验证连接</button>
-        <button type="button" onclick="syncDidaTasks(false)" class="btn-soft text-xs">立即同步任务</button>
-      </div>
-
-      <div class="flex items-center justify-between pt-2 text-[11px] text-meta" style="border-top:1px dashed var(--ink-faint)">
-        <span>支持拉取、新建、完成勾选、时间轴排期回写</span>
-        <button type="button" onclick="disconnectDida()" class="underline cursor-pointer bg-transparent border-0 text-inherit">断开并清除口令</button>
-      </div>
+      <p class="text-[11.5px] text-meta leading-relaxed pt-2" style="border-top:1px dashed var(--ink-faint)">
+        隐私说明：口令仅保存在你自己的 Cloudflare 私有云端空间中，仅用于转发读写滴答任务，不会公开也不会写入代码仓库。
+      </p>
     </div>
   </div>
 
@@ -2232,6 +2420,12 @@
       ext: '<svg class="w-3 h-3 shrink-0 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
       flame: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.5 4-2.5 5.5-2.5 9a4.5 4.5 0 0 0 9 0c0-3-1.8-5.5-3.5-7 .2 1.8-.8 3-2 3.2C13.5 6 13 4.2 12 3z"/></svg>',
       chevronUp: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>',
+      palette: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="0.8" fill="currentColor"/><circle cx="17.5" cy="10.5" r="0.8" fill="currentColor"/><circle cx="8.5" cy="7.5" r="0.8" fill="currentColor"/><circle cx="6.5" cy="12.5" r="0.8" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.75 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z"/></svg>',
+      clock: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>',
+      clockSm: '<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>',
+      close: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+      cloud: '<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
+      note: '<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
     };
 
     const WORKSHOP_COLLAPSED_KEY = 'linkbun_workshop_collapsed_v1';
@@ -2488,7 +2682,7 @@
       document.getElementById('sound-label').textContent = appState.sound ? '叮一声：开' : '叮一声：关';
     }
 
-    function switchView(view) {
+    function switchView(view, { updateHash = true } = {}) {
       currentView = view;
       document.getElementById('nav-workshop').classList.toggle('active', view === 'workshop');
       document.getElementById('nav-shelf').classList.toggle('active', view === 'shelf');
@@ -2499,10 +2693,34 @@
       document.getElementById('workshop-section').classList.toggle('hidden', view !== 'workshop');
       document.getElementById('shelf-section')?.classList.toggle('hidden', isPlan);
       document.getElementById('plan-section')?.classList.toggle('hidden', !isPlan);
+      document.getElementById('content-inner')?.classList.toggle('is-plan-wide', isPlan);
+
+      const catsWrap = document.getElementById('bookmark-cats-wrap');
+      const catsLabel = document.getElementById('bookmark-cats-label');
+      if (catsWrap) catsWrap.classList.toggle('is-dimmed', isPlan);
+      if (catsLabel) catsLabel.textContent = isPlan ? '书签分类 · 点击返回工坊' : 'CATEGORIES · 分类货架';
+
+      const footer = document.getElementById('app-footer');
+      if (footer) {
+        footer.textContent = isPlan
+          ? 'LINKBUN · DAILY PLAN · 双击空白时段新建 · 拖入待办排期 · 贴纸按日保存'
+          : 'LINKBUN · WATERCOLOR BAKERY TOOLBOX · 拖拽画框可自由排序';
+      }
+
+      if (updateHash) {
+        try {
+          const nextHash = `#${view}`;
+          if (location.hash !== nextHash) {
+            history.replaceState(null, '', `${location.pathname}${location.search}${nextHash}`);
+          }
+        } catch {}
+      }
 
       if (isPlan) {
         onEnterPlanView();
       } else {
+        closeStickerDrawer();
+        closeTimelineHelp();
         renderShelf();
       }
     }
@@ -3340,10 +3558,13 @@
     function disconnectCloud() {
       clearTimeout(syncPushTimer);
       cloudCfg = { endpoint: '', secret: '', autoSync: true, lastSyncedAt: 0 };
+      didaStatus = { connected: false, maskedToken: '', tools: [], tasks: [], syncing: false, lastSyncedAt: 0 };
       try { localStorage.removeItem(CLOUD_CFG_KEY); } catch {}
       document.getElementById('sync-endpoint').value = '';
       document.getElementById('sync-secret').value = '';
       setSyncVisual('idle', '已断开云端同步并清除本机口令');
+      updateDidaVisuals();
+      if (currentView === 'plan') renderPlanView();
       showToast('已断开云端同步，本机口令已清除');
     }
 
@@ -3355,6 +3576,8 @@
     const HOUR_START = 6;
     const HOUR_END = 24;
     const PX_PER_HOUR = 64;
+    const TIMELINE_PAD_TOP = 20;
+    const TIMELINE_PAD_BOTTOM = 24;
     const BLOCK_TONES = ['blush', 'butter', 'matcha', 'sky', 'lavender'];
 
     function formatDateKey(d) {
@@ -3388,7 +3611,7 @@
     function toDidaIso(dateKey, mins) {
       const h = Math.floor(mins / 60);
       const m = mins % 60;
-      return `${dateKey}T${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:00+0800`;
+      return `${dateKey}T${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:00+08:00`;
     }
 
     function parseDidaDateTime(str) {
@@ -3426,8 +3649,8 @@
               },
             ],
             stickers: [
-              { id: 'stk-welcome-1', type: 'note', text: 'LinkBun · 今日手账计划', style: 'ribbon', tone: 'butter', x: 4, y: 12, scale: 1, rotate: -1, z: 10 },
-              { id: 'stk-welcome-2', type: 'bakery', shape: 'croissant', x: 74, y: 88, scale: 0.95, rotate: 6, z: 12 },
+              { id: 'stk-welcome-1', type: 'note', text: 'LinkBun · 今日手账计划', style: 'ribbon', tone: 'butter', x: 54, y: 216, scale: 1, rotate: -1, z: 10 },
+              { id: 'stk-welcome-2', type: 'bakery', shape: 'croissant', x: 68, y: 292, scale: 0.95, rotate: 6, z: 12 },
             ],
           },
         },
@@ -3462,6 +3685,7 @@
     let selectedStickerId = null;
     let stickerDrawerOpen = false;
     let stickerTab = 'bakery';
+    let stickerBakeryGroup = 'all';
     let planHasAutoScrolled = false;
     let plannerPushTimer = null;
     let plannerLastSyncedAt = 0;
@@ -3574,49 +3798,98 @@
       }
     }
 
-    /* ---- 滴答清单官方 Streamable HTTP MCP 双向同步 ---- */
+    /* ---- 滴答清单三态状态机与双向同步 ---- */
+    function getDidaUiState() {
+      if (!cloudCfg.endpoint || !cloudCfg.secret) return 'need_cloud';
+      if (!didaStatus.connected) return 'need_dida';
+      return 'connected';
+    }
+
     function updateDidaVisuals() {
+      const state = getDidaUiState();
       const dot = document.getElementById('dida-dot');
       const label = document.getElementById('dida-sync-label');
       const modalDot = document.getElementById('dida-modal-dot');
       const modalStatus = document.getElementById('dida-modal-status');
-      const toolsBox = document.getElementById('dida-tools-box');
-      const toolsList = document.getElementById('dida-tools-list');
+      const stepCloud = document.getElementById('dida-step-cloud');
+      const stepToken = document.getElementById('dida-step-token');
+      const stepConn = document.getElementById('dida-step-connected');
+      const scopeSel = document.getElementById('dida-scope-select');
+      const syncCb = document.getElementById('plan-sync-to-dida');
+      const syncLabel = document.getElementById('plan-sync-dida-label');
+      const syncHint = document.getElementById('plan-sync-dida-hint');
 
       let cls = 'sync-dot';
-      let txt = '滴答未连接';
-      let detail = '尚未绑定滴答清单 API 口令';
+      let txt = '未连滴答';
+      let detail = '粘贴滴答清单 API 口令即可开启双向同步';
 
-      if (!cloudCfg.endpoint || !cloudCfg.secret) {
+      if (state === 'need_cloud') {
         txt = '需先连云端';
-        detail = '请先点击左下角「云端同步」填入 LinkBun 同步口令，再绑定滴答 API 口令';
+        detail = '第 1 步：请先连接 LinkBun 云端同步，再绑定滴答清单';
       } else if (didaStatus.syncing) {
         cls = 'sync-dot syncing';
         txt = '同步滴答中…';
-        detail = '正在通过官方 Streamable HTTP MCP 同步滴答清单…';
-      } else if (didaStatus.connected) {
+        detail = '正在与滴答清单同步任务…';
+      } else if (state === 'connected') {
         cls = 'sync-dot ok';
         txt = `滴答已连 · ${didaStatus.tasks.filter(t => !t.done).length}`;
-        detail = `已连接官方 MCP（${didaStatus.maskedToken || '已保存'}）${didaStatus.lastSyncedAt ? ' · ' + formatSyncClock(didaStatus.lastSyncedAt) : ''}`;
+        detail = `已连接滴答清单（${didaStatus.maskedToken || '已保存'}）${didaStatus.lastSyncedAt ? ' · 上次同步 ' + formatSyncClock(didaStatus.lastSyncedAt) : ''}`;
+      } else {
+        txt = '滴答未连接';
+        detail = '已连云端 · 第 2 步：粘贴滴答清单 API 口令完成连接';
       }
 
       if (dot) dot.className = cls;
       if (label) label.textContent = txt;
       if (modalDot) modalDot.className = cls;
       if (modalStatus) modalStatus.textContent = detail;
-      if (toolsBox && toolsList) {
-        if (didaStatus.tools && didaStatus.tools.length) {
-          toolsBox.classList.remove('hidden');
-          toolsList.textContent = didaStatus.tools.join(' · ');
+
+      if (stepCloud) stepCloud.classList.toggle('hidden', state !== 'need_cloud');
+      if (stepToken) stepToken.classList.toggle('hidden', state !== 'need_dida');
+      if (stepConn) stepConn.classList.toggle('hidden', state !== 'connected');
+      if (scopeSel) scopeSel.classList.toggle('hidden', state !== 'connected');
+
+      if (syncCb && syncLabel && syncHint) {
+        if (state === 'connected') {
+          syncCb.disabled = false;
+          if (syncCb.dataset.userTouched !== '1') syncCb.checked = true;
+          syncLabel.classList.remove('opacity-60');
+          syncHint.textContent = '同时写入滴答清单';
         } else {
-          toolsBox.classList.add('hidden');
+          syncCb.disabled = true;
+          syncCb.checked = false;
+          syncLabel.classList.add('opacity-60');
+          syncHint.textContent = state === 'need_cloud'
+            ? '同时写入滴答清单（需先开启云端同步并连接滴答）'
+            : '同时写入滴答清单（连接滴答后可用）';
         }
       }
+
       updatePlanNavBadge();
+    }
+
+    function handleDidaStatusClick() {
+      const state = getDidaUiState();
+      if (state === 'connected') {
+        syncDidaTasks(false);
+      } else {
+        openDidaModal();
+      }
+    }
+
+    function showDidaRelinkInput() {
+      const box = document.getElementById('dida-relink-box');
+      if (!box) return;
+      const hidden = box.classList.toggle('hidden');
+      if (!hidden) {
+        const inp = document.getElementById('dida-relink-input');
+        if (inp) { inp.value = ''; inp.focus(); }
+      }
     }
 
     async function checkDidaStatus() {
       if (!cloudCfg.endpoint || !cloudCfg.secret) {
+        didaStatus.connected = false;
         updateDidaVisuals();
         return;
       }
@@ -3638,7 +3911,11 @@
     }
 
     function openDidaModal() {
-      document.getElementById('dida-token-input').value = '';
+      const inp = document.getElementById('dida-token-input');
+      if (inp) inp.value = '';
+      const relinkInp = document.getElementById('dida-relink-input');
+      if (relinkInp) relinkInp.value = '';
+      document.getElementById('dida-relink-box')?.classList.add('hidden');
       updateDidaVisuals();
       document.getElementById('dida-backdrop').classList.remove('hidden');
       checkDidaStatus();
@@ -3648,21 +3925,24 @@
       document.getElementById('dida-backdrop').classList.add('hidden');
     }
 
-    async function saveDidaToken() {
+    async function saveDidaToken(isRelink = false) {
       if (!cloudCfg.endpoint || !cloudCfg.secret) {
-        showToast('请先在左下角「云端同步」填入 LinkBun 同步口令');
+        showToast('请先完成第 1 步：开启 LinkBun 云端同步');
         closeDidaModal();
         openSyncModal();
         return;
       }
-      const token = (document.getElementById('dida-token-input').value || '').trim();
+      const inputEl = document.getElementById(isRelink ? 'dida-relink-input' : 'dida-token-input');
+      const token = (inputEl?.value || '').trim();
       if (!token) {
         showToast('请先粘贴滴答清单 API 口令');
         return;
       }
-      const btn = document.getElementById('dida-save-btn');
-      btn.disabled = true;
-      btn.textContent = '正在握手验证…';
+      const btn = !isRelink ? document.getElementById('dida-save-btn') : null;
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '正在验证连接…';
+      }
       didaStatus.syncing = true;
       updateDidaVisuals();
       try {
@@ -3680,9 +3960,10 @@
         didaStatus.maskedToken = json.maskedToken || '';
         didaStatus.tools = Array.isArray(json.tools) ? json.tools : [];
         didaStatus.syncing = false;
-        document.getElementById('dida-token-input').value = '';
+        if (inputEl) inputEl.value = '';
+        document.getElementById('dida-relink-box')?.classList.add('hidden');
         updateDidaVisuals();
-        showToast('滴答清单官方 MCP 已连通！正在拉取任务…');
+        showToast('滴答清单已连接！正在拉取任务…');
         await syncDidaTasks(false);
         closeDidaModal();
       } catch (err) {
@@ -3690,8 +3971,10 @@
         updateDidaVisuals();
         showToast(`连接失败：${err.message}`);
       } finally {
-        btn.disabled = false;
-        btn.textContent = '保存并验证连接';
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '保存并连接滴答清单';
+        }
       }
     }
 
@@ -3846,8 +4129,41 @@
         if (scroller) {
           const nowH = new Date().getHours();
           const targetH = (nowH >= HOUR_START && nowH <= 21) ? Math.max(HOUR_START, nowH - 1) : 7;
-          scroller.scrollTop = (targetH - HOUR_START) * PX_PER_HOUR;
+          scroller.scrollTop = Math.max(0, (targetH - HOUR_START) * PX_PER_HOUR);
         }
+      }
+    }
+
+    function scrollToNow() {
+      if (planDateKey !== todayDateKey()) {
+        planDateKey = todayDateKey();
+        selectedStickerId = null;
+        renderPlanView();
+      }
+      const scroller = document.getElementById('timeline-scroll');
+      if (!scroller) return;
+      const now = new Date();
+      const mins = Math.max(HOUR_START * 60, Math.min(HOUR_END * 60, now.getHours() * 60 + now.getMinutes()));
+      const redLineY = TIMELINE_PAD_TOP + ((mins - HOUR_START * 60) / 60) * PX_PER_HOUR;
+      const targetTop = Math.max(0, redLineY - Math.round(scroller.clientHeight * 0.34));
+      scroller.scrollTo({ top: targetTop, behavior: 'smooth' });
+    }
+
+    function toggleTimelineHelp(e) {
+      if (e) e.stopPropagation();
+      const pop = document.getElementById('timeline-help-pop');
+      const btn = document.getElementById('timeline-help-btn');
+      if (!pop) return;
+      const hidden = pop.classList.toggle('hidden');
+      if (btn) btn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+    }
+
+    function closeTimelineHelp() {
+      const pop = document.getElementById('timeline-help-pop');
+      const btn = document.getElementById('timeline-help-btn');
+      if (pop && !pop.classList.contains('hidden')) {
+        pop.classList.add('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
       }
     }
 
@@ -3880,7 +4196,7 @@
       if (!hoursEl.dataset.built) {
         let html = '';
         for (let h = HOUR_START; h < HOUR_END; h++) {
-          const top = (h - HOUR_START) * PX_PER_HOUR;
+          const top = TIMELINE_PAD_TOP + (h - HOUR_START) * PX_PER_HOUR;
           const label = `${String(h).padStart(2, '0')}:00`;
           html += `
             <div class="timeline-hour-row" style="top:${top}px" ondblclick="openBlockModal(null, ${h * 60})">
@@ -3893,11 +4209,13 @@
       }
 
       const nowLine = document.getElementById('timeline-now-line');
+      const nowBadge = document.getElementById('timeline-now-badge');
       if (planDateKey === todayDateKey()) {
         const now = new Date();
         const mins = now.getHours() * 60 + now.getMinutes();
         if (mins >= HOUR_START * 60 && mins <= HOUR_END * 60) {
-          nowLine.style.top = `${((mins - HOUR_START * 60) / 60) * PX_PER_HOUR}px`;
+          nowLine.style.top = `${TIMELINE_PAD_TOP + ((mins - HOUR_START * 60) / 60) * PX_PER_HOUR}px`;
+          if (nowBadge) nowBadge.textContent = minToHHMM(mins);
           nowLine.classList.remove('hidden');
         } else {
           nowLine.classList.add('hidden');
@@ -3909,11 +4227,14 @@
 
     function renderTimelineBlocks() {
       const container = document.getElementById('timeline-blocks');
+      const emptyHint = document.getElementById('timeline-empty-hint');
       const day = getDayData(planDateKey, false);
       const blocks = [...day.blocks].sort((a, b) => a.startMin - b.startMin);
 
+      if (emptyHint) emptyHint.classList.toggle('hidden', blocks.length > 0);
+
       container.innerHTML = blocks.map(b => {
-        const top = ((b.startMin - HOUR_START * 60) / 60) * PX_PER_HOUR;
+        const top = TIMELINE_PAD_TOP + ((b.startMin - HOUR_START * 60) / 60) * PX_PER_HOUR;
         const height = Math.max(30, (b.durationMin / 60) * PX_PER_HOUR - 3);
         const timeText = `${minToHHMM(b.startMin)} - ${minToHHMM(b.startMin + b.durationMin)}`;
         return `
@@ -3928,9 +4249,9 @@
                 title="${b.done ? '标记未完成' : '勾选完成'}" aria-label="勾选完成 ${escapeHtml(b.title)}">${b.done ? '✓' : ''}</button>
               <div class="tb-title" title="${escapeHtml(b.title)}">${escapeHtml(b.title)}</div>
               <div class="tb-tools" onpointerdown="event.stopPropagation()">
-                <button type="button" class="tb-tool-btn" onclick="cycleBlockColor(event, '${escapeHtml(b.id)}')" title="切换色卡" aria-label="切换日程色卡">🎨</button>
-                <button type="button" class="tb-tool-btn" onclick="openBlockModal('${escapeHtml(b.id)}')" title="编辑日程" aria-label="编辑日程">✎</button>
-                <button type="button" class="tb-tool-btn" onclick="removeBlock(event, '${escapeHtml(b.id)}')" title="移出时间轴" aria-label="移出时间轴">×</button>
+                <button type="button" class="tb-tool-btn" onclick="cycleBlockColor(event, '${escapeHtml(b.id)}')" title="切换色卡" aria-label="切换日程色卡">${ICONS.palette}</button>
+                <button type="button" class="tb-tool-btn" onclick="openBlockModal('${escapeHtml(b.id)}')" title="编辑日程" aria-label="编辑日程">${ICONS.edit}</button>
+                <button type="button" class="tb-tool-btn" onclick="removeBlock(event, '${escapeHtml(b.id)}')" title="移出时间轴" aria-label="移出时间轴">${ICONS.close}</button>
               </div>
             </div>
             <div class="tb-time">
@@ -3963,7 +4284,7 @@
         const deltaMin = Math.round(((dy / PX_PER_HOUR) * 60) / 15) * 15;
         const nextMin = Math.max(HOUR_START * 60, Math.min(HOUR_END * 60 - block.durationMin, origMin + deltaMin));
         block.startMin = nextMin;
-        el.style.top = `${((nextMin - HOUR_START * 60) / 60) * PX_PER_HOUR}px`;
+        el.style.top = `${TIMELINE_PAD_TOP + ((nextMin - HOUR_START * 60) / 60) * PX_PER_HOUR}px`;
         const timeSpan = el.querySelector('.tb-time span');
         if (timeSpan) timeSpan.textContent = `${minToHHMM(nextMin)} - ${minToHHMM(nextMin + block.durationMin)}`;
       };
@@ -4159,7 +4480,7 @@
               showToast('已创建日程并同步到滴答清单');
             } else {
               newBlock.source = 'local';
-              showToast(`已添加到时间轴（滴答写入失败：${json.error || '请检查 MCP 工具权限'}）`);
+              showToast(`已添加到时间轴（滴答写入失败：${json.error || '请检查滴答连接状态'}）`);
             }
           } catch (err) {
             newBlock.source = 'local';
@@ -4233,7 +4554,17 @@
       const ul = document.getElementById('plan-todo-list');
 
       if (!list.length) {
-        ul.innerHTML = `<li class="text-xs text-meta text-center py-6 rounded-lg border border-dashed" style="border-color:var(--frame-border)">暂无待办 · 在上方写一条任务，或连接滴答清单同步</li>`;
+        if (planFilter === 'dida' && getDidaUiState() !== 'connected') {
+          const needCloud = getDidaUiState() === 'need_cloud';
+          ul.innerHTML = `
+            <li class="text-xs text-meta text-center py-6 px-3 rounded-lg border border-dashed space-y-2.5" style="border-color:var(--frame-border)">
+              <div class="font-semibold" style="color:var(--ink-strong)">尚未连接滴答清单</div>
+              <div class="leading-relaxed">${needCloud ? '先完成云端同步配置，再绑定滴答 API 口令即可双向拉取任务' : '粘贴滴答清单 API 口令后，待办与时间轴排期将自动双向同步'}</div>
+              <div><button type="button" class="btn-ink text-xs py-1.5 px-3" onclick="openDidaModal()">去连接滴答清单</button></div>
+            </li>`;
+        } else {
+          ul.innerHTML = `<li class="text-xs text-meta text-center py-6 px-3 rounded-lg border border-dashed" style="border-color:var(--frame-border)">暂无待办 · 在上方写一条任务，或连接滴答清单同步</li>`;
+        }
         return;
       }
 
@@ -4248,15 +4579,17 @@
               onclick="toggleTodoDone('${t.source}', '${escapeHtml(t.id)}')"
               title="${t.done ? '取消完成' : '勾选完成'}" aria-label="勾选完成 ${escapeHtml(t.title)}">${t.done ? '✓' : ''}</button>
             <div class="flex-1 min-w-0">
-              <div class="todo-title text-xs font-medium leading-snug break-words" style="color:var(--ink-strong)">${escapeHtml(t.title)}</div>
-              <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[10.5px] text-meta">
-                <span>${t.source === 'dida' ? '☁️ ' + escapeHtml(t.category) : '📝 本地'}</span>
-                ${scheduled ? `<span class="px-1.5 py-0.5 rounded-full" style="background:var(--panel);color:var(--ink-strong)">⏰ ${minToHHMM(scheduled.startMin)}</span>` : ''}
+              <div class="todo-title text-[13px] font-medium leading-snug break-words" style="color:var(--ink-strong)">${escapeHtml(t.title)}</div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11.5px] text-meta">
+                ${t.source === 'dida'
+                  ? `<span class="inline-flex items-center gap-1">${ICONS.cloud}<span>${escapeHtml(t.category)}</span></span>`
+                  : `<span class="inline-flex items-center gap-1">${ICONS.note}<span>本地</span></span>`}
+                ${scheduled ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full" style="background:var(--panel);color:var(--ink-strong)">${ICONS.clockSm}<span>${minToHHMM(scheduled.startMin)}</span></span>` : ''}
               </div>
             </div>
             <div class="todo-actions">
-              ${!t.done ? `<button type="button" class="tb-tool-btn" onclick="quickScheduleTodo('${t.source}', '${escapeHtml(t.id)}')" title="一键排入今日时间轴" aria-label="将 ${escapeHtml(t.title)} 排入时间轴">⏰</button>` : ''}
-              ${t.source === 'local' ? `<button type="button" class="tb-tool-btn" onclick="deleteLocalTask('${escapeHtml(t.id)}')" title="删除待办" aria-label="删除 ${escapeHtml(t.title)}">×</button>` : ''}
+              ${!t.done ? `<button type="button" class="tb-tool-btn" onclick="quickScheduleTodo('${t.source}', '${escapeHtml(t.id)}')" title="一键排入当前日期时间轴" aria-label="将 ${escapeHtml(t.title)} 排入时间轴">${ICONS.clock}</button>` : ''}
+              ${t.source === 'local' ? `<button type="button" class="tb-tool-btn" onclick="deleteLocalTask('${escapeHtml(t.id)}')" title="删除待办" aria-label="删除 ${escapeHtml(t.title)}">${ICONS.close}</button>` : ''}
             </div>
           </li>
         `;
@@ -4409,7 +4742,8 @@
     function calcMinuteFromClientY(clientY) {
       const canvas = document.getElementById('timeline-canvas');
       const rect = canvas.getBoundingClientRect();
-      const y = Math.max(0, Math.min(rect.height - 32, clientY - rect.top));
+      const maxSpan = (HOUR_END - HOUR_START) * PX_PER_HOUR - 32;
+      const y = Math.max(0, Math.min(maxSpan, clientY - rect.top - TIMELINE_PAD_TOP));
       const rawMin = HOUR_START * 60 + (y / PX_PER_HOUR) * 60;
       return Math.max(HOUR_START * 60, Math.min((HOUR_END - 1) * 60, Math.round(rawMin / 15) * 15));
     }
@@ -4423,7 +4757,7 @@
       const ghost = document.getElementById('timeline-drop-ghost');
       canvas.classList.add('drag-target-active');
       ghost.style.display = 'block';
-      ghost.style.top = `${((min - HOUR_START * 60) / 60) * PX_PER_HOUR}px`;
+      ghost.style.top = `${TIMELINE_PAD_TOP + ((min - HOUR_START * 60) / 60) * PX_PER_HOUR}px`;
       ghost.style.height = `${PX_PER_HOUR - 4}px`;
       ghost.textContent = `松手排入 ${minToHHMM(min)} - ${minToHHMM(min + 60)}`;
     }
@@ -4452,6 +4786,17 @@
 
     function renderPlanProgress() {
       const day = getDayData(planDateKey, false);
+      const isToday = planDateKey === todayDateKey();
+      const titleEl = document.getElementById('plan-progress-title');
+      if (titleEl) {
+        if (isToday) {
+          titleEl.textContent = 'TODAY PROGRESS · 今日完成度';
+        } else {
+          const d = parseDateKey(planDateKey);
+          titleEl.textContent = `DAY PROGRESS · ${d.getMonth() + 1} 月 ${d.getDate()} 日完成度`;
+        }
+      }
+
       const allTodos = getAllTodoItems();
       const unlinkedBlocks = day.blocks.filter(b => !b.taskId);
       const total = allTodos.length + unlinkedBlocks.length;
@@ -4465,7 +4810,7 @@
       document.getElementById('plan-ring-num').textContent = `${done} / ${total} 项`;
 
       const groups = [
-        { name: '时间轴日程', total: day.blocks.length, done: day.blocks.filter(b => b.done).length },
+        { name: isToday ? '今日时间轴' : '当日时间轴', total: day.blocks.length, done: day.blocks.filter(b => b.done).length },
         { name: '滴答清单', total: didaStatus.tasks.length, done: didaStatus.tasks.filter(t => t.done).length },
         { name: '本地待办', total: plannerState.localTasks.length, done: plannerState.localTasks.filter(t => t.done).length },
       ];
@@ -4473,7 +4818,7 @@
         const p = g.total ? Math.round((g.done / g.total) * 100) : 0;
         return `
           <div>
-            <div class="flex justify-between text-[11px] text-meta mb-1">
+            <div class="flex justify-between text-xs text-meta mb-1">
               <span>${g.name}</span>
               <span>${g.done} / ${g.total}</span>
             </div>
@@ -4483,33 +4828,111 @@
           </div>
         `;
       }).join('');
+
+      const nextEl = document.getElementById('plan-next-up');
+      if (nextEl) {
+        const undoneBlocks = [...day.blocks].filter(b => !b.done).sort((a, b) => a.startMin - b.startMin);
+        const nowMins = new Date().getHours() * 60 + new Date().getMinutes();
+        const upcomingBlock = isToday
+          ? (undoneBlocks.find(b => b.startMin + b.durationMin > nowMins) || undoneBlocks[0])
+          : undoneBlocks[0];
+        const nextTodo = allTodos.find(t => !t.done);
+        if (upcomingBlock) {
+          nextEl.classList.remove('hidden');
+          nextEl.innerHTML = `<span class="text-meta">下一项 · ${minToHHMM(upcomingBlock.startMin)}：</span><span class="font-medium">${escapeHtml(upcomingBlock.title)}</span>`;
+        } else if (nextTodo) {
+          nextEl.classList.remove('hidden');
+          nextEl.innerHTML = `<span class="text-meta">待排期下一项：</span><span class="font-medium">${escapeHtml(nextTodo.title)}</span>`;
+        } else if (total > 0) {
+          nextEl.classList.remove('hidden');
+          nextEl.innerHTML = `<span class="font-medium">全部日程与待办已勾选完成</span>`;
+        } else {
+          nextEl.classList.add('hidden');
+          nextEl.textContent = '';
+        }
+      }
+
+      const encEl = document.getElementById('plan-encourage');
+      if (encEl) {
+        if (total === 0) encEl.textContent = '这一天还是空白画布，双击时间轴记下第一件小事 ♪';
+        else if (done === 0) encEl.textContent = '尚未勾选，从第一件小事开始 ♪';
+        else if (pct < 100) encEl.textContent = `已稳步推进 ${done} 项，继续保持好节奏`;
+        else encEl.textContent = '目标 100% 达成，给自己奖励一块刚出炉的可颂吧 ♪';
+      }
     }
 
-    /* ---- DIY 自由贴纸系统（28 款水彩烘焙 + 文字便签 + 本地上传图片） ---- */
+    /* ---- DIY 自由贴纸系统（右侧滑出抽屉：28 款水彩烘焙 + 文字便签 + 本地上传图片） ---- */
     function toggleStickerDrawer() {
-      stickerDrawerOpen = !stickerDrawerOpen;
-      document.getElementById('sticker-drawer').classList.toggle('hidden', !stickerDrawerOpen);
-      document.getElementById('sticker-drawer-btn').setAttribute('aria-expanded', stickerDrawerOpen ? 'true' : 'false');
+      if (stickerDrawerOpen) {
+        closeStickerDrawer();
+      } else {
+        stickerDrawerOpen = true;
+        renderStickerDrawerBakery();
+        updateStickerSelectedBanner();
+        document.getElementById('sticker-drawer-backdrop')?.classList.remove('hidden');
+        document.getElementById('sticker-drawer-panel')?.classList.remove('hidden');
+        document.getElementById('sticker-drawer-btn')?.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    function closeStickerDrawer() {
+      if (!stickerDrawerOpen) return;
+      stickerDrawerOpen = false;
+      document.getElementById('sticker-drawer-backdrop')?.classList.add('hidden');
+      document.getElementById('sticker-drawer-panel')?.classList.add('hidden');
+      document.getElementById('sticker-drawer-btn')?.setAttribute('aria-expanded', 'false');
     }
 
     function switchStickerTab(tab) {
       stickerTab = tab;
       ['bakery', 'note', 'image'].forEach(t => {
         document.getElementById('st-tab-' + t)?.classList.toggle('on', t === tab);
-        document.getElementById('st-panel-' + t)?.classList.toggle('hidden', t !== tab);
       });
+      document.getElementById('st-panel-bakery-wrap')?.classList.toggle('hidden', tab !== 'bakery');
+      document.getElementById('st-panel-note')?.classList.toggle('hidden', tab !== 'note');
+      document.getElementById('st-panel-image')?.classList.toggle('hidden', tab !== 'image');
+    }
+
+    function setStickerBakeryGroup(groupId) {
+      stickerBakeryGroup = groupId;
+      renderStickerDrawerBakery();
     }
 
     function renderStickerDrawerBakery() {
+      const grpEl = document.getElementById('st-bakery-groups');
+      if (grpEl) {
+        grpEl.innerHTML = SHAPE_GROUPS.map(g => `
+          <button type="button" class="shape-tab ${stickerBakeryGroup === g.id ? 'on' : ''}" onclick="setStickerBakeryGroup('${g.id}')">${g.name}</button>
+        `).join('');
+      }
       const el = document.getElementById('st-panel-bakery');
-      if (!el || el.dataset.built) return;
-      el.innerHTML = BREAD_SHAPES.map(s => `
-        <button type="button" class="sticker-pick-btn" onclick="addBakerySticker('${s.id}')" title="点击把「${s.name}」贴到时间轴">
+      if (!el) return;
+      const items = stickerBakeryGroup === 'all'
+        ? BREAD_SHAPES
+        : BREAD_SHAPES.filter(s => s.group === stickerBakeryGroup);
+      el.innerHTML = items.map(s => `
+        <button type="button" class="sticker-pick-btn" onclick="addBakerySticker('${s.id}')" title="点击把「${s.name}」贴到当天时间轴" aria-label="贴上${s.name}贴纸">
           <img src="${ASSETS[s.id]}" alt="${s.name}" loading="lazy" />
-          <span class="truncate max-w-full">${s.name}</span>
         </button>
       `).join('');
-      el.dataset.built = '1';
+    }
+
+    function updateStickerSelectedBanner() {
+      const banner = document.getElementById('sticker-selected-banner');
+      const textEl = document.getElementById('sticker-selected-text');
+      if (!banner || !textEl) return;
+      const day = getDayData(planDateKey, false);
+      const stk = selectedStickerId ? day.stickers.find(s => s.id === selectedStickerId) : null;
+      if (!stk) {
+        banner.classList.add('hidden');
+        return;
+      }
+      let desc = '已选中贴纸';
+      if (stk.type === 'bakery') desc = `已选中：${shapeMeta(stk.shape).name}贴纸`;
+      else if (stk.type === 'note') desc = `已选中便签：「${String(stk.text || '').slice(0, 14)}」`;
+      else if (stk.type === 'image') desc = `已选中图片${stk.caption ? '：' + stk.caption : ''}`;
+      textEl.textContent = desc;
+      banner.classList.remove('hidden');
     }
 
     function nextStickerSpot() {
@@ -4518,8 +4941,8 @@
       const day = getDayData(planDateKey, true);
       const maxZ = day.stickers.reduce((m, s) => Math.max(m, s.z || 10), 10);
       return {
-        x: Math.round(18 + Math.random() * 52),
-        y: Math.round(viewTop + 70 + Math.random() * 140),
+        x: Math.round(28 + Math.random() * 42),
+        y: Math.min(1040, Math.max(TIMELINE_PAD_TOP + 24, Math.round(viewTop + 72 + Math.random() * 140))),
         rotate: Math.round((Math.random() - 0.5) * 14),
         z: maxZ + 1,
       };
@@ -4700,6 +5123,7 @@
           </div>
         `;
       }).join('');
+      updateStickerSelectedBanner();
     }
 
     function startStickerDrag(e, id) {
@@ -4730,8 +5154,8 @@
         const dy = ev.clientY - startY;
         if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
         const pctDx = rect.width ? (dx / rect.width) * 100 : 0;
-        stk.x = Math.max(-2, Math.min(92, Number((origX + pctDx).toFixed(2))));
-        stk.y = Math.max(0, Math.min(1080, Math.round(origY + dy)));
+        stk.x = Math.max(1, Math.min(88, Number((origX + pctDx).toFixed(2))));
+        stk.y = Math.max(TIMELINE_PAD_TOP, Math.min(1110, Math.round(origY + dy)));
         el.style.left = `${stk.x}%`;
         el.style.top = `${stk.y}px`;
       };
@@ -4755,6 +5179,16 @@
       updateDidaVisuals();
     }
 
+    function resolveRouteView() {
+      const hashView = String(location.hash || '').replace(/^#/, '').trim();
+      if (['workshop', 'shelf', 'plan'].includes(hashView)) return hashView;
+      try {
+        const q = (new URLSearchParams(location.search).get('view') || '').trim();
+        if (['workshop', 'shelf', 'plan'].includes(q)) return q;
+      } catch {}
+      return 'workshop';
+    }
+
     function init() {
       document.getElementById('toaster-front-img').src = ASSETS.toaster;
       updateHeaderMeta();
@@ -4767,6 +5201,34 @@
       renderShelf();
       updatePlanNavBadge();
       setSyncVisual(cloudCfg.endpoint && cloudCfg.secret ? 'synced' : 'idle');
+
+      document.getElementById('plan-sync-to-dida')?.addEventListener('change', (ev) => {
+        ev.currentTarget.dataset.userTouched = '1';
+      });
+
+      document.addEventListener('click', (ev) => {
+        if (!ev.target.closest('.timeline-help-wrap')) closeTimelineHelp();
+      });
+
+      window.addEventListener('keydown', (ev) => {
+        if (ev.key !== 'Escape') return;
+        closeTimelineHelp();
+        if (stickerDrawerOpen) { closeStickerDrawer(); return; }
+        if (!document.getElementById('dida-backdrop')?.classList.contains('hidden')) { closeDidaModal(); return; }
+        if (!document.getElementById('block-backdrop')?.classList.contains('hidden')) { closeBlockModal(); return; }
+        if (!document.getElementById('sync-backdrop')?.classList.contains('hidden')) { closeSyncModal(); return; }
+      });
+
+      window.addEventListener('hashchange', () => {
+        const nextView = resolveRouteView();
+        if (nextView !== currentView) switchView(nextView, { updateHash: false });
+      });
+
+      const initialView = resolveRouteView();
+      if (initialView !== 'workshop') {
+        switchView(initialView, { updateHash: false });
+      }
+
       if (cloudCfg.endpoint && cloudCfg.secret && cloudCfg.autoSync) {
         cloudPull({ silent: true, smart: true });
         pullPlannerFromCloud({ silent: true, smart: true });

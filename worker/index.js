@@ -318,20 +318,25 @@ class DidaMcpClient {
 
   buildTimeQueryArgs(schema, desiredQuery = "today") {
     const props = schema?.properties || {};
+    const out = {};
+    if (Object.prototype.hasOwnProperty.call(props, "client_timezone")) {
+      out.client_timezone = "Asia/Shanghai";
+    }
     for (const [key, def] of Object.entries(props)) {
       if (Array.isArray(def?.enum) && def.enum.length) {
-        if (def.enum.includes(desiredQuery)) return { [key]: desiredQuery };
-        if (desiredQuery === "all" && def.enum.includes("week")) return { [key]: "week" };
-        if (def.enum.includes("today")) return { [key]: "today" };
+        if (def.enum.includes(desiredQuery)) { out[key] = desiredQuery; return out; }
+        if (desiredQuery === "all" && def.enum.includes("week")) { out[key] = "week"; return out; }
+        if (def.enum.includes("today")) { out[key] = "today"; return out; }
       }
     }
     for (const key of Object.keys(props)) {
       const norm = key.toLowerCase().replace(/_/g, "");
-      if (norm === "timequery" || norm === "query" || norm === "range") {
-        return { [key]: desiredQuery };
+      if (norm === "timequery" || norm === "query" || norm === "querycommand" || norm === "range") {
+        out[key] = desiredQuery;
+        return out;
       }
     }
-    return {};
+    return out;
   }
 
   async fetchTasks(scope = "today") {
@@ -376,40 +381,9 @@ class DidaMcpClient {
     const tool = this.pickTool(["create_task", "add_task", "new_task"]);
     if (!tool) throw new Error("滴答清单 MCP 暂未提供创建任务工具");
     const schema = this.toolSchemas[tool] || {};
-    const props = schema.properties || {};
-    const args = {};
-
-    const titleKey = firstProp(props, ["title", "name", "summary"]) || "title";
-    args[titleKey] = String(input.title || "").trim().slice(0, 120);
-
-    if (input.note) {
-      const noteKey = firstProp(props, ["content", "description", "desc", "note"]);
-      if (noteKey) args[noteKey] = String(input.note).slice(0, 500);
-    }
-    if (input.projectId) {
-      const projKey = firstProp(props, ["projectId", "project_id", "listId", "list_id"]);
-      if (projKey) args[projKey] = String(input.projectId);
-    }
-    if (input.startDate) {
-      const startKey = firstProp(props, ["startDate", "start_date", "startTime", "start_time"]);
-      if (startKey) args[startKey] = String(input.startDate);
-    }
-    if (input.dueDate) {
-      const dueKey = firstProp(props, ["dueDate", "due_date", "endDate", "dueTime", "due_time"]);
-      if (dueKey) args[dueKey] = String(input.dueDate);
-    }
-    const allDayKey = firstProp(props, ["isAllDay", "is_all_day", "allDay"]);
-    if (allDayKey && typeof input.isAllDay === "boolean") {
-      args[allDayKey] = input.isAllDay;
-    }
-    const tzKey = firstProp(props, ["timeZone", "time_zone", "timezone"]);
-    if (tzKey && (input.startDate || input.dueDate)) {
-      args[tzKey] = input.timeZone || "Asia/Shanghai";
-    }
-
+    const args = buildTaskMutationArgs(schema, input, false);
     const res = await this.callTool(tool, args);
-    const created = extractDidaTasks(res)[0] || null;
-    return { result: res, task: created };
+    return { result: res, task: extractDidaTasks(res)[0] || null };
   }
 
   async updateTask(input) {
@@ -417,34 +391,7 @@ class DidaMcpClient {
     const tool = this.pickTool(["update_task", "modify_task", "edit_task"]);
     if (!tool) throw new Error("滴答清单 MCP 暂未提供更新任务工具");
     const schema = this.toolSchemas[tool] || {};
-    const props = schema.properties || {};
-    const args = buildTaskIdArgs(schema, input);
-
-    if (input.title !== undefined) {
-      const titleKey = firstProp(props, ["title", "name", "summary"]);
-      if (titleKey) args[titleKey] = String(input.title).trim().slice(0, 120);
-    }
-    if (input.note !== undefined) {
-      const noteKey = firstProp(props, ["content", "description", "desc", "note"]);
-      if (noteKey) args[noteKey] = String(input.note).slice(0, 500);
-    }
-    if (input.startDate !== undefined) {
-      const startKey = firstProp(props, ["startDate", "start_date", "startTime", "start_time"]);
-      if (startKey) args[startKey] = input.startDate;
-    }
-    if (input.dueDate !== undefined) {
-      const dueKey = firstProp(props, ["dueDate", "due_date", "endDate", "dueTime", "due_time"]);
-      if (dueKey) args[dueKey] = input.dueDate;
-    }
-    const allDayKey = firstProp(props, ["isAllDay", "is_all_day", "allDay"]);
-    if (allDayKey && typeof input.isAllDay === "boolean") {
-      args[allDayKey] = input.isAllDay;
-    }
-    const tzKey = firstProp(props, ["timeZone", "time_zone", "timezone"]);
-    if (tzKey && (input.startDate || input.dueDate)) {
-      args[tzKey] = input.timeZone || "Asia/Shanghai";
-    }
-
+    const args = buildTaskMutationArgs(schema, input, true);
     return this.callTool(tool, args);
   }
 
@@ -463,6 +410,110 @@ function firstProp(props, candidates) {
     if (Object.prototype.hasOwnProperty.call(props, c)) return c;
   }
   return null;
+}
+
+function resolveSchemaNode(rootSchema, node) {
+  if (!node || typeof node !== "object") return {};
+  if (typeof node.$ref === "string") {
+    const refPath = node.$ref.replace(/^#\//, "").split("/");
+    let cur = rootSchema;
+    for (const seg of refPath) {
+      if (cur && typeof cur === "object") cur = cur[seg];
+      else { cur = null; break; }
+    }
+    if (cur && typeof cur === "object") return resolveSchemaNode(rootSchema, cur);
+  }
+  for (const branchKey of ["anyOf", "oneOf", "allOf"]) {
+    if (Array.isArray(node[branchKey])) {
+      for (const branch of node[branchKey]) {
+        const resolved = resolveSchemaNode(rootSchema, branch);
+        if (resolved && (resolved.properties || resolved.type === "object")) {
+          return resolved;
+        }
+      }
+    }
+  }
+  return node;
+}
+
+function normalizeIsoDate(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  return s.replace(/([+-]\d{2})(\d{2})$/, "$1:$2");
+}
+
+function fillTaskFields(target, props, input, includeId = false) {
+  if (includeId && input.id) {
+    const idKey = firstProp(props, ["id", "taskId", "task_id"]);
+    if (idKey) target[idKey] = String(input.id);
+  }
+  if (input.title !== undefined && String(input.title).trim()) {
+    const titleKey = firstProp(props, ["title", "name", "summary"]);
+    if (titleKey) target[titleKey] = String(input.title).trim().slice(0, 120);
+  }
+  if (input.note !== undefined && input.note !== "") {
+    const noteKey = firstProp(props, ["content", "description", "desc", "note"]);
+    if (noteKey) target[noteKey] = String(input.note).slice(0, 500);
+  }
+  if (input.projectId) {
+    const projKey = firstProp(props, ["projectId", "project_id", "listId", "list_id"]);
+    if (projKey) target[projKey] = String(input.projectId);
+  }
+  if (input.startDate !== undefined && input.startDate !== "") {
+    const startKey = firstProp(props, ["startDate", "start_date", "startTime", "start_time"]);
+    if (startKey) target[startKey] = normalizeIsoDate(input.startDate);
+  }
+  if (input.dueDate !== undefined && input.dueDate !== "") {
+    const dueKey = firstProp(props, ["dueDate", "due_date", "endDate", "dueTime", "due_time"]);
+    if (dueKey) target[dueKey] = normalizeIsoDate(input.dueDate);
+  }
+  const allDayKey = firstProp(props, ["isAllDay", "is_all_day", "allDay"]);
+  if (allDayKey && typeof input.isAllDay === "boolean") {
+    target[allDayKey] = input.isAllDay;
+  }
+  const tzKey = firstProp(props, ["timeZone", "time_zone", "timezone"]);
+  if (tzKey && (input.startDate || input.dueDate)) {
+    target[tzKey] = input.timeZone || "Asia/Shanghai";
+  }
+}
+
+function buildTaskMutationArgs(schema, input, isUpdate) {
+  const topProps = schema?.properties || {};
+  const args = isUpdate ? buildTaskIdArgs(schema, input) : {};
+  if (Object.prototype.hasOwnProperty.call(topProps, "client_timezone")) {
+    args.client_timezone = input.timeZone || "Asia/Shanghai";
+  }
+  const nestedKey = firstProp(topProps, ["task", "task_data", "data", "payload", "updates"]);
+
+  if (nestedKey) {
+    const resolved = resolveSchemaNode(schema, topProps[nestedKey]);
+    const subProps = resolved?.properties || {};
+    const taskObj = {};
+    if (Object.keys(subProps).length) {
+      fillTaskFields(taskObj, subProps, input, isUpdate);
+    } else {
+      if (isUpdate && input.id) taskObj.id = String(input.id);
+      if (input.title !== undefined && String(input.title).trim()) taskObj.title = String(input.title).trim().slice(0, 120);
+      if (input.note !== undefined && input.note !== "") taskObj.content = String(input.note).slice(0, 500);
+      if (input.projectId) taskObj.projectId = String(input.projectId);
+      if (input.startDate) taskObj.startDate = normalizeIsoDate(input.startDate);
+      if (input.dueDate) taskObj.dueDate = normalizeIsoDate(input.dueDate);
+      if (typeof input.isAllDay === "boolean") taskObj.isAllDay = input.isAllDay;
+      if (input.startDate || input.dueDate) taskObj.timeZone = input.timeZone || "Asia/Shanghai";
+    }
+    args[nestedKey] = taskObj;
+    if (input.projectId) {
+      const topProj = firstProp(topProps, ["projectId", "project_id", "listId", "list_id"]);
+      if (topProj && !args[topProj]) args[topProj] = String(input.projectId);
+    }
+    return args;
+  }
+
+  fillTaskFields(args, topProps, input, isUpdate);
+  if (!isUpdate && !args.title && input.title) {
+    args.title = String(input.title).trim().slice(0, 120);
+  }
+  return args;
 }
 
 function buildTaskIdArgs(schema, task) {
@@ -593,7 +644,7 @@ export default {
 
     // 公开健康检查（不暴露数据）
     if (url.pathname === "/health") {
-      return jsonResponse({ ok: true, service: "linkbun", version: 3, features: ["bookmarks", "planner", "dida-mcp"] }, 200, env, request);
+      return jsonResponse({ ok: true, service: "linkbun", version: 5, features: ["bookmarks", "planner", "dida-mcp"] }, 200, env, request);
     }
 
     // 仅允许受保护的 API 路由
@@ -830,6 +881,15 @@ export default {
     const client = new DidaMcpClient(didaCfg.token);
 
     try {
+      if (url.pathname === "/api/dida/schemas" && request.method === "GET") {
+        await client.ensureInitialized();
+        const picked = {};
+        for (const k of ["create_task", "update_task", "complete_task", "delete_task", "list_undone_tasks_by_time_query", "list_undone_tasks_by_date"]) {
+          if (client.toolSchemas[k]) picked[k] = client.toolSchemas[k];
+        }
+        return jsonResponse({ ok: true, schemas: picked }, 200, env, request);
+      }
+
       if (url.pathname === "/api/dida/tasks" && request.method === "GET") {
         const scope = url.searchParams.get("scope") || "today";
         const tasks = await client.fetchTasks(scope);
