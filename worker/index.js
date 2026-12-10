@@ -310,104 +310,170 @@ async function resolveXiaoyuzhouEpisode(rawUrl) {
   if (!epMatch) {
     throw new Error("请粘贴具体单集链接（包含 /episode/）");
   }
-
-  const headerVariants = [
-    {
-      "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
-      Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-      "Accept-Language": "zh-CN,zh-Hans;q=0.9",
-      Referer: "https://www.xiaoyuzhoufm.com/",
-      "Sec-Fetch-Dest": "document",
-      "Sec-Fetch-Mode": "navigate",
-      "Sec-Fetch-Site": "same-origin",
-    },
-    {
-      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-      Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-      "Accept-Language": "zh-CN,zh;q=0.9",
-    },
-  ];
+  const canonicalUrl = `https://www.xiaoyuzhoufm.com/episode/${epMatch[1]}`;
 
   let html = "";
   let lastStatus = 0;
-  for (const headers of headerVariants) {
-    try {
-      const res = await fetch(u.href, { method: "GET", headers, redirect: "follow" });
-      lastStatus = res.status;
-      if (res.ok) {
-        html = await res.text();
-        break;
-      }
-    } catch {}
-  }
+  let audioUrl = "";
+  let title = "";
+  let cover = "";
+  let podcastName = "";
 
-  // 若直连因云机房 WAF 返回 403，尝试公开只读元信息兜底
-  if (!html && (lastStatus === 403 || lastStatus === 429 || lastStatus === 0)) {
+  // 通路 1：优先通过 Microlink 公开元信息接口提取 og:audio / title / cover / description
+  try {
+    const mlUrl =
+      `https://api.microlink.io/?url=${encodeURIComponent(canonicalUrl)}` +
+      `&data.audioUrl.selector=${encodeURIComponent('meta[property="og:audio"]')}` +
+      `&data.audioUrl.attr=content`;
+    const mlRes = await fetch(mlUrl, {
+      headers: { Accept: "application/json", "User-Agent": "LinkBun/1.0" },
+    });
+    lastStatus = mlRes.status;
+    if (mlRes.ok) {
+      const ml = await mlRes.json().catch(() => ({}));
+      const d = ml?.data || {};
+      if (d.audioUrl && /^https?:\/\//i.test(String(d.audioUrl))) audioUrl = String(d.audioUrl);
+      if (d.title) title = String(d.title);
+      if (d.image?.url) cover = String(d.image.url);
+      if (d.description) {
+        const pm = String(d.description).match(/听《([^》]+)》/);
+        if (pm) podcastName = pm[1].trim();
+      }
+    }
+  } catch {}
+
+  // 通路 2：若未取到音频直链，尝试公开只读 HTML 渲染通道
+  if (!audioUrl) {
     try {
-      const mirrorRes = await fetch(`https://r.jina.ai/http://www.xiaoyuzhoufm.com/episode/${epMatch[1]}`, {
+      const mirrorRes = await fetch(`https://r.jina.ai/${canonicalUrl}`, {
         method: "GET",
         headers: {
-          "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
-          Accept: "text/plain, text/html;q=0.9",
+          "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
           "X-Return-Format": "html",
         },
         redirect: "follow",
       });
+      lastStatus = mirrorRes.status;
       if (mirrorRes.ok) {
-        html = await mirrorRes.text();
+        const txt = await mirrorRes.text();
+        if (txt && txt.length > 500) html = txt;
       }
     } catch {}
   }
 
-  if (!html) {
-    throw new Error(
-      lastStatus === 403
-        ? "小宇宙官网拦截了云端直接读取（HTTP 403），可直接输入播客节目名搜索收听（官方 RSS 稳定直连）"
-        : `无法读取小宇宙页面（HTTP ${lastStatus || "网络错误"}）`
-    );
+  // 通路 3：直连小宇宙页面兜底
+  if (!audioUrl && !html) {
+    try {
+      const res = await fetch(canonicalUrl, {
+        method: "GET",
+        headers: {
+          "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+          Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+          "Accept-Language": "zh-CN,zh-Hans;q=0.9",
+          Referer: "https://www.xiaoyuzhoufm.com/",
+        },
+        redirect: "follow",
+      });
+      lastStatus = res.status;
+      if (res.ok) html = await res.text();
+    } catch {}
   }
 
-  let audioUrl = extractMetaContent(html, "og:audio");
-  let title = extractMetaContent(html, "og:title");
-  let cover = extractMetaContent(html, "og:image");
-  let podcastName = "";
+  if (!audioUrl && html) {
+    audioUrl = extractMetaContent(html, "og:audio");
+    if (!title) title = extractMetaContent(html, "og:title");
+    if (!cover) cover = extractMetaContent(html, "og:image");
 
-  // 备选 1: JSON-LD
-  if (!audioUrl || !title) {
-    const ldMatches = html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi);
-    for (const m of ldMatches) {
+    // 备选 1: JSON-LD
+    if (!audioUrl || !title || !podcastName) {
+      const ldMatches = html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi);
+      for (const m of ldMatches) {
+        try {
+          const obj = JSON.parse(m[1].trim());
+          if (!audioUrl && obj?.associatedMedia?.contentUrl) audioUrl = String(obj.associatedMedia.contentUrl);
+          if (!title && obj?.name) title = String(obj.name);
+          if (!podcastName && obj?.partOfSeries?.name) podcastName = String(obj.partOfSeries.name);
+        } catch {}
+      }
+    }
+
+    // 备选 2: __NEXT_DATA__
+    const nextMatch = html.match(/<script[^>]+id=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i);
+    if (nextMatch) {
       try {
-        const obj = JSON.parse(m[1].trim());
-        if (!audioUrl && obj?.associatedMedia?.contentUrl) audioUrl = String(obj.associatedMedia.contentUrl);
-        if (!title && obj?.name) title = String(obj.name);
-        if (!podcastName && obj?.partOfSeries?.name) podcastName = String(obj.partOfSeries.name);
+        const nd = JSON.parse(nextMatch[1]);
+        const ep = nd?.props?.pageProps?.episode || nd?.props?.pageProps?.data?.episode;
+        if (ep) {
+          if (!audioUrl) audioUrl = String(ep.media?.source?.url || ep.enclosure?.url || "");
+          if (!title && ep.title) title = String(ep.title);
+          if (!cover) cover = String(ep.image?.picUrl || ep.podcast?.image?.picUrl || "");
+          if (!podcastName && ep.podcast?.title) podcastName = String(ep.podcast.title);
+        }
       } catch {}
+    }
+
+    // 备选 3: 从 og:description 提取《节目名》
+    if (!podcastName) {
+      const desc = extractMetaContent(html, "og:description") || extractMetaContent(html, "description");
+      const podMatch = desc.match(/听《([^》]+)》/);
+      if (podMatch) podcastName = podMatch[1].trim();
+    }
+
+    // 备选 4: xyzcdn 直链正则兜底
+    if (!audioUrl) {
+      const cdnMatch = html.match(/https:\/\/media\.xyzcdn\.net\/[^"'\s<>)]+\.(?:m4a|mp3)(?:\?[^"'\s<>)]*)?/i);
+      if (cdnMatch) audioUrl = unescapeHtmlEntities(cdnMatch[0]);
     }
   }
 
-  // 备选 2: __NEXT_DATA__
-  const nextMatch = html.match(/<script[^>]+id=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i);
-  if (nextMatch) {
+  // 通路 3：若仍无音频直链，通过公开元信息接口把链接转为「节目名 + 单集标题」再转查官方 RSS
+  if (!audioUrl) {
     try {
-      const nd = JSON.parse(nextMatch[1]);
-      const ep = nd?.props?.pageProps?.episode || nd?.props?.pageProps?.data?.episode;
-      if (ep) {
-        if (!audioUrl) audioUrl = String(ep.media?.source?.url || ep.enclosure?.url || "");
-        if (!title && ep.title) title = String(ep.title);
-        if (!cover) cover = String(ep.image?.picUrl || ep.podcast?.image?.picUrl || "");
-        if (!podcastName && ep.podcast?.title) podcastName = String(ep.podcast.title);
+      if (!title || !podcastName) {
+        const mlRes = await fetch(`https://api.microlink.io/?url=${encodeURIComponent(canonicalUrl)}`, {
+          headers: { Accept: "application/json" },
+        });
+        if (mlRes.ok) {
+          const ml = await mlRes.json().catch(() => ({}));
+          if (!title && ml?.data?.title) title = String(ml.data.title);
+          if (!cover && ml?.data?.image?.url) cover = String(ml.data.image.url);
+          if (!podcastName && ml?.data?.description) {
+            const pm = String(ml.data.description).match(/听《([^》]+)》/);
+            if (pm) podcastName = pm[1].trim();
+          }
+        }
+      }
+      const searchKey = (podcastName || title || "").replace(/（[^）]*）|\([^)]*\)/g, "").trim();
+      if (searchKey) {
+        const podcasts = await searchPublicPodcasts(searchKey);
+        const norm = (s) => String(s || "").toLowerCase().replace(/[\s\p{P}\p{S}]+/gu, "");
+        const targetNorm = norm(title);
+        for (const pod of podcasts.slice(0, 3)) {
+          try {
+            const feed = await resolvePodcastRssFeed(pod.feedUrl);
+            const matched = feed.episodes.find((ep) => {
+              const epNorm = norm(ep.title);
+              return targetNorm && (epNorm.includes(targetNorm) || targetNorm.includes(epNorm));
+            });
+            if (matched && matched.audioUrl) {
+              audioUrl = matched.audioUrl;
+              if (!title) title = matched.title;
+              if (!podcastName) podcastName = matched.podcastName || pod.name;
+              if (!cover) cover = matched.cover || pod.cover;
+              break;
+            }
+          } catch {}
+        }
       }
     } catch {}
   }
 
-  // 备选 3: xyzcdn 直链正则兜底
-  if (!audioUrl) {
-    const cdnMatch = html.match(/https:\/\/media\.xyzcdn\.net\/[^"'\s<>)]+\.(?:m4a|mp3)(?:\?[^"'\s<>)]*)?/i);
-    if (cdnMatch) audioUrl = unescapeHtmlEntities(cdnMatch[0]);
-  }
-
   if (!audioUrl || !/^https?:\/\//i.test(audioUrl)) {
-    throw new Error("未找到公开音频流（可能为付费单集或受限页面），可改用播客节目名搜索收听");
+    throw new Error(
+      lastStatus === 403
+        ? "未提取到该单集音频直链（可能为付费单集或临时限流），可直接输入播客节目名搜索收听"
+        : "未在该单集页面找到公开音频流（可能为付费/下架单集）"
+    );
   }
 
   // 清理 og:title 末尾的 " - 播客名 | 小宇宙"
@@ -422,7 +488,7 @@ async function resolveXiaoyuzhouEpisode(rawUrl) {
   }
 
   return {
-    url: u.href,
+    url: canonicalUrl,
     title: (title || "小宇宙单集").slice(0, 120),
     podcastName: (podcastName || "小宇宙播客").slice(0, 60),
     cover: /^https?:\/\//i.test(cover) ? cover.slice(0, 400) : "",
