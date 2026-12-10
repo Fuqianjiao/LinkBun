@@ -2883,7 +2883,7 @@
       width: 100%;
       max-width: 100%;
       min-width: 0;
-      height: 196px;
+      height: 204px;
       border-radius: 12px;
       background:
         radial-gradient(ellipse at 50% 0%, rgba(255, 250, 238, 0.72), transparent 64%),
@@ -2923,7 +2923,7 @@
     .vinyl-sleeve-card {
       position: absolute;
       left: 50%;
-      bottom: 18px;
+      bottom: 26px;
       width: 122px;
       height: 122px;
       margin-left: -61px;
@@ -2932,7 +2932,6 @@
       background: transparent;
       cursor: pointer;
       text-align: left;
-      transform-style: preserve-3d;
       will-change: transform, opacity;
       -webkit-tap-highlight-color: transparent;
     }
@@ -2959,7 +2958,7 @@
     }
     .vinyl-sleeve-disc {
       position: absolute;
-      right: -7px;
+      right: 4px;
       top: 11px;
       width: 100px;
       height: 100px;
@@ -2967,11 +2966,14 @@
       background: radial-gradient(circle, #f3d79b 0 6%, #8a2c29 7% 25%, #1d1917 27% 46%, #2b2420 50%, #161311 72%, #29221d 76%, #14110f 100%);
       box-shadow: 2px 3px 8px rgba(24, 14, 6, 0.34);
       z-index: 0;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
       pointer-events: none;
     }
     .vinyl-sleeve-card.is-pulled .vinyl-sleeve-disc {
-      transform: translateX(14px) rotate(22deg);
+      opacity: 1;
+      transform: translateX(22px) rotate(22deg);
     }
     .vinyl-sleeve-face {
       position: relative;
