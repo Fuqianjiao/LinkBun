@@ -2623,7 +2623,93 @@
       flex-direction: column;
       gap: 6px;
     }
+    #ne-account-list.room-pod-browse {
+      max-height: 312px;
+      padding-top: 0;
+    }
+    #ne-account-list.room-pod-browse.is-expanded {
+      max-height: 460px;
+    }
+    .room-pod-sticky-head {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #f8f2e4;
+      padding: 7px 4px 6px;
+      margin: 0 -2px 2px;
+      border-bottom: 1px dashed rgba(138, 110, 74, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: #5c4a38;
+    }
     .room-pod-browse.hidden { display: none; }
+    .ne-mini-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      background: #f5efe0;
+      border: 1px solid rgba(124, 35, 32, 0.28);
+      font-size: 12.5px;
+      color: var(--ink-strong);
+    }
+    .ne-mini-bar.hidden { display: none; }
+    .ra-tab-playing-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #9b2220;
+      margin-left: 5px;
+      vertical-align: middle;
+      animation: ambPulse 1.3s ease-in-out infinite;
+    }
+    .ra-tab-playing-dot.hidden { display: none; }
+    .ne-progress-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      height: 24px;
+    }
+    .ne-progress-range {
+      width: 100%;
+      height: 20px;
+      cursor: pointer;
+      accent-color: #7c2320;
+    }
+    .ne-scrub-tip {
+      position: absolute;
+      bottom: calc(100% + 2px);
+      transform: translateX(-50%);
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #2f241b;
+      color: #fffdf8;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 12;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    }
+    .ne-scrub-tip.hidden { display: none; }
+    .ne-guide-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f7f0e0;
+      border: 1px dashed rgba(138, 110, 74, 0.36);
+      font-size: 12.5px;
+      color: #4a3a2a;
+      line-height: 1.55;
+    }
     .room-pod-row {
       display: flex;
       align-items: center;
@@ -3433,7 +3519,7 @@
                       </button>
                       <button type="button" id="pomo-pause-btn" class="room-ctrl-btn" onclick="pausePomodoro()" disabled>
                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-                        <span>暂停</span>
+                        <span>暂停专注</span>
                       </button>
                       <button type="button" id="pomo-reset-btn" class="room-ctrl-btn" onclick="resetPomodoro()">
                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
@@ -3464,9 +3550,18 @@
                         <div class="room-audio-tabs" role="tablist" aria-label="音频来源">
                           <button type="button" class="room-audio-tab on" id="ra-tab-ambient" onclick="switchRoomAudioTab('ambient')">环境白噪音</button>
                           <button type="button" class="room-audio-tab" id="ra-tab-xiaoyuzhou" onclick="switchRoomAudioTab('xiaoyuzhou')">小宇宙播客</button>
-                          <button type="button" class="room-audio-tab" id="ra-tab-netease" onclick="switchRoomAudioTab('netease')">网易云音乐</button>
+                          <button type="button" class="room-audio-tab" id="ra-tab-netease" onclick="switchRoomAudioTab('netease')"><span>网易云音乐</span><span id="ne-tab-dot" class="ra-tab-playing-dot hidden" aria-hidden="true"></span></button>
                         </div>
                         <span id="room-audio-badge" class="text-[11px] text-meta"></span>
+                      </div>
+
+                      <!-- 跨页签全局网易云迷你播放条（切到白噪音/小宇宙时一键暂停或切回） -->
+                      <div id="ne-mini-bar" class="ne-mini-bar hidden">
+                        <button type="button" class="flex items-center gap-2 min-w-0 flex-1 bg-transparent border-0 text-left text-inherit cursor-pointer p-0" onclick="switchRoomAudioTab('netease')" title="切回网易云音乐">
+                          <span id="ne-mini-dot" class="ra-tab-playing-dot" style="margin-left:0"></span>
+                          <span id="ne-mini-title" class="truncate font-medium">网易云播放中</span>
+                        </button>
+                        <button type="button" id="ne-mini-toggle-btn" class="btn-soft py-1 px-2.5 text-xs shrink-0" onclick="toggleNeNativePlay()">暂停音乐</button>
                       </div>
 
                       <!-- Tab 1: 纯 Web Audio 沉静环境音 -->
@@ -3525,11 +3620,25 @@
                           </div>
                         </div>
 
-                        <!-- 已登录子视图切换：每日推荐 / 我的歌单 / 外链歌单 -->
-                        <div id="ne-sub-tabs" class="hidden flex flex-wrap items-center gap-1.5">
-                          <button type="button" class="room-saved-chip on" id="ne-sub-daily" onclick="switchNeteaseSubView('daily')">每日推荐</button>
-                          <button type="button" class="room-saved-chip" id="ne-sub-playlists" onclick="switchNeteaseSubView('playlists')">我的歌单</button>
-                          <button type="button" class="room-saved-chip" id="ne-sub-outchain" onclick="switchNeteaseSubView('outchain')">外链歌单</button>
+                        <!-- 新设备未配置云同步时的三步引导 -->
+                        <div id="ne-new-device-guide" class="ne-guide-box hidden space-y-1.5">
+                          <div class="font-semibold" style="color:var(--ink-strong)">为什么网易云登录需要先配置云端同步？</div>
+                          <div>为了把你的网易云登录凭证安全加密存在你私有的云端空间，实现 Mac / Win 跨设备免重复扫码，请按以下 3 步完成配置：</div>
+                          <ol class="list-decimal pl-4 space-y-0.5 text-[12px]">
+                            <li>在已同步设备打开左下角「云端同步」→ 点击口令框右侧「显示」查看你的同步口令；</li>
+                            <li>点击上方「去配置云端」，填入接口地址与同步口令并点「保存并智能同步」；</li>
+                            <li>保存后回到本页，即可点击「扫码登录」用手机网易云 App 扫码听歌。</li>
+                          </ol>
+                        </div>
+
+                        <!-- 已登录子视图切换：每日推荐 / 我的歌单 / 外链歌单 + 当前音源标注 -->
+                        <div id="ne-sub-tabs" class="hidden flex flex-wrap items-center justify-between gap-2">
+                          <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" class="room-saved-chip on" id="ne-sub-daily" onclick="switchNeteaseSubView('daily')">每日推荐</button>
+                            <button type="button" class="room-saved-chip" id="ne-sub-playlists" onclick="switchNeteaseSubView('playlists')">我的歌单</button>
+                            <button type="button" class="room-saved-chip" id="ne-sub-outchain" onclick="switchNeteaseSubView('outchain')">外链歌单</button>
+                          </div>
+                          <span id="ne-source-badge" class="text-[11.5px] font-medium px-2 py-0.5 rounded-full" style="background:rgba(124,35,32,0.1);color:#6e2220">当前音源：网易云账号</span>
                         </div>
 
                         <!-- 已登录：原生手账播放器 -->
@@ -3538,18 +3647,28 @@
                             <img id="ne-np-cover" class="w-11 h-11 rounded-lg object-cover shrink-0 hidden" alt="歌曲封面" />
                             <div class="flex-1 min-w-0">
                               <div class="flex items-center gap-1.5">
-                                <span id="ne-np-title" class="text-[13px] font-semibold truncate" style="color:var(--ink-strong)"></span>
+                                <span id="ne-np-title" class="text-[13.5px] font-semibold truncate" style="color:var(--ink-strong)"></span>
                                 <span id="ne-np-trial" class="hidden text-[10.5px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 shrink-0">试听</span>
                               </div>
                               <div id="ne-np-artist" class="text-[12px] text-meta truncate"></div>
                             </div>
                           </div>
-                          <div class="flex items-center gap-1.5">
-                            <button type="button" class="btn-soft py-1 px-2 text-xs shrink-0" onclick="playPrevNeteaseTrack()" title="上一首" aria-label="上一首">⏮</button>
-                            <button type="button" id="ne-np-play-btn" class="btn-ink py-1 px-2.5 text-xs shrink-0" onclick="toggleNeNativePlay()">播放</button>
-                            <button type="button" class="btn-soft py-1 px-2 text-xs shrink-0" onclick="playNextNeteaseTrack()" title="下一首" aria-label="下一首">⏭</button>
-                            <input id="ne-np-progress" type="range" class="flex-1 min-w-0" min="0" max="100" value="0" oninput="scrubNeNative(this.value)" style="accent-color:#6e4f32" aria-label="歌曲进度" />
-                            <span id="ne-np-time" class="text-[11.5px] text-meta shrink-0" style="font-variant-numeric:tabular-nums">00:00</span>
+                          <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" class="btn-soft py-1.5 px-2.5 text-xs shrink-0" onclick="playPrevNeteaseTrack()" title="上一首" aria-label="上一首">⏮</button>
+                            <button type="button" id="ne-np-play-btn" class="btn-ink py-1.5 px-3.5 text-[13px] font-semibold shrink-0" onclick="toggleNeNativePlay()">播放音乐</button>
+                            <button type="button" class="btn-soft py-1.5 px-2.5 text-xs shrink-0" onclick="playNextNeteaseTrack()" title="下一首" aria-label="下一首">⏭</button>
+                            <div class="ne-progress-wrap" style="min-width:110px">
+                              <span id="ne-scrub-tip" class="ne-scrub-tip hidden">00:00</span>
+                              <input id="ne-np-progress" type="range" class="ne-progress-range" min="0" max="100" step="0.2" value="0" oninput="previewNeScrub(this)" onchange="commitNeScrub(this)" onpointerup="hideNeScrubTip()" onblur="hideNeScrubTip()" aria-label="歌曲进度" />
+                            </div>
+                            <span id="ne-np-time" class="text-[12px] text-meta shrink-0" style="font-variant-numeric:tabular-nums">00:00</span>
+                          </div>
+                          <!-- 独立音乐音量控制（与顶部场景视觉滑杆清晰区分） -->
+                          <div class="flex items-center gap-2 pt-1 text-[12.5px]" style="border-top:1px dashed rgba(138,110,74,0.2);color:#524130">
+                            <button type="button" id="ne-vol-mute-btn" class="btn-soft py-0.5 px-2 text-xs shrink-0" onclick="toggleNeMute()" title="静音 / 取消静音" aria-label="静音或取消静音">🔊</button>
+                            <span class="shrink-0 font-medium">音乐音量</span>
+                            <input id="ne-vol-slider" type="range" class="room-slider flex-1" style="width:auto;max-width:160px" min="0" max="100" value="80" oninput="setNeVolume(this.value)" aria-label="音乐音量" />
+                            <span id="ne-vol-pct" class="text-[11.5px] text-meta shrink-0 w-9 text-right" style="font-variant-numeric:tabular-nums">80%</span>
                           </div>
                         </div>
                         <audio id="ne-audio-el" preload="metadata" class="hidden"></audio>
@@ -3565,12 +3684,12 @@
                           </form>
                           <div class="flex items-center justify-between gap-2 text-[12.5px]" style="color:#524130">
                             <span id="ne-current-label" class="truncate font-medium">当前歌单：华语私人雷达 · 每日推荐</span>
-                            <span class="shrink-0 opacity-80">外链播放</span>
+                            <span class="shrink-0 opacity-80">当前音源：外链歌单</span>
                           </div>
                           <div id="ne-iframe-wrap" class="rounded-lg overflow-hidden bg-white/80 border border-black/5"></div>
                           <div class="flex flex-wrap items-center justify-between gap-2 text-[12.5px]" style="color:#5c4a38">
-                            <span>VIP 曲目受官方外链试听限制，扫码登录可完整收听</span>
-                            <div class="flex items-center gap-3">
+                            <span id="ne-outchain-login-tip">VIP 曲目受官方外链试听限制，扫码登录可完整收听</span>
+                            <div class="flex items-center gap-3 ml-auto">
                               <button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="saveCurrentNetease()">收藏当前</button>
                               <a id="ne-open-link" href="https://music.163.com/" target="_blank" rel="noopener noreferrer" class="underline text-inherit">去网易云打开</a>
                             </div>
@@ -3924,6 +4043,23 @@
       <p class="text-[11.5px] text-meta leading-relaxed pt-2" style="border-top:1px dashed var(--ink-faint)">
         隐私说明：登录凭证仅保存在你私有的 Cloudflare KV（受你的同步口令保护），Mac / Win 跨设备自动免重复扫码，可随时一键退出清除。
       </p>
+    </div>
+  </div>
+
+  <!-- 网易云退出登录二次确认弹窗 -->
+  <div id="ne-logout-confirm-backdrop" class="sync-backdrop hidden" style="z-index:68" onclick="if (event.target === this) closeNeteaseLogoutConfirm()">
+    <div class="sync-modal space-y-4" style="max-width:360px" role="alertdialog" aria-modal="true" aria-labelledby="ne-logout-title">
+      <div>
+        <div class="text-xs tracking-[0.14em]" style="font-family:var(--serif);color:#9b2220">SIGN OUT · 退出确认</div>
+        <h3 id="ne-logout-title" class="text-base font-semibold mt-1" style="color:var(--ink-strong)">确认退出网易云音乐账号？</h3>
+      </div>
+      <p class="text-xs leading-relaxed" style="color:var(--ink)">
+        退出后将清除你云端 KV 中保存的网易云登录凭证，本机与另一台设备需重新扫码才能听「每日推荐」与「我的歌单」。
+      </p>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" class="btn-soft text-xs px-3 py-1.5" onclick="closeNeteaseLogoutConfirm()">取消</button>
+        <button type="button" class="btn-danger-soft text-xs px-3.5 py-1.5" onclick="confirmLogoutNetease()">确认退出</button>
+      </div>
     </div>
   </div>
 
@@ -7126,13 +7262,18 @@
 
     function applyRemoteRoomState(remote) {
       if (!remote || typeof remote !== 'object') return;
+      const playlists = (Array.isArray(remote.playlists) && remote.playlists.length ? remote.playlists : [...DEFAULT_NETEASE_PRESETS]).map(p => (
+        p && p.neteaseId === '3136952023' && p.name === '轻柔钢琴与雨声学习歌单'
+          ? { ...p, name: '华语私人雷达 · 每日推荐' }
+          : p
+      ));
       roomState = {
         ...createDefaultRoomState(),
         ...remote,
         notes: Array.isArray(remote.notes) ? remote.notes : roomState.notes,
         tickets: Array.isArray(remote.tickets) ? remote.tickets : roomState.tickets,
         podcasts: Array.isArray(remote.podcasts) ? remote.podcasts : roomState.podcasts,
-        playlists: Array.isArray(remote.playlists) && remote.playlists.length ? remote.playlists : [...DEFAULT_NETEASE_PRESETS],
+        playlists,
       };
       try { localStorage.setItem(ROOM_STORAGE_KEY, JSON.stringify(roomState)); } catch {}
       updateRoomStatsVisuals();
@@ -7372,6 +7513,7 @@
       document.querySelectorAll('.room-mode-pill').forEach(btn => {
         btn.classList.toggle('on', btn.dataset.mode === mode);
       });
+      clearPomodoroRuntime();
       renderRoomClock();
     }
 
@@ -7437,6 +7579,7 @@
         btn.classList.toggle('on', btn.dataset.mode === 'custom');
       });
       closeCustomPomoPopover();
+      clearPomodoroRuntime();
       renderRoomClock();
       showToast(`已设为自定义 ${mins} 分钟专注`);
     }
@@ -7475,20 +7618,59 @@
       updateRoomStatsVisuals();
     }
 
+    const POMO_RUNTIME_KEY = 'linkbun_pomo_runtime_v1';
+
+    function savePomodoroRuntime() {
+      try {
+        const topic = (document.getElementById('room-topic-input')?.value || '').trim();
+        localStorage.setItem(POMO_RUNTIME_KEY, JSON.stringify({
+          mode: pomo.mode,
+          targetSec: pomo.targetSec,
+          remainingSec: pomo.remainingSec,
+          elapsedSec: pomo.elapsedSec,
+          running: pomo.running,
+          endAtMs: pomo.endAtMs || 0,
+          startedAtMs: pomo.startedAtMs || 0,
+          topic,
+          savedAt: Date.now(),
+        }));
+      } catch {}
+    }
+
+    function clearPomodoroRuntime() {
+      try { localStorage.removeItem(POMO_RUNTIME_KEY); } catch {}
+    }
+
+    function tickPomodoroClock() {
+      const now = Date.now();
+      if (pomo.mode === 'countup') {
+        pomo.elapsedSec = Math.max(0, Math.floor((now - pomo.startedAtMs) / 1000));
+      } else {
+        const rem = Math.max(0, Math.ceil((pomo.endAtMs - now) / 1000));
+        pomo.remainingSec = rem;
+        pomo.elapsedSec = Math.max(0, pomo.targetSec - rem);
+        if (rem === 0) {
+          completePomodoroNaturally();
+          return;
+        }
+      }
+      savePomodoroRuntime();
+      renderRoomClock();
+    }
+
     function startPomodoro() {
       if (pomo.running) return;
       pomo.running = true;
-      pomo.timerId = setInterval(() => {
-        pomo.elapsedSec += 1;
-        if (pomo.mode !== 'countup') {
-          pomo.remainingSec = Math.max(0, pomo.remainingSec - 1);
-          if (pomo.remainingSec === 0) {
-            completePomodoroNaturally();
-            return;
-          }
-        }
-        renderRoomClock();
-      }, 1000);
+      const now = Date.now();
+      if (pomo.mode === 'countup') {
+        pomo.startedAtMs = now - pomo.elapsedSec * 1000;
+        pomo.endAtMs = 0;
+      } else {
+        pomo.endAtMs = now + pomo.remainingSec * 1000;
+        pomo.startedAtMs = now - pomo.elapsedSec * 1000;
+      }
+      savePomodoroRuntime();
+      pomo.timerId = setInterval(tickPomodoroClock, 1000);
       renderRoomClock();
     }
 
@@ -7498,6 +7680,9 @@
         pomo.timerId = null;
       }
       pomo.running = false;
+      pomo.endAtMs = 0;
+      if (pomo.elapsedSec > 0) savePomodoroRuntime();
+      else clearPomodoroRuntime();
       renderRoomClock();
     }
 
@@ -7505,7 +7690,53 @@
       pausePomodoro();
       pomo.elapsedSec = 0;
       pomo.remainingSec = pomo.mode === 'countup' ? 0 : pomo.targetSec;
+      clearPomodoroRuntime();
       renderRoomClock();
+    }
+
+    function restorePomodoroRuntime() {
+      try {
+        const raw = localStorage.getItem(POMO_RUNTIME_KEY);
+        if (!raw) return;
+        const s = JSON.parse(raw);
+        if (!s || !s.mode) return;
+        pomo.mode = s.mode;
+        pomo.targetSec = Number(s.targetSec) || 0;
+        const topicEl = document.getElementById('room-topic-input');
+        if (topicEl && s.topic) topicEl.value = s.topic;
+        document.querySelectorAll('.room-mode-pill').forEach(btn => {
+          btn.classList.toggle('on', btn.dataset.mode === pomo.mode);
+        });
+        const now = Date.now();
+        if (s.running) {
+          if (pomo.mode === 'countup') {
+            pomo.startedAtMs = Number(s.startedAtMs) || now;
+            pomo.elapsedSec = Math.max(0, Math.floor((now - pomo.startedAtMs) / 1000));
+            pomo.remainingSec = 0;
+            pomo.running = true;
+            pomo.timerId = setInterval(tickPomodoroClock, 1000);
+          } else {
+            const endAt = Number(s.endAtMs) || 0;
+            const rem = Math.max(0, Math.ceil((endAt - now) / 1000));
+            if (rem === 0) {
+              pomo.elapsedSec = pomo.targetSec;
+              pomo.remainingSec = 0;
+              clearPomodoroRuntime();
+              setTimeout(() => completePomodoroNaturally(), 150);
+              return;
+            }
+            pomo.endAtMs = endAt;
+            pomo.remainingSec = rem;
+            pomo.elapsedSec = Math.max(0, pomo.targetSec - rem);
+            pomo.running = true;
+            pomo.timerId = setInterval(tickPomodoroClock, 1000);
+          }
+        } else if (Number(s.elapsedSec) > 0) {
+          pomo.elapsedSec = Number(s.elapsedSec);
+          pomo.remainingSec = pomo.mode === 'countup' ? 0 : Math.max(0, Number(s.remainingSec) || 0);
+        }
+        renderRoomClock();
+      } catch {}
     }
 
     function completePomodoroNaturally() {
@@ -7515,6 +7746,7 @@
       playDingSound();
       pomo.elapsedSec = 0;
       pomo.remainingSec = pomo.mode === 'countup' ? 0 : pomo.targetSec;
+      clearPomodoroRuntime();
       renderRoomClock();
       if (isBreak) {
         showToast('5 分钟小憩结束，回到舞台继续发光吧 ♪');
@@ -7533,6 +7765,7 @@
       playDingSound();
       pomo.elapsedSec = 0;
       pomo.remainingSec = pomo.mode === 'countup' ? 0 : pomo.targetSec;
+      clearPomodoroRuntime();
       renderRoomClock();
       issueFocusTicket(mins);
     }
@@ -7592,7 +7825,7 @@
     }
 
     /* ---- 音频角：白噪音 / 小宇宙播客 / 网易云音乐 ---- */
-    function switchRoomAudioTab(tab) {
+    function switchRoomAudioTab(tab, { skipPersist = false } = {}) {
       roomAudioTab = tab;
       ['ambient', 'xiaoyuzhou', 'netease'].forEach(t => {
         document.getElementById('ra-tab-' + t)?.classList.toggle('on', t === tab);
@@ -7601,11 +7834,14 @@
       if (tab === 'netease') {
         renderNeteaseAccountBar();
         if (neAuth.loggedIn && neSubView !== 'outchain') {
+          unmountNeteaseIframe();
           loadNeteaseSubViewData();
         } else if (currentNetease && !document.getElementById('ne-iframe-wrap')?.dataset.loaded) {
           mountNeteaseIframe(currentNetease);
         }
       }
+      updateNeteasePlayingIndicators();
+      if (!skipPersist) saveRoomAudioRuntime();
     }
 
     function updateRoomAudioSubmitStates() {
@@ -8058,6 +8294,7 @@
     }
 
     /* ---- 网易云音乐：扫码登录 + 私有 KV 凭证 + 原生手账播放器 ---- */
+    const ROOM_AUDIO_RUNTIME_KEY = 'linkbun_room_audio_runtime_v1';
     let neAuth = { loggedIn: false, profile: null };
     let neSubView = 'daily'; // 'daily' | 'playlists' | 'outchain'
     let neQrPollTimer = null;
@@ -8066,6 +8303,218 @@
     let neQueueIdx = -1;
     let neUserPlaylists = [];
     let neDailyTracks = [];
+    let neCurrentDisplayList = [];
+    let neCurrentListHeading = '每日推荐';
+    let neCurrentListShowBack = false;
+    let neListExpanded = false;
+    let neVolume = 0.8;
+    let neMuted = false;
+    let neScrubbing = false;
+    let neLoadingTrack = false;
+    let nePendingSeekSec = 0;
+    let neLastPersistAt = 0;
+
+    function normalizeTrackDurationSec(raw) {
+      const n = Number(raw) || 0;
+      if (!n || !isFinite(n)) return 0;
+      return n > 10000 ? Math.round(n / 1000) : Math.round(n);
+    }
+
+    function saveRoomAudioRuntime(force = false) {
+      const now = Date.now();
+      if (!force && now - neLastPersistAt < 1800) return;
+      neLastPersistAt = now;
+      try {
+        const audio = document.getElementById('ne-audio-el');
+        const curSec = audio && audio.src && isFinite(audio.currentTime)
+          ? Math.floor(audio.currentTime)
+          : Math.floor(nePendingSeekSec || 0);
+        const payload = {
+          tab: roomAudioTab,
+          subView: neSubView,
+          queue: neQueue.slice(0, 60),
+          queueIdx: neQueueIdx,
+          currentTime: curSec,
+          volume: neVolume,
+          muted: neMuted,
+          listExpanded: neListExpanded,
+          savedAt: now,
+        };
+        localStorage.setItem(ROOM_AUDIO_RUNTIME_KEY, JSON.stringify(payload));
+      } catch {}
+    }
+
+    function renderNeteaseRestoredPlayer() {
+      const track = neQueue[neQueueIdx];
+      if (!track) return;
+      const playerEl = document.getElementById('ne-native-player');
+      const coverEl = document.getElementById('ne-np-cover');
+      const titleEl = document.getElementById('ne-np-title');
+      const artistEl = document.getElementById('ne-np-artist');
+      const trialEl = document.getElementById('ne-np-trial');
+      const progEl = document.getElementById('ne-np-progress');
+      const timeEl = document.getElementById('ne-np-time');
+      if (playerEl && neSubView !== 'outchain') playerEl.classList.remove('hidden');
+      if (titleEl) titleEl.textContent = track.name || '未命名曲目';
+      if (artistEl) artistEl.textContent = `${track.artists || ''}${track.album ? ' · ' + track.album : ''}`;
+      if (coverEl) {
+        if (track.cover) { coverEl.src = track.cover; coverEl.classList.remove('hidden'); }
+        else coverEl.classList.add('hidden');
+      }
+      if (trialEl) trialEl.classList.add('hidden');
+      const durSec = normalizeTrackDurationSec(track.duration);
+      const curSec = Math.max(0, Math.min(durSec || 99999, Math.floor(nePendingSeekSec || 0)));
+      if (progEl && durSec > 0) progEl.value = String((curSec / durSec) * 100);
+      if (timeEl) {
+        timeEl.textContent = durSec > 0
+          ? `${formatAudioClock(curSec)} / ${formatAudioClock(durSec)}`
+          : `${formatAudioClock(curSec)}`;
+      }
+      updateNeteasePlayingIndicators();
+    }
+
+    function restoreRoomAudioRuntime() {
+      try {
+        const raw = localStorage.getItem(ROOM_AUDIO_RUNTIME_KEY);
+        if (!raw) return;
+        const s = JSON.parse(raw);
+        if (!s || typeof s !== 'object') return;
+        if (typeof s.volume === 'number' && isFinite(s.volume)) {
+          neVolume = Math.max(0, Math.min(1, s.volume));
+        }
+        neMuted = Boolean(s.muted);
+        neListExpanded = Boolean(s.listExpanded);
+        applyNeVolumeUi();
+        if (['daily', 'playlists', 'outchain'].includes(s.subView)) {
+          neSubView = s.subView;
+        }
+        if (Array.isArray(s.queue) && s.queue.length && Number.isInteger(s.queueIdx) && s.queue[s.queueIdx]) {
+          neQueue = s.queue;
+          neQueueIdx = s.queueIdx;
+          nePendingSeekSec = Math.max(0, Number(s.currentTime) || 0);
+          renderNeteaseRestoredPlayer();
+        }
+        if (['ambient', 'xiaoyuzhou', 'netease'].includes(s.tab)) {
+          switchRoomAudioTab(s.tab, { skipPersist: true });
+        } else {
+          updateNeteasePlayingIndicators();
+        }
+      } catch {}
+    }
+
+    function applyNeVolumeUi() {
+      const audio = document.getElementById('ne-audio-el');
+      const slider = document.getElementById('ne-vol-slider');
+      const pctEl = document.getElementById('ne-vol-pct');
+      const muteBtn = document.getElementById('ne-vol-mute-btn');
+      const effVol = neMuted ? 0 : neVolume;
+      if (audio) {
+        audio.volume = neVolume;
+        audio.muted = neMuted;
+      }
+      const pct = Math.round(effVol * 100);
+      if (slider) slider.value = String(pct);
+      if (pctEl) pctEl.textContent = neMuted ? '静音' : `${pct}%`;
+      if (muteBtn) {
+        muteBtn.textContent = (neMuted || neVolume === 0) ? '🔇' : (neVolume < 0.4 ? '🔉' : '🔊');
+        muteBtn.setAttribute('aria-pressed', neMuted ? 'true' : 'false');
+      }
+    }
+
+    function setNeVolume(val) {
+      const num = Math.max(0, Math.min(100, Number(val) || 0));
+      neVolume = num / 100;
+      neMuted = num === 0;
+      applyNeVolumeUi();
+      saveRoomAudioRuntime(true);
+    }
+
+    function toggleNeMute() {
+      if (neMuted) {
+        neMuted = false;
+        if (neVolume === 0) neVolume = 0.6;
+      } else {
+        neMuted = true;
+      }
+      applyNeVolumeUi();
+      saveRoomAudioRuntime(true);
+    }
+
+    function updateNeteaseSourceBadge() {
+      const badge = document.getElementById('ne-source-badge');
+      if (!badge) return;
+      if (neSubView === 'outchain') {
+        badge.textContent = '当前音源：外链歌单';
+        badge.style.background = 'rgba(138,110,74,0.14)';
+        badge.style.color = '#5c4a38';
+      } else {
+        badge.textContent = '当前音源：网易云账号';
+        badge.style.background = 'rgba(124,35,32,0.1)';
+        badge.style.color = '#6e2220';
+      }
+    }
+
+    function unmountNeteaseIframe() {
+      const wrap = document.getElementById('ne-iframe-wrap');
+      if (wrap) {
+        wrap.innerHTML = '';
+        delete wrap.dataset.loaded;
+      }
+      renderSavedNetease();
+    }
+
+    function pauseNativeNeteaseAudio() {
+      const audio = document.getElementById('ne-audio-el');
+      if (audio && !audio.paused) {
+        audio.pause();
+      }
+      updateNeteasePlayingIndicators();
+    }
+
+    function updateNeteasePlayingIndicators() {
+      const audio = document.getElementById('ne-audio-el');
+      const track = neQueue[neQueueIdx] || null;
+      const isPlaying = Boolean(audio && audio.src && !audio.paused && !audio.ended);
+      const hasTrack = Boolean(track && neSubView !== 'outchain');
+
+      const tabDot = document.getElementById('ne-tab-dot');
+      if (tabDot) tabDot.classList.toggle('hidden', !isPlaying);
+
+      const playBtn = document.getElementById('ne-np-play-btn');
+      if (playBtn) {
+        playBtn.textContent = neLoadingTrack ? '加载…' : (isPlaying ? '暂停音乐' : (hasTrack ? '继续音乐' : '播放音乐'));
+      }
+
+      const miniBar = document.getElementById('ne-mini-bar');
+      const miniDot = document.getElementById('ne-mini-dot');
+      const miniTitle = document.getElementById('ne-mini-title');
+      const miniBtn = document.getElementById('ne-mini-toggle-btn');
+      const showMini = Boolean(roomAudioTab !== 'netease' && track && (isPlaying || (audio && audio.src) || nePendingSeekSec > 0));
+      if (miniBar) miniBar.classList.toggle('hidden', !showMini);
+      if (miniDot) miniDot.style.opacity = isPlaying ? '1' : '0.35';
+      if (miniTitle && track) {
+        miniTitle.textContent = `${isPlaying ? '网易云播放中' : '网易云已暂停'} · ${track.name}`;
+      }
+      if (miniBtn) {
+        miniBtn.textContent = isPlaying ? '暂停音乐' : '继续音乐';
+      }
+
+      // 局部同步列表内每一行的状态文字与高亮（不重建 DOM、不重置滚动位置）
+      const activeId = track ? String(track.id) : '';
+      document.querySelectorAll('#ne-account-list [data-ne-track-id]').forEach(row => {
+        const isCurrent = activeId && row.dataset.neTrackId === activeId;
+        row.style.borderColor = isCurrent ? '#7c2320' : '';
+        row.style.background = isCurrent ? '#fdf3ec' : '';
+        const statusEl = row.querySelector('.ne-row-status');
+        const noteEl = row.querySelector('.ne-row-note');
+        if (statusEl) {
+          statusEl.textContent = isCurrent ? (isPlaying ? '播放中' : '已暂停') : '播放';
+        }
+        if (noteEl) {
+          noteEl.textContent = isCurrent ? (isPlaying ? '♪ ' : '❚❚ ') : '';
+        }
+      });
+    }
 
     function resetNeteaseAuthUi() {
       neAuth = { loggedIn: false, profile: null };
@@ -8073,7 +8522,9 @@
       neUserPlaylists = [];
       neQueue = [];
       neQueueIdx = -1;
+      nePendingSeekSec = 0;
       renderNeteaseAccountBar();
+      updateNeteasePlayingIndicators();
     }
 
     async function checkNeteaseAuthStatus() {
@@ -8096,6 +8547,7 @@
       }
       renderNeteaseAccountBar();
       if (neAuth.loggedIn && roomAudioTab === 'netease' && neSubView !== 'outchain') {
+        unmountNeteaseIframe();
         loadNeteaseSubViewData();
       }
     }
@@ -8103,22 +8555,29 @@
     function renderNeteaseAccountBar() {
       const infoEl = document.getElementById('ne-account-info');
       const actEl = document.getElementById('ne-account-actions');
+      const guideEl = document.getElementById('ne-new-device-guide');
       const subTabs = document.getElementById('ne-sub-tabs');
       const listEl = document.getElementById('ne-account-list');
       const outEl = document.getElementById('ne-outchain-area');
       const playerEl = document.getElementById('ne-native-player');
+      const outTipEl = document.getElementById('ne-outchain-login-tip');
       if (!infoEl || !actEl) return;
 
       const hasCloud = Boolean(cloudCfg.endpoint && cloudCfg.secret);
+      if (outTipEl) outTipEl.classList.toggle('hidden', Boolean(neAuth.loggedIn));
+
       if (!hasCloud) {
         infoEl.innerHTML = `<span class="truncate">先配置云端同步，即可扫码登录网易云听私人歌单</span>`;
         actEl.innerHTML = `<button type="button" class="btn-soft py-1 px-2.5 text-xs" onclick="openSyncModal()">去配置云端</button>`;
+        guideEl?.classList.remove('hidden');
         subTabs?.classList.add('hidden');
         listEl?.classList.add('hidden');
         playerEl?.classList.add('hidden');
         outEl?.classList.remove('hidden');
         return;
       }
+
+      guideEl?.classList.add('hidden');
 
       if (!neAuth.loggedIn) {
         infoEl.innerHTML = `<span class="truncate">扫码登录我的网易云 · 听每日推荐与 VIP 歌单</span>`;
@@ -8139,25 +8598,43 @@
         <span class="font-semibold truncate">${escapeHtml(p.nickname || '已登录网易云')}</span>
         ${vipBadge}
       `;
-      actEl.innerHTML = `<button type="button" class="btn-soft py-1 px-2 text-xs" onclick="logoutNetease()">退出</button>`;
+      actEl.innerHTML = `<button type="button" class="btn-soft py-1 px-2 text-xs" onclick="requestLogoutNetease()">退出</button>`;
       subTabs?.classList.remove('hidden');
       ['daily', 'playlists', 'outchain'].forEach(v => {
         document.getElementById('ne-sub-' + v)?.classList.toggle('on', neSubView === v);
       });
+      updateNeteaseSourceBadge();
       const showOutchain = neSubView === 'outchain';
       outEl?.classList.toggle('hidden', !showOutchain);
       listEl?.classList.toggle('hidden', showOutchain);
-      if (neQueueIdx >= 0 && neQueue[neQueueIdx]) {
+      if (showOutchain) {
+        playerEl?.classList.add('hidden');
+      } else if (neQueueIdx >= 0 && neQueue[neQueueIdx]) {
         playerEl?.classList.remove('hidden');
       }
+      if (listEl) listEl.classList.toggle('is-expanded', neListExpanded);
     }
 
     function switchNeteaseSubView(view) {
       neSubView = view;
-      renderNeteaseAccountBar();
-      if (view !== 'outchain') {
+      const listEl = document.getElementById('ne-account-list');
+      if (listEl) listEl.scrollTop = 0;
+
+      if (view === 'outchain') {
+        // 单音源互斥：切外链自动暂停原生播放器并隐藏原生控件
+        pauseNativeNeteaseAudio();
+        renderNeteaseAccountBar();
+        if (currentNetease && !document.getElementById('ne-iframe-wrap')?.dataset.loaded) {
+          mountNeteaseIframe(currentNetease);
+        }
+      } else {
+        // 单音源互斥：切回账号页签卸载外链 iframe
+        unmountNeteaseIframe();
+        renderNeteaseAccountBar();
         loadNeteaseSubViewData();
       }
+      updateNeteasePlayingIndicators();
+      saveRoomAudioRuntime(true);
     }
 
     async function openNeteaseQrModal() {
@@ -8177,6 +8654,19 @@
       }
       neQrKey = '';
       document.getElementById('ne-qr-backdrop')?.classList.add('hidden');
+    }
+
+    function requestLogoutNetease() {
+      document.getElementById('ne-logout-confirm-backdrop')?.classList.remove('hidden');
+    }
+
+    function closeNeteaseLogoutConfirm() {
+      document.getElementById('ne-logout-confirm-backdrop')?.classList.add('hidden');
+    }
+
+    async function confirmLogoutNetease() {
+      closeNeteaseLogoutConfirm();
+      await logoutNetease();
     }
 
     function renderQrSvgInto(el, text) {
@@ -8230,9 +8720,11 @@
               neQrPollTimer = null;
               neAuth = { loggedIn: true, profile: cj.profile || { nickname: '网易云用户' } };
               neSubView = 'daily';
+              unmountNeteaseIframe();
               closeNeteaseQrModal();
               renderNeteaseAccountBar();
               loadNeteaseSubViewData(true);
+              saveRoomAudioRuntime(true);
               showToast(`欢迎回来，${neAuth.profile.nickname}！已云端保存登录态`);
             }
           } catch {}
@@ -8254,6 +8746,7 @@
       const audio = document.getElementById('ne-audio-el');
       if (audio) { audio.pause(); audio.src = ''; }
       resetNeteaseAuthUi();
+      saveRoomAudioRuntime(true);
       showToast('已退出网易云登录并清除云端凭证');
     }
 
@@ -8264,7 +8757,7 @@
 
       if (neSubView === 'daily') {
         if (!force && neDailyTracks.length) {
-          renderNeteaseTrackList(neDailyTracks, '每日推荐');
+          renderNeteaseTrackList(neDailyTracks, '每日推荐', false);
           return;
         }
         box.innerHTML = `<div class="text-xs text-meta py-3 text-center">正在加载你的每日推荐…</div>`;
@@ -8280,7 +8773,7 @@
           }
           if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
           neDailyTracks = json.tracks || [];
-          renderNeteaseTrackList(neDailyTracks, '每日推荐');
+          renderNeteaseTrackList(neDailyTracks, '每日推荐', false);
         } catch (err) {
           box.innerHTML = `<div class="text-xs text-meta py-2 px-2">加载每日推荐失败：${escapeHtml(err.message)}</div>`;
         }
@@ -8312,17 +8805,44 @@
       }
     }
 
+    function toggleNeteaseListExpanded() {
+      neListExpanded = !neListExpanded;
+      const box = document.getElementById('ne-account-list');
+      if (box) box.classList.toggle('is-expanded', neListExpanded);
+      const btn = document.getElementById('ne-list-expand-btn');
+      if (btn) btn.textContent = neListExpanded ? '收起高度' : '展开列表';
+      saveRoomAudioRuntime(true);
+    }
+
+    function scrollToCurrentNeteaseTrack() {
+      const playingId = neQueue[neQueueIdx]?.id ? String(neQueue[neQueueIdx].id) : '';
+      if (!playingId) {
+        showToast('当前还没有正在播放的曲目');
+        return;
+      }
+      const row = document.querySelector(`#ne-account-list [data-ne-track-id="${CSS.escape(playingId)}"]`);
+      if (!row) {
+        showToast('当前播放曲目不在本列表中');
+        return;
+      }
+      row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
     function renderNeteasePlaylistsOverview() {
       const box = document.getElementById('ne-account-list');
       if (!box) return;
+      box.scrollTop = 0;
       if (!neUserPlaylists.length) {
         box.innerHTML = `<div class="text-xs text-meta py-3 text-center">暂无歌单</div>`;
         return;
       }
       box.innerHTML = `
-        <div class="flex items-center justify-between px-1 text-[12px]" style="color:#5c4a38">
-          <span class="font-semibold">我的歌单（${neUserPlaylists.length}）</span>
-          <button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="loadNeteaseSubViewData(true)">刷新</button>
+        <div class="room-pod-sticky-head flex items-center justify-between gap-2 text-[12px]" style="color:#5c4a38">
+          <span class="font-semibold truncate">我的歌单（${neUserPlaylists.length}）</span>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button type="button" id="ne-list-expand-btn" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="toggleNeteaseListExpanded()">${neListExpanded ? '收起高度' : '展开列表'}</button>
+            <button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="loadNeteaseSubViewData(true)">刷新</button>
+          </div>
         </div>
         ${neUserPlaylists.map(pl => `
           <button type="button" class="room-pod-row" onclick="openNeteaseUserPlaylist('${escapeHtml(pl.id)}', '${escapeHtml(pl.name)}')">
@@ -8340,6 +8860,7 @@
     async function openNeteaseUserPlaylist(plId, plName) {
       const box = document.getElementById('ne-account-list');
       if (!box) return;
+      box.scrollTop = 0;
       box.innerHTML = `<div class="text-xs text-meta py-3 text-center">正在读取「${escapeHtml(plName)}」曲目…</div>`;
       try {
         const res = await fetch(`${cloudCfg.endpoint}/api/netease/playlist?id=${encodeURIComponent(plId)}`, {
@@ -8353,51 +8874,73 @@
       }
     }
 
-    let neCurrentDisplayList = [];
-
-    function renderNeteaseTrackList(tracks, heading, showBack = false) {
+    function renderNeteaseTrackList(tracks, heading, showBack = false, { preserveScroll = false } = {}) {
       const box = document.getElementById('ne-account-list');
       if (!box) return;
+      const prevScroll = preserveScroll ? box.scrollTop : 0;
       neCurrentDisplayList = tracks || [];
+      neCurrentListHeading = heading || '每日推荐';
+      neCurrentListShowBack = showBack;
       if (!neCurrentDisplayList.length) {
         box.innerHTML = `<div class="text-xs text-meta py-3 text-center">暂无可显示曲目</div>`;
         return;
       }
-      const playingId = neQueue[neQueueIdx]?.id || '';
+      const audio = document.getElementById('ne-audio-el');
+      const isAudioPlaying = Boolean(audio && audio.src && !audio.paused && !audio.ended);
+      const playingId = neQueue[neQueueIdx]?.id ? String(neQueue[neQueueIdx].id) : '';
+      const hasCurrentInList = Boolean(playingId && neCurrentDisplayList.some(t => String(t.id) === playingId));
+
       box.innerHTML = `
-        <div class="flex items-center justify-between gap-2 px-1 text-[12px]" style="color:#5c4a38">
-          <span class="font-semibold truncate">🎵 ${escapeHtml(heading)}（${neCurrentDisplayList.length}）</span>
-          ${showBack
-            ? `<button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer shrink-0" onclick="renderNeteasePlaylistsOverview()">‹ 返回歌单</button>`
-            : `<button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer shrink-0" onclick="loadNeteaseSubViewData(true)">刷新</button>`
-          }
+        <div class="room-pod-sticky-head flex items-center justify-between gap-2 text-[12px]" style="color:#5c4a38">
+          <span class="font-semibold truncate">🎵 ${escapeHtml(neCurrentListHeading)}（${neCurrentDisplayList.length}）</span>
+          <div class="flex items-center gap-2.5 shrink-0">
+            ${hasCurrentInList ? `<button type="button" class="underline bg-transparent border-0 cursor-pointer" style="color:#7c2320" onclick="scrollToCurrentNeteaseTrack()">定位当前曲</button>` : ''}
+            <button type="button" id="ne-list-expand-btn" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="toggleNeteaseListExpanded()">${neListExpanded ? '收起高度' : '展开列表'}</button>
+            ${showBack
+              ? `<button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="renderNeteasePlaylistsOverview()">‹ 返回歌单</button>`
+              : `<button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="loadNeteaseSubViewData(true)">刷新</button>`
+            }
+          </div>
         </div>
         ${neCurrentDisplayList.map((t, idx) => {
-          const isPlaying = t.id === playingId;
+          const isCurrent = playingId && String(t.id) === playingId;
+          const durSec = normalizeTrackDurationSec(t.duration);
+          const durStr = durSec > 0 ? formatAudioClock(durSec) : '--:--';
           return `
-            <button type="button" class="room-pod-row" style="${isPlaying ? 'border-color:#7c2320;background:#fdf3ec;' : ''}" onclick="playNeteaseFromList(${idx})">
+            <button type="button" class="room-pod-row" data-ne-track-id="${escapeHtml(String(t.id))}" style="${isCurrent ? 'border-color:#7c2320;background:#fdf3ec;' : ''}" onclick="playNeteaseFromList(${idx})">
               ${t.cover ? `<img src="${escapeHtml(t.cover)}" alt="" />` : ''}
               <div class="flex-1 min-w-0">
-                <div class="text-[12.5px] font-medium truncate">${isPlaying ? '♪ ' : ''}${escapeHtml(t.name)}</div>
+                <div class="text-[12.5px] font-medium truncate"><span class="ne-row-note">${isCurrent ? (isAudioPlaying ? '♪ ' : '❚❚ ') : ''}</span>${escapeHtml(t.name)}</div>
                 <div class="text-[11px] text-meta truncate">${escapeHtml(t.artists)}${t.album ? ' · ' + escapeHtml(t.album) : ''}</div>
               </div>
-              <span class="text-[11px] font-semibold shrink-0" style="color:#7c2320">${isPlaying ? '播放中' : '播放'}</span>
+              <span class="text-[11px] text-meta shrink-0" style="font-variant-numeric:tabular-nums">${durStr}</span>
+              <span class="ne-row-status text-[11px] font-semibold shrink-0 w-10 text-right" style="color:#7c2320">${isCurrent ? (isAudioPlaying ? '播放中' : '已暂停') : '播放'}</span>
             </button>
           `;
         }).join('')}
       `;
+      box.scrollTop = prevScroll;
     }
 
     async function playNeteaseFromList(idx) {
       if (!neCurrentDisplayList[idx]) return;
       neQueue = [...neCurrentDisplayList];
       neQueueIdx = idx;
+      nePendingSeekSec = 0;
       await playCurrentNeteaseQueueTrack();
     }
 
-    async function playCurrentNeteaseQueueTrack() {
+    async function playCurrentNeteaseQueueTrack({ seekToSec = 0 } = {}) {
       const track = neQueue[neQueueIdx];
       if (!track || !cloudCfg.endpoint || !cloudCfg.secret) return;
+      // 单音源互斥：启动原生播放前确保卸载外链 iframe
+      unmountNeteaseIframe();
+      if (neSubView === 'outchain') {
+        neSubView = 'daily';
+        renderNeteaseAccountBar();
+      }
+      updateNeteaseSourceBadge();
+
       const playerEl = document.getElementById('ne-native-player');
       const coverEl = document.getElementById('ne-np-cover');
       const titleEl = document.getElementById('ne-np-title');
@@ -8414,6 +8957,7 @@
         else coverEl.classList.add('hidden');
       }
       if (trialEl) trialEl.classList.add('hidden');
+      neLoadingTrack = true;
       if (playBtn) playBtn.textContent = '加载…';
 
       try {
@@ -8426,50 +8970,109 @@
         }
         if (trialEl) trialEl.classList.toggle('hidden', !json.isTrial);
         if (audio) {
+          applyNeVolumeUi();
+          nePendingSeekSec = Math.max(0, Number(seekToSec) || 0);
           audio.src = json.url;
-          audio.play().then(() => {
-            if (playBtn) playBtn.textContent = '暂停';
-          }).catch(() => {
-            if (playBtn) playBtn.textContent = '播放';
-          });
+          if (nePendingSeekSec > 0) {
+            const onMeta = () => {
+              audio.removeEventListener('loadedmetadata', onMeta);
+              if (audio.duration && isFinite(audio.duration)) {
+                audio.currentTime = Math.min(audio.duration - 1, nePendingSeekSec);
+              }
+              nePendingSeekSec = 0;
+            };
+            audio.addEventListener('loadedmetadata', onMeta);
+          }
+          await audio.play().catch(() => {});
         }
-        // 高亮列表当前项
+        neLoadingTrack = false;
+        // 只原地更新列表状态，不重置滚动条；同时补上「定位当前曲」按钮（保留原 scrollTop）
         if (neCurrentDisplayList.length) {
-          renderNeteaseTrackList(neCurrentDisplayList, neSubView === 'daily' ? '每日推荐' : '歌单曲目', neSubView === 'playlists');
+          renderNeteaseTrackList(neCurrentDisplayList, neCurrentListHeading, neCurrentListShowBack, { preserveScroll: true });
         }
+        updateNeteasePlayingIndicators();
+        saveRoomAudioRuntime(true);
       } catch (err) {
-        if (playBtn) playBtn.textContent = '播放';
+        neLoadingTrack = false;
+        updateNeteasePlayingIndicators();
         showToast(`无法播放「${track.name}」：${err.message}`);
       }
     }
 
     function toggleNeNativePlay() {
       const audio = document.getElementById('ne-audio-el');
-      const btn = document.getElementById('ne-np-play-btn');
-      if (!audio || !audio.src) return;
+      if (!audio) return;
+      // 刷新恢复后如果 audio.src 为空但队列里有当前曲，点继续直接拉取音源并恢复到上次进度
+      if (!audio.src) {
+        if (neQueue[neQueueIdx]) {
+          playCurrentNeteaseQueueTrack({ seekToSec: nePendingSeekSec });
+        }
+        return;
+      }
       if (audio.paused) {
-        audio.play().then(() => { if (btn) btn.textContent = '暂停'; }).catch(() => showToast('请点击播放允许音频播放'));
+        unmountNeteaseIframe();
+        audio.play().then(() => {
+          updateNeteasePlayingIndicators();
+          saveRoomAudioRuntime(true);
+        }).catch(() => showToast('请点击播放允许音频播放'));
       } else {
         audio.pause();
-        if (btn) btn.textContent = '播放';
+        updateNeteasePlayingIndicators();
+        saveRoomAudioRuntime(true);
       }
     }
 
-    function scrubNeNative(pct) {
+    function previewNeScrub(el) {
+      neScrubbing = true;
       const audio = document.getElementById('ne-audio-el');
-      if (!audio || !audio.duration) return;
-      audio.currentTime = (Number(pct) / 100) * audio.duration;
+      const tip = document.getElementById('ne-scrub-tip');
+      const track = neQueue[neQueueIdx];
+      const total = (audio && audio.duration && isFinite(audio.duration))
+        ? audio.duration
+        : normalizeTrackDurationSec(track?.duration);
+      const pct = Math.max(0, Math.min(100, Number(el.value) || 0));
+      const targetSec = total > 0 ? (pct / 100) * total : 0;
+      if (tip) {
+        tip.textContent = formatAudioClock(targetSec);
+        tip.style.left = `calc(${pct}% + ${8 - pct * 0.16}px)`;
+        tip.classList.remove('hidden');
+      }
+    }
+
+    function commitNeScrub(el) {
+      neScrubbing = false;
+      hideNeScrubTip();
+      const audio = document.getElementById('ne-audio-el');
+      const pct = Math.max(0, Math.min(100, Number(el.value) || 0));
+      if (audio && audio.duration && isFinite(audio.duration)) {
+        audio.currentTime = (pct / 100) * audio.duration;
+        saveRoomAudioRuntime(true);
+      } else if (neQueue[neQueueIdx]) {
+        const dur = normalizeTrackDurationSec(neQueue[neQueueIdx].duration);
+        if (dur > 0) {
+          nePendingSeekSec = Math.floor((pct / 100) * dur);
+          renderNeteaseRestoredPlayer();
+          saveRoomAudioRuntime(true);
+        }
+      }
+    }
+
+    function hideNeScrubTip() {
+      neScrubbing = false;
+      document.getElementById('ne-scrub-tip')?.classList.add('hidden');
     }
 
     function playPrevNeteaseTrack() {
       if (!neQueue.length) return;
       neQueueIdx = (neQueueIdx - 1 + neQueue.length) % neQueue.length;
+      nePendingSeekSec = 0;
       playCurrentNeteaseQueueTrack();
     }
 
     function playNextNeteaseTrack() {
       if (!neQueue.length) return;
       neQueueIdx = (neQueueIdx + 1) % neQueue.length;
+      nePendingSeekSec = 0;
       playCurrentNeteaseQueueTrack();
     }
 
@@ -8500,6 +9103,8 @@
     }
 
     function mountNeteaseIframe(item) {
+      // 单音源互斥：挂载外链前暂停原生播放器
+      pauseNativeNeteaseAudio();
       currentNetease = item;
       const wrap = document.getElementById('ne-iframe-wrap');
       const openLink = document.getElementById('ne-open-link');
@@ -8509,6 +9114,7 @@
       wrap.innerHTML = `<iframe frameborder="no" border="0" marginwidth="0" marginheight="0" width="100%" height="86" src="https://music.163.com/outchain/player?type=${encodeURIComponent(item.type)}&id=${encodeURIComponent(item.neteaseId)}&auto=0&height=66" title="${escapeHtml(item.name)}"></iframe>`;
       if (openLink) openLink.href = item.url || 'https://music.163.com/';
       if (curLabel) curLabel.textContent = `当前加载：${item.name}`;
+      updateNeteaseSourceBadge();
       renderSavedNetease();
     }
 
@@ -8560,8 +9166,10 @@
     function renderSavedNetease() {
       const box = document.getElementById('ne-saved-list');
       if (!box) return;
+      const wrap = document.getElementById('ne-iframe-wrap');
+      const isLoaded = wrap?.dataset.loaded === '1';
       box.innerHTML = roomState.playlists.map(p => {
-        const isCurrent = currentNetease && p.neteaseId === currentNetease.neteaseId && p.type === currentNetease.type;
+        const isCurrent = isLoaded && currentNetease && p.neteaseId === currentNetease.neteaseId && p.type === currentNetease.type;
         return `
           <button type="button" class="room-saved-chip ${isCurrent ? 'on' : ''}" onclick="selectSavedNetease('${escapeHtml(p.id)}')" title="${escapeHtml(p.name)}" aria-pressed="${isCurrent ? 'true' : 'false'}">
             ${isCurrent ? '<span aria-hidden="true">♪</span>' : ''}
@@ -8852,16 +9460,32 @@
           const prog = document.getElementById('ne-np-progress');
           const tEl = document.getElementById('ne-np-time');
           if (neAudio.duration && isFinite(neAudio.duration)) {
-            if (prog) prog.value = String((neAudio.currentTime / neAudio.duration) * 100);
+            if (prog && !neScrubbing) prog.value = String((neAudio.currentTime / neAudio.duration) * 100);
             if (tEl) tEl.textContent = `${formatAudioClock(neAudio.currentTime)} / ${formatAudioClock(neAudio.duration)}`;
+            saveRoomAudioRuntime(false);
           }
+        });
+        neAudio.addEventListener('play', () => {
+          updateNeteasePlayingIndicators();
+          saveRoomAudioRuntime(true);
+        });
+        neAudio.addEventListener('pause', () => {
+          updateNeteasePlayingIndicators();
+          saveRoomAudioRuntime(true);
         });
         neAudio.addEventListener('ended', () => {
           playNextNeteaseTrack();
         });
       }
+      document.getElementById('room-topic-input')?.addEventListener('input', () => {
+        if (pomo.running || pomo.elapsedSec > 0) savePomodoroRuntime();
+      });
+      applyNeVolumeUi();
+      restorePomodoroRuntime();
+      restoreRoomAudioRuntime();
       renderNeteaseAccountBar();
       updateRoomStatsVisuals();
+      updateNeteasePlayingIndicators();
     }
 
     function resolveRouteView() {
@@ -8903,6 +9527,7 @@
         closeTimelineHelp();
         closeScenePopover();
         closeCustomPomoPopover();
+        if (!document.getElementById('ne-logout-confirm-backdrop')?.classList.contains('hidden')) { closeNeteaseLogoutConfirm(); return; }
         if (!document.getElementById('ne-qr-backdrop')?.classList.contains('hidden')) { closeNeteaseQrModal(); return; }
         if (!document.getElementById('sync-force-confirm-backdrop')?.classList.contains('hidden')) { closeForcePushConfirm(); return; }
         if (ticketBookOpen) { closeTicketBook(); return; }
