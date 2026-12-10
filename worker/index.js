@@ -14,6 +14,7 @@ const KV_DATA_KEY = "linkbun:state:v1";
 const KV_SITE_KEY = "linkbun:site:html";
 const KV_PLANNER_KEY = "linkbun:planner:v1";
 const KV_DIDA_TOKEN_KEY = "linkbun:dida:token";
+const KV_NETEASE_AUTH_KEY = "linkbun:netease:auth";
 
 const MAX_PAYLOAD_BYTES = 512 * 1024; // 512 KB for bookmarks
 const MAX_PLANNER_BYTES = 1536 * 1024; // 1.5 MB for timeline + DIY stickers + room tickets
@@ -591,6 +592,119 @@ async function resolvePodcastRssFeed(rawFeedUrl) {
   };
 }
 
+/* ============ 网易云音乐纯 Web Crypto weapi 代理（扫码登录 + 私有 KV 存 Cookie） ============ */
+
+const NCM_PRESET_KEY = new TextEncoder().encode("0CoJUm6Qyw8W8jud");
+const NCM_IV = new TextEncoder().encode("0102030405060708");
+const NCM_MODULUS = BigInt(
+  "0x00e0b509f6259df8642dbc35662901477df22677ec152b5ff68ace615bb7b725152b3ab17a876aea8a5aa76d2e417629ec4ee341f56135fccf695280104e0312ecbda92557c93870114af6c9d05c4f7f0c3685b7a46bee255932575cce10b424d813cfe4875d3e82047b97ddef52741d546b8e289dc6935b3ece0462db0a22b8e7"
+);
+const NCM_EXPONENT = BigInt("0x010001");
+
+function ncmModPow(base, exp, mod) {
+  let result = 1n;
+  base %= mod;
+  while (exp > 0n) {
+    if (exp & 1n) result = (result * base) % mod;
+    exp >>= 1n;
+    base = (base * base) % mod;
+  }
+  return result;
+}
+
+function bytesToBase64(bytes) {
+  let bin = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+
+async function ncmAesCbcBase64(plainText, keyBytes) {
+  const key = await crypto.subtle.importKey("raw", keyBytes, { name: "AES-CBC" }, false, ["encrypt"]);
+  const enc = await crypto.subtle.encrypt({ name: "AES-CBC", iv: NCM_IV }, key, new TextEncoder().encode(plainText));
+  return bytesToBase64(new Uint8Array(enc));
+}
+
+async function ncmWeapiEncrypt(obj) {
+  const text = JSON.stringify(obj);
+  const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  const rand = new Uint8Array(16);
+  crypto.getRandomValues(rand);
+  let sk = "";
+  for (let i = 0; i < 16; i++) sk += chars[rand[i] % chars.length];
+  const first = await ncmAesCbcBase64(text, NCM_PRESET_KEY);
+  const params = await ncmAesCbcBase64(first, new TextEncoder().encode(sk));
+  const revBytes = new TextEncoder().encode(sk.split("").reverse().join(""));
+  let revHex = "";
+  for (const b of revBytes) revHex += b.toString(16).padStart(2, "0");
+  const encSecKey = ncmModPow(BigInt("0x" + revHex), NCM_EXPONENT, NCM_MODULUS).toString(16).padStart(256, "0");
+  return new URLSearchParams({ params, encSecKey }).toString();
+}
+
+function parseNcmSetCookies(headers) {
+  const rawList = typeof headers.getSetCookie === "function"
+    ? headers.getSetCookie()
+    : (headers.get("set-cookie") ? [headers.get("set-cookie")] : []);
+  const map = {};
+  for (const item of rawList) {
+    const first = String(item || "").split(";")[0];
+    const eq = first.indexOf("=");
+    if (eq > 0) {
+      const k = first.slice(0, eq).trim();
+      const v = first.slice(eq + 1).trim();
+      if (k && v) map[k] = v;
+    }
+  }
+  return map;
+}
+
+async function ncmWeapiCall(path, data = {}, authRecord = null) {
+  const csrf = authRecord?.csrf || "";
+  const body = await ncmWeapiEncrypt({ ...data, csrf_token: csrf });
+  const cookieParts = ["os=pc", "appver=2.9.7"];
+  if (authRecord?.musicU) cookieParts.push(`MUSIC_U=${authRecord.musicU}`);
+  if (csrf) cookieParts.push(`__csrf=${csrf}`);
+  const target = `https://music.163.com/weapi${path}${csrf ? `?csrf_token=${encodeURIComponent(csrf)}` : ""}`;
+  const res = await fetch(target, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+      Referer: "https://music.163.com/",
+      Origin: "https://music.163.com",
+      "X-Real-IP": "116.25.146.177",
+      "X-Forwarded-For": "116.25.146.177",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+      Cookie: cookieParts.join("; "),
+    },
+    body,
+  });
+  const cookies = parseNcmSetCookies(res.headers);
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(json.message || json.msg || `网易云接口 HTTP ${res.status}`);
+  }
+  return { json, cookies };
+}
+
+function normalizeNcmTrack(t) {
+  if (!t || !t.id) return null;
+  const artists = Array.isArray(t.ar)
+    ? t.ar.map((a) => a.name).filter(Boolean).join(" / ")
+    : (Array.isArray(t.artists) ? t.artists.map((a) => a.name).filter(Boolean).join(" / ") : "");
+  const coverRaw = t.al?.picUrl || t.album?.picUrl || "";
+  return {
+    id: String(t.id),
+    name: String(t.name || "未命名歌曲").slice(0, 80),
+    artists: String(artists || "未知歌手").slice(0, 60),
+    album: String(t.al?.name || t.album?.name || "").slice(0, 60),
+    cover: coverRaw ? String(coverRaw).replace(/^http:\/\//i, "https://") + "?param=140y140" : "",
+    duration: Math.round((Number(t.dt || t.duration) || 0) / 1000),
+    fee: Number(t.fee) || 0,
+  };
+}
+
 /* ============ 滴答清单官方 Streamable HTTP MCP 客户端（对齐 DidaFloat 协议） ============ */
 
 class DidaMcpClient {
@@ -1052,7 +1166,7 @@ export default {
 
     // 公开健康检查（不暴露数据）
     if (url.pathname === "/health") {
-      return jsonResponse({ ok: true, service: "linkbun", version: 7, features: ["bookmarks", "planner", "dida-mcp", "room", "podcast-rss"] }, 200, env, request);
+      return jsonResponse({ ok: true, service: "linkbun", version: 8, features: ["bookmarks", "planner", "dida-mcp", "room", "podcast-rss", "netease-auth"] }, 200, env, request);
     }
 
     // 公开白名单只读代理：解析小宇宙单集公开音频元数据（仅限 xiaoyuzhoufm.com/episode/*）
@@ -1093,7 +1207,8 @@ export default {
       url.pathname === "/api/data" ||
       url.pathname === "/api/site" ||
       url.pathname === "/api/planner" ||
-      url.pathname.startsWith("/api/dida/");
+      url.pathname.startsWith("/api/dida/") ||
+      url.pathname.startsWith("/api/netease/");
 
     if (!isApi) {
       return jsonResponse({ ok: false, error: "Not Found" }, 404, env, request);
@@ -1247,7 +1362,160 @@ export default {
       return jsonResponse({ ok: false, error: "Method Not Allowed" }, 405, env, request);
     }
 
-    // 4. 滴答清单官方 Streamable HTTP MCP 代理
+    // 4. 网易云音乐个人账号扫码登录与播歌代理（Cookie 仅存于私有 LINKBUN_KV）
+    if (url.pathname.startsWith("/api/netease/")) {
+      try {
+        if (url.pathname === "/api/netease/status" && request.method === "GET") {
+          const auth = await env.LINKBUN_KV.get(KV_NETEASE_AUTH_KEY, "json");
+          if (!auth || !auth.musicU) {
+            return jsonResponse({ ok: true, loggedIn: false, profile: null }, 200, env, request);
+          }
+          return jsonResponse({ ok: true, loggedIn: true, profile: auth.profile || null, updatedAt: auth.updatedAt || 0 }, 200, env, request);
+        }
+
+        if (url.pathname === "/api/netease/qr" && request.method === "GET") {
+          const { json } = await ncmWeapiCall("/login/qrcode/unikey", { type: 1 });
+          if (json.code !== 200 || !json.unikey) {
+            throw new Error(json.message || "生成网易云登录二维码失败");
+          }
+          const unikey = String(json.unikey);
+          return jsonResponse(
+            {
+              ok: true,
+              unikey,
+              qrUrl: `https://music.163.com/login?codekey=${encodeURIComponent(unikey)}`,
+            },
+            200,
+            env,
+            request
+          );
+        }
+
+        if (url.pathname === "/api/netease/qr/check" && request.method === "GET") {
+          const key = (url.searchParams.get("key") || "").trim();
+          if (!key) return jsonResponse({ ok: false, error: "缺少扫码 key" }, 400, env, request);
+          const { json, cookies } = await ncmWeapiCall("/login/qrcode/client/login", { type: 1, key });
+          const code = Number(json.code) || 0;
+          if (code === 803) {
+            const musicU = cookies.MUSIC_U || "";
+            const csrf = cookies.__csrf || "";
+            if (!musicU) throw new Error("扫码已确认但未获取到登录凭证，请重试");
+            const tempAuth = { musicU, csrf };
+            let profile = { uid: 0, nickname: "网易云用户", avatarUrl: "", vipType: 0 };
+            try {
+              const acc = await ncmWeapiCall("/w/nuser/account/get", {}, tempAuth);
+              const p = acc.json?.profile;
+              if (p) {
+                profile = {
+                  uid: Number(p.userId) || 0,
+                  nickname: String(p.nickname || "网易云用户").slice(0, 40),
+                  avatarUrl: p.avatarUrl ? String(p.avatarUrl).replace(/^http:\/\//i, "https://") + "?param=80y80" : "",
+                  vipType: Number(p.vipType) || Number(acc.json?.account?.vipType) || 0,
+                };
+              }
+            } catch {}
+            const record = { musicU, csrf, profile, updatedAt: Date.now() };
+            await env.LINKBUN_KV.put(KV_NETEASE_AUTH_KEY, JSON.stringify(record));
+            return jsonResponse({ ok: true, code: 803, message: "登录成功", profile }, 200, env, request);
+          }
+          return jsonResponse({ ok: true, code, message: String(json.message || "") }, 200, env, request);
+        }
+
+        if (url.pathname === "/api/netease/auth" && request.method === "DELETE") {
+          await env.LINKBUN_KV.delete(KV_NETEASE_AUTH_KEY);
+          return jsonResponse({ ok: true, loggedIn: false }, 200, env, request);
+        }
+
+        // 以下接口需要已登录态
+        const auth = await env.LINKBUN_KV.get(KV_NETEASE_AUTH_KEY, "json");
+        if (!auth || !auth.musicU) {
+          return jsonResponse({ ok: false, code: "NETEASE_NOT_LOGGED_IN", error: "请先扫码登录网易云账号" }, 401, env, request);
+        }
+
+        if (url.pathname === "/api/netease/daily" && request.method === "GET") {
+          const { json } = await ncmWeapiCall("/v3/discovery/recommend/songs", {}, auth);
+          if (json.code === 301) {
+            return jsonResponse({ ok: false, code: "NETEASE_EXPIRED", error: "网易云登录已过期，请重新扫码" }, 401, env, request);
+          }
+          const rawList = json?.data?.dailySongs || json?.recommend || [];
+          const tracks = rawList.map(normalizeNcmTrack).filter(Boolean).slice(0, 40);
+          return jsonResponse({ ok: true, tracks }, 200, env, request);
+        }
+
+        if (url.pathname === "/api/netease/playlists" && request.method === "GET") {
+          let uid = auth.profile?.uid || 0;
+          if (!uid) {
+            const acc = await ncmWeapiCall("/w/nuser/account/get", {}, auth);
+            uid = Number(acc.json?.profile?.userId) || 0;
+          }
+          if (!uid) throw new Error("未能读取网易云用户 ID，请重新扫码登录");
+          const { json } = await ncmWeapiCall("/user/playlist", { uid, limit: 30, offset: 0, includeVideo: false }, auth);
+          const playlists = (json.playlist || []).slice(0, 30).map((pl) => ({
+            id: String(pl.id),
+            name: String(pl.name || "未命名歌单").slice(0, 60),
+            cover: pl.coverImgUrl ? String(pl.coverImgUrl).replace(/^http:\/\//i, "https://") + "?param=100y100" : "",
+            trackCount: Number(pl.trackCount) || 0,
+            creator: String(pl.creator?.nickname || "").slice(0, 40),
+          }));
+          return jsonResponse({ ok: true, playlists }, 200, env, request);
+        }
+
+        if (url.pathname === "/api/netease/playlist" && request.method === "GET") {
+          const id = (url.searchParams.get("id") || "").trim();
+          if (!/^\d+$/.test(id)) return jsonResponse({ ok: false, error: "歌单 ID 无效" }, 400, env, request);
+          const { json } = await ncmWeapiCall("/v6/playlist/detail", { id, n: 60, s: 0 }, auth);
+          const pl = json.playlist || {};
+          const tracks = (pl.tracks || []).map(normalizeNcmTrack).filter(Boolean).slice(0, 60);
+          return jsonResponse(
+            {
+              ok: true,
+              playlist: {
+                id: String(pl.id || id),
+                name: String(pl.name || "歌单").slice(0, 60),
+                cover: pl.coverImgUrl ? String(pl.coverImgUrl).replace(/^http:\/\//i, "https://") + "?param=140y140" : "",
+              },
+              tracks,
+            },
+            200,
+            env,
+            request
+          );
+        }
+
+        if (url.pathname === "/api/netease/song" && request.method === "GET") {
+          const id = (url.searchParams.get("id") || "").trim();
+          if (!/^\d+$/.test(id)) return jsonResponse({ ok: false, error: "歌曲 ID 无效" }, 400, env, request);
+          const { json } = await ncmWeapiCall(
+            "/song/enhance/player/url/v1",
+            { ids: JSON.stringify([Number(id)]), level: "exhigh", encodeType: "aac" },
+            auth
+          );
+          const item = Array.isArray(json.data) ? json.data[0] : null;
+          const rawUrl = item?.url ? String(item.url).replace(/^http:\/\//i, "https://") : "";
+          if (!rawUrl) {
+            return jsonResponse({ ok: false, error: "该曲目暂无可用播放音源（可能为无版权或需数字专辑购买）" }, 404, env, request);
+          }
+          return jsonResponse(
+            {
+              ok: true,
+              id,
+              url: rawUrl,
+              isTrial: Boolean(item?.freeTrialInfo),
+              time: Math.round((Number(item?.time) || 0) / 1000),
+            },
+            200,
+            env,
+            request
+          );
+        }
+
+        return jsonResponse({ ok: false, error: "Not Found" }, 404, env, request);
+      } catch (err) {
+        return jsonResponse({ ok: false, error: err.message || "网易云服务请求失败" }, 502, env, request);
+      }
+    }
+
+    // 5. 滴答清单官方 Streamable HTTP MCP 代理
     if (url.pathname === "/api/dida/token") {
       if (request.method === "GET") {
         const stored = await env.LINKBUN_KV.get(KV_DIDA_TOKEN_KEY, "json");

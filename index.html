@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LinkBun · 水彩烘焙工具箱</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <style>
     /* ============ Atelier Hour × Bakery Abstract Editorial 视觉变量系统 ============ */
     :root {
@@ -3512,25 +3513,70 @@
                         <div id="xyz-saved-list" class="room-saved-chips"></div>
                       </div>
 
-                      <!-- Tab 3: 网易云音乐外链迷你播放器 -->
+                      <!-- Tab 3: 网易云音乐（扫码登录原生播放 + 外链歌单） -->
                       <div id="ra-panel-netease" class="hidden space-y-2">
-                        <form class="flex items-center gap-1.5" onsubmit="loadNeteaseInput(event)">
-                          <input id="ne-url-input" type="text" class="atelier-input py-1.5 text-[13px] flex-1" placeholder="粘贴网易云歌单/单曲/专辑链接或分享文案…" autocomplete="off" oninput="updateRoomAudioSubmitStates()" />
-                          <button type="submit" id="ne-load-btn" class="btn-ink py-1.5 px-3 text-[13px] shrink-0" disabled>加载播放</button>
-                        </form>
-                        <div class="flex items-center justify-between gap-2 text-[12.5px]" style="color:#524130">
-                          <span id="ne-current-label" class="truncate font-medium">当前歌单：华语私人雷达 · 每日推荐</span>
-                          <span class="shrink-0 opacity-80">外链播放</span>
-                        </div>
-                        <div id="ne-iframe-wrap" class="rounded-lg overflow-hidden bg-white/80 border border-black/5"></div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 text-[12.5px]" style="color:#5c4a38">
-                          <span>VIP 曲目受官方外链试听限制</span>
-                          <div class="flex items-center gap-3">
-                            <button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="saveCurrentNetease()">收藏当前</button>
-                            <a id="ne-open-link" href="https://music.163.com/" target="_blank" rel="noopener noreferrer" class="underline text-inherit">去网易云打开</a>
+                        <!-- 网易云账号状态条 -->
+                        <div id="ne-account-bar" class="flex flex-wrap items-center justify-between gap-2 rounded-lg px-2.5 py-1.5" style="background:#f5efe0;border:1px solid rgba(138,110,74,0.18)">
+                          <div id="ne-account-info" class="flex items-center gap-2 min-w-0 text-[12.5px]" style="color:var(--ink-strong)">
+                            <span class="truncate">扫码登录网易云 · 听每日推荐与我的 VIP 歌单</span>
+                          </div>
+                          <div id="ne-account-actions" class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" id="ne-login-btn" class="btn-ink py-1 px-2.5 text-xs" onclick="openNeteaseQrModal()">扫码登录</button>
                           </div>
                         </div>
-                        <div id="ne-saved-list" class="room-saved-chips"></div>
+
+                        <!-- 已登录子视图切换：每日推荐 / 我的歌单 / 外链歌单 -->
+                        <div id="ne-sub-tabs" class="hidden flex flex-wrap items-center gap-1.5">
+                          <button type="button" class="room-saved-chip on" id="ne-sub-daily" onclick="switchNeteaseSubView('daily')">每日推荐</button>
+                          <button type="button" class="room-saved-chip" id="ne-sub-playlists" onclick="switchNeteaseSubView('playlists')">我的歌单</button>
+                          <button type="button" class="room-saved-chip" id="ne-sub-outchain" onclick="switchNeteaseSubView('outchain')">外链歌单</button>
+                        </div>
+
+                        <!-- 已登录：原生手账播放器 -->
+                        <div id="ne-native-player" class="room-pod-player hidden space-y-2">
+                          <div class="flex items-center gap-2.5">
+                            <img id="ne-np-cover" class="w-11 h-11 rounded-lg object-cover shrink-0 hidden" alt="歌曲封面" />
+                            <div class="flex-1 min-w-0">
+                              <div class="flex items-center gap-1.5">
+                                <span id="ne-np-title" class="text-[13px] font-semibold truncate" style="color:var(--ink-strong)"></span>
+                                <span id="ne-np-trial" class="hidden text-[10.5px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 shrink-0">试听</span>
+                              </div>
+                              <div id="ne-np-artist" class="text-[12px] text-meta truncate"></div>
+                            </div>
+                          </div>
+                          <div class="flex items-center gap-1.5">
+                            <button type="button" class="btn-soft py-1 px-2 text-xs shrink-0" onclick="playPrevNeteaseTrack()" title="上一首" aria-label="上一首">⏮</button>
+                            <button type="button" id="ne-np-play-btn" class="btn-ink py-1 px-2.5 text-xs shrink-0" onclick="toggleNeNativePlay()">播放</button>
+                            <button type="button" class="btn-soft py-1 px-2 text-xs shrink-0" onclick="playNextNeteaseTrack()" title="下一首" aria-label="下一首">⏭</button>
+                            <input id="ne-np-progress" type="range" class="flex-1 min-w-0" min="0" max="100" value="0" oninput="scrubNeNative(this.value)" style="accent-color:#6e4f32" aria-label="歌曲进度" />
+                            <span id="ne-np-time" class="text-[11.5px] text-meta shrink-0" style="font-variant-numeric:tabular-nums">00:00</span>
+                          </div>
+                        </div>
+                        <audio id="ne-audio-el" preload="metadata" class="hidden"></audio>
+
+                        <!-- 已登录：每日推荐 / 我的歌单列表 -->
+                        <div id="ne-account-list" class="room-pod-browse hidden"></div>
+
+                        <!-- 未登录或切到外链歌单时展示 -->
+                        <div id="ne-outchain-area" class="space-y-2">
+                          <form class="flex items-center gap-1.5" onsubmit="loadNeteaseInput(event)">
+                            <input id="ne-url-input" type="text" class="atelier-input py-1.5 text-[13px] flex-1" placeholder="粘贴网易云歌单/单曲/专辑链接或分享文案…" autocomplete="off" oninput="updateRoomAudioSubmitStates()" />
+                            <button type="submit" id="ne-load-btn" class="btn-ink py-1.5 px-3 text-[13px] shrink-0" disabled>加载播放</button>
+                          </form>
+                          <div class="flex items-center justify-between gap-2 text-[12.5px]" style="color:#524130">
+                            <span id="ne-current-label" class="truncate font-medium">当前歌单：华语私人雷达 · 每日推荐</span>
+                            <span class="shrink-0 opacity-80">外链播放</span>
+                          </div>
+                          <div id="ne-iframe-wrap" class="rounded-lg overflow-hidden bg-white/80 border border-black/5"></div>
+                          <div class="flex flex-wrap items-center justify-between gap-2 text-[12.5px]" style="color:#5c4a38">
+                            <span>VIP 曲目受官方外链试听限制，扫码登录可完整收听</span>
+                            <div class="flex items-center gap-3">
+                              <button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="saveCurrentNetease()">收藏当前</button>
+                              <a id="ne-open-link" href="https://music.163.com/" target="_blank" rel="noopener noreferrer" class="underline text-inherit">去网易云打开</a>
+                            </div>
+                          </div>
+                          <div id="ne-saved-list" class="room-saved-chips"></div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -3857,6 +3903,29 @@
 
     <div id="ticket-book-list" class="flex-1 min-h-0 overflow-y-auto space-y-4 pr-1 py-1" style="background:#efe6d5;padding:12px;border-radius:12px;"></div>
   </aside>
+
+  <!-- 网易云音乐扫码登录弹窗 -->
+  <div id="ne-qr-backdrop" class="sync-backdrop hidden" style="z-index:66" onclick="if (event.target === this) closeNeteaseQrModal()">
+    <div class="sync-modal space-y-4" style="max-width:360px" role="dialog" aria-modal="true" aria-labelledby="ne-qr-title">
+      <div class="flex items-start justify-between gap-3 pb-2.5" style="border-bottom:1px dashed var(--ink-faint)">
+        <div>
+          <div class="text-[11px] tracking-[0.16em] text-meta" style="font-family:var(--serif)">NETEASE CLOUD MUSIC · 扫码登录</div>
+          <h3 id="ne-qr-title" class="text-base font-semibold mt-0.5" style="color:var(--ink-strong)">登录我的网易云音乐</h3>
+        </div>
+        <button type="button" onclick="closeNeteaseQrModal()" class="btn-soft px-2 py-1 text-xs">关闭</button>
+      </div>
+      <div class="flex flex-col items-center gap-3 py-2">
+        <div id="ne-qr-canvas" class="w-48 h-48 rounded-xl bg-white p-2.5 flex items-center justify-center border" style="border-color:var(--frame-border)">
+          <span class="text-xs text-meta">正在生成二维码…</span>
+        </div>
+        <div id="ne-qr-status" class="text-[13px] font-medium text-center" style="color:var(--ink-strong)">请打开手机「网易云音乐」App 扫码</div>
+        <button type="button" class="btn-soft text-xs px-3 py-1" onclick="refreshNeteaseQr()">刷新二维码</button>
+      </div>
+      <p class="text-[11.5px] text-meta leading-relaxed pt-2" style="border-top:1px dashed var(--ink-faint)">
+        隐私说明：登录凭证仅保存在你私有的 Cloudflare KV（受你的同步口令保护），Mac / Win 跨设备自动免重复扫码，可随时一键退出清除。
+      </p>
+    </div>
+  </div>
 
   <!-- 完成番茄钟后自动出票仪式弹窗 -->
   <div id="ticket-print-backdrop" class="sync-backdrop hidden" style="z-index:62" onclick="if (event.target === this) closeTicketPrintModal()">
@@ -5164,6 +5233,7 @@
       if (ok) {
         pullPlannerFromCloud({ silent: true, smart: true });
         checkDidaStatus();
+        checkNeteaseAuthStatus();
         closeSyncModal();
       }
     }
@@ -5182,6 +5252,7 @@
       clearTimeout(syncPushTimer);
       cloudCfg = { endpoint: '', secret: '', autoSync: true, lastSyncedAt: 0 };
       didaStatus = { connected: false, maskedToken: '', tools: [], tasks: [], syncing: false, lastSyncedAt: 0 };
+      if (typeof resetNeteaseAuthUi === 'function') resetNeteaseAuthUi();
       try { localStorage.removeItem(CLOUD_CFG_KEY); } catch {}
       document.getElementById('sync-endpoint').value = defaultEndpointOrigin();
       document.getElementById('sync-secret').value = '';
@@ -5633,6 +5704,7 @@
           headers: { Authorization: `Bearer ${cloudCfg.secret}` },
         });
         didaStatus = { connected: false, maskedToken: '', tools: [], tasks: [], syncing: false, lastSyncedAt: 0 };
+      if (typeof resetNeteaseAuthUi === 'function') resetNeteaseAuthUi();
         updateDidaVisuals();
         renderPlanView();
         showToast('已断开滴答清单联动并清除云端口令');
@@ -7526,8 +7598,13 @@
         document.getElementById('ra-tab-' + t)?.classList.toggle('on', t === tab);
         document.getElementById('ra-panel-' + t)?.classList.toggle('hidden', t !== tab);
       });
-      if (tab === 'netease' && currentNetease && !document.getElementById('ne-iframe-wrap')?.dataset.loaded) {
-        mountNeteaseIframe(currentNetease);
+      if (tab === 'netease') {
+        renderNeteaseAccountBar();
+        if (neAuth.loggedIn && neSubView !== 'outchain') {
+          loadNeteaseSubViewData();
+        } else if (currentNetease && !document.getElementById('ne-iframe-wrap')?.dataset.loaded) {
+          mountNeteaseIframe(currentNetease);
+        }
       }
     }
 
@@ -7980,7 +8057,423 @@
       `).join('');
     }
 
-    /* ---- 网易云音乐解析与迷你播放器 ---- */
+    /* ---- 网易云音乐：扫码登录 + 私有 KV 凭证 + 原生手账播放器 ---- */
+    let neAuth = { loggedIn: false, profile: null };
+    let neSubView = 'daily'; // 'daily' | 'playlists' | 'outchain'
+    let neQrPollTimer = null;
+    let neQrKey = '';
+    let neQueue = [];
+    let neQueueIdx = -1;
+    let neUserPlaylists = [];
+    let neDailyTracks = [];
+
+    function resetNeteaseAuthUi() {
+      neAuth = { loggedIn: false, profile: null };
+      neDailyTracks = [];
+      neUserPlaylists = [];
+      neQueue = [];
+      neQueueIdx = -1;
+      renderNeteaseAccountBar();
+    }
+
+    async function checkNeteaseAuthStatus() {
+      if (!cloudCfg.endpoint || !cloudCfg.secret) {
+        resetNeteaseAuthUi();
+        return;
+      }
+      try {
+        const res = await fetch(`${cloudCfg.endpoint}/api/netease/status`, {
+          headers: { Authorization: `Bearer ${cloudCfg.secret}` },
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.ok && json.loggedIn) {
+          neAuth = { loggedIn: true, profile: json.profile || { nickname: '网易云用户' } };
+        } else {
+          neAuth = { loggedIn: false, profile: null };
+        }
+      } catch {
+        neAuth = { loggedIn: false, profile: null };
+      }
+      renderNeteaseAccountBar();
+      if (neAuth.loggedIn && roomAudioTab === 'netease' && neSubView !== 'outchain') {
+        loadNeteaseSubViewData();
+      }
+    }
+
+    function renderNeteaseAccountBar() {
+      const infoEl = document.getElementById('ne-account-info');
+      const actEl = document.getElementById('ne-account-actions');
+      const subTabs = document.getElementById('ne-sub-tabs');
+      const listEl = document.getElementById('ne-account-list');
+      const outEl = document.getElementById('ne-outchain-area');
+      const playerEl = document.getElementById('ne-native-player');
+      if (!infoEl || !actEl) return;
+
+      const hasCloud = Boolean(cloudCfg.endpoint && cloudCfg.secret);
+      if (!hasCloud) {
+        infoEl.innerHTML = `<span class="truncate">先配置云端同步，即可扫码登录网易云听私人歌单</span>`;
+        actEl.innerHTML = `<button type="button" class="btn-soft py-1 px-2.5 text-xs" onclick="openSyncModal()">去配置云端</button>`;
+        subTabs?.classList.add('hidden');
+        listEl?.classList.add('hidden');
+        playerEl?.classList.add('hidden');
+        outEl?.classList.remove('hidden');
+        return;
+      }
+
+      if (!neAuth.loggedIn) {
+        infoEl.innerHTML = `<span class="truncate">扫码登录我的网易云 · 听每日推荐与 VIP 歌单</span>`;
+        actEl.innerHTML = `<button type="button" id="ne-login-btn" class="btn-ink py-1 px-2.5 text-xs" onclick="openNeteaseQrModal()">扫码登录</button>`;
+        subTabs?.classList.add('hidden');
+        listEl?.classList.add('hidden');
+        playerEl?.classList.add('hidden');
+        outEl?.classList.remove('hidden');
+        return;
+      }
+
+      const p = neAuth.profile || {};
+      const vipBadge = Number(p.vipType) > 0
+        ? `<span class="text-[10.5px] px-1.5 py-0.5 rounded-full font-semibold shrink-0" style="background:#7c2320;color:#fffdf7">VIP</span>`
+        : '';
+      infoEl.innerHTML = `
+        ${p.avatarUrl ? `<img src="${escapeHtml(p.avatarUrl)}" class="w-6 h-6 rounded-full object-cover shrink-0" alt="" />` : ''}
+        <span class="font-semibold truncate">${escapeHtml(p.nickname || '已登录网易云')}</span>
+        ${vipBadge}
+      `;
+      actEl.innerHTML = `<button type="button" class="btn-soft py-1 px-2 text-xs" onclick="logoutNetease()">退出</button>`;
+      subTabs?.classList.remove('hidden');
+      ['daily', 'playlists', 'outchain'].forEach(v => {
+        document.getElementById('ne-sub-' + v)?.classList.toggle('on', neSubView === v);
+      });
+      const showOutchain = neSubView === 'outchain';
+      outEl?.classList.toggle('hidden', !showOutchain);
+      listEl?.classList.toggle('hidden', showOutchain);
+      if (neQueueIdx >= 0 && neQueue[neQueueIdx]) {
+        playerEl?.classList.remove('hidden');
+      }
+    }
+
+    function switchNeteaseSubView(view) {
+      neSubView = view;
+      renderNeteaseAccountBar();
+      if (view !== 'outchain') {
+        loadNeteaseSubViewData();
+      }
+    }
+
+    async function openNeteaseQrModal() {
+      if (!cloudCfg.endpoint || !cloudCfg.secret) {
+        showToast('请先开启 LinkBun 云端同步，用于安全保存网易云登录凭证');
+        openSyncModal();
+        return;
+      }
+      document.getElementById('ne-qr-backdrop')?.classList.remove('hidden');
+      await refreshNeteaseQr();
+    }
+
+    function closeNeteaseQrModal() {
+      if (neQrPollTimer) {
+        clearInterval(neQrPollTimer);
+        neQrPollTimer = null;
+      }
+      neQrKey = '';
+      document.getElementById('ne-qr-backdrop')?.classList.add('hidden');
+    }
+
+    function renderQrSvgInto(el, text) {
+      if (!el) return;
+      if (typeof window.qrcode === 'function') {
+        const qr = window.qrcode(0, 'M');
+        qr.addData(text);
+        qr.make();
+        el.innerHTML = qr.createSvgTag({ scalable: true, margin: 1 });
+        const svg = el.querySelector('svg');
+        if (svg) { svg.style.width = '100%'; svg.style.height = '100%'; }
+      } else {
+        el.innerHTML = `<div class="text-xs text-meta text-center p-2">二维码库加载失败，请刷新重试</div>`;
+      }
+    }
+
+    async function refreshNeteaseQr() {
+      if (neQrPollTimer) { clearInterval(neQrPollTimer); neQrPollTimer = null; }
+      const canvas = document.getElementById('ne-qr-canvas');
+      const stEl = document.getElementById('ne-qr-status');
+      if (canvas) canvas.innerHTML = `<span class="text-xs text-meta">正在生成二维码…</span>`;
+      if (stEl) stEl.textContent = '正在获取网易云登录二维码…';
+      try {
+        const res = await fetch(`${cloudCfg.endpoint}/api/netease/qr`, {
+          headers: { Authorization: `Bearer ${cloudCfg.secret}` },
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok || !json.unikey || !json.qrUrl) {
+          throw new Error(json.error || `HTTP ${res.status}`);
+        }
+        neQrKey = json.unikey;
+        renderQrSvgInto(canvas, json.qrUrl);
+        if (stEl) stEl.textContent = '请打开手机「网易云音乐」App 扫码';
+
+        neQrPollTimer = setInterval(async () => {
+          if (!neQrKey) return;
+          try {
+            const cr = await fetch(`${cloudCfg.endpoint}/api/netease/qr/check?key=${encodeURIComponent(neQrKey)}`, {
+              headers: { Authorization: `Bearer ${cloudCfg.secret}` },
+            });
+            const cj = await cr.json().catch(() => ({}));
+            if (!cr.ok || !cj.ok) return;
+            if (cj.code === 800) {
+              clearInterval(neQrPollTimer);
+              neQrPollTimer = null;
+              if (stEl) stEl.textContent = '二维码已过期，请点击下方「刷新二维码」';
+            } else if (cj.code === 802) {
+              if (stEl) stEl.textContent = '已扫码！请在手机上点击「确认登录」';
+            } else if (cj.code === 803) {
+              clearInterval(neQrPollTimer);
+              neQrPollTimer = null;
+              neAuth = { loggedIn: true, profile: cj.profile || { nickname: '网易云用户' } };
+              neSubView = 'daily';
+              closeNeteaseQrModal();
+              renderNeteaseAccountBar();
+              loadNeteaseSubViewData(true);
+              showToast(`欢迎回来，${neAuth.profile.nickname}！已云端保存登录态`);
+            }
+          } catch {}
+        }, 2000);
+      } catch (err) {
+        if (canvas) canvas.innerHTML = `<span class="text-xs text-meta text-center px-2">生成失败</span>`;
+        if (stEl) stEl.textContent = `获取二维码失败：${err.message}`;
+      }
+    }
+
+    async function logoutNetease() {
+      if (!cloudCfg.endpoint || !cloudCfg.secret) return;
+      try {
+        await fetch(`${cloudCfg.endpoint}/api/netease/auth`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${cloudCfg.secret}` },
+        });
+      } catch {}
+      const audio = document.getElementById('ne-audio-el');
+      if (audio) { audio.pause(); audio.src = ''; }
+      resetNeteaseAuthUi();
+      showToast('已退出网易云登录并清除云端凭证');
+    }
+
+    async function loadNeteaseSubViewData(force = false) {
+      const box = document.getElementById('ne-account-list');
+      if (!box || !neAuth.loggedIn || !cloudCfg.endpoint || !cloudCfg.secret) return;
+      box.classList.remove('hidden');
+
+      if (neSubView === 'daily') {
+        if (!force && neDailyTracks.length) {
+          renderNeteaseTrackList(neDailyTracks, '每日推荐');
+          return;
+        }
+        box.innerHTML = `<div class="text-xs text-meta py-3 text-center">正在加载你的每日推荐…</div>`;
+        try {
+          const res = await fetch(`${cloudCfg.endpoint}/api/netease/daily`, {
+            headers: { Authorization: `Bearer ${cloudCfg.secret}` },
+          });
+          const json = await res.json().catch(() => ({}));
+          if (res.status === 401) {
+            resetNeteaseAuthUi();
+            showToast(json.error || '网易云登录已过期，请重新扫码');
+            return;
+          }
+          if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
+          neDailyTracks = json.tracks || [];
+          renderNeteaseTrackList(neDailyTracks, '每日推荐');
+        } catch (err) {
+          box.innerHTML = `<div class="text-xs text-meta py-2 px-2">加载每日推荐失败：${escapeHtml(err.message)}</div>`;
+        }
+        return;
+      }
+
+      if (neSubView === 'playlists') {
+        if (!force && neUserPlaylists.length) {
+          renderNeteasePlaylistsOverview();
+          return;
+        }
+        box.innerHTML = `<div class="text-xs text-meta py-3 text-center">正在加载你的歌单…</div>`;
+        try {
+          const res = await fetch(`${cloudCfg.endpoint}/api/netease/playlists`, {
+            headers: { Authorization: `Bearer ${cloudCfg.secret}` },
+          });
+          const json = await res.json().catch(() => ({}));
+          if (res.status === 401) {
+            resetNeteaseAuthUi();
+            showToast(json.error || '网易云登录已过期，请重新扫码');
+            return;
+          }
+          if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
+          neUserPlaylists = json.playlists || [];
+          renderNeteasePlaylistsOverview();
+        } catch (err) {
+          box.innerHTML = `<div class="text-xs text-meta py-2 px-2">加载歌单失败：${escapeHtml(err.message)}</div>`;
+        }
+      }
+    }
+
+    function renderNeteasePlaylistsOverview() {
+      const box = document.getElementById('ne-account-list');
+      if (!box) return;
+      if (!neUserPlaylists.length) {
+        box.innerHTML = `<div class="text-xs text-meta py-3 text-center">暂无歌单</div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="flex items-center justify-between px-1 text-[12px]" style="color:#5c4a38">
+          <span class="font-semibold">我的歌单（${neUserPlaylists.length}）</span>
+          <button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="loadNeteaseSubViewData(true)">刷新</button>
+        </div>
+        ${neUserPlaylists.map(pl => `
+          <button type="button" class="room-pod-row" onclick="openNeteaseUserPlaylist('${escapeHtml(pl.id)}', '${escapeHtml(pl.name)}')">
+            ${pl.cover ? `<img src="${escapeHtml(pl.cover)}" alt="" />` : ''}
+            <div class="flex-1 min-w-0">
+              <div class="text-[12.5px] font-semibold truncate">${escapeHtml(pl.name)}</div>
+              <div class="text-[11px] text-meta truncate">${pl.trackCount} 首 · ${escapeHtml(pl.creator || '')}</div>
+            </div>
+            <span class="text-[11px] shrink-0" style="color:#6e4f32">打开 ›</span>
+          </button>
+        `).join('')}
+      `;
+    }
+
+    async function openNeteaseUserPlaylist(plId, plName) {
+      const box = document.getElementById('ne-account-list');
+      if (!box) return;
+      box.innerHTML = `<div class="text-xs text-meta py-3 text-center">正在读取「${escapeHtml(plName)}」曲目…</div>`;
+      try {
+        const res = await fetch(`${cloudCfg.endpoint}/api/netease/playlist?id=${encodeURIComponent(plId)}`, {
+          headers: { Authorization: `Bearer ${cloudCfg.secret}` },
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
+        renderNeteaseTrackList(json.tracks || [], json.playlist?.name || plName, true);
+      } catch (err) {
+        box.innerHTML = `<div class="text-xs text-meta py-2 px-2">读取歌单失败：${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    let neCurrentDisplayList = [];
+
+    function renderNeteaseTrackList(tracks, heading, showBack = false) {
+      const box = document.getElementById('ne-account-list');
+      if (!box) return;
+      neCurrentDisplayList = tracks || [];
+      if (!neCurrentDisplayList.length) {
+        box.innerHTML = `<div class="text-xs text-meta py-3 text-center">暂无可显示曲目</div>`;
+        return;
+      }
+      const playingId = neQueue[neQueueIdx]?.id || '';
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2 px-1 text-[12px]" style="color:#5c4a38">
+          <span class="font-semibold truncate">🎵 ${escapeHtml(heading)}（${neCurrentDisplayList.length}）</span>
+          ${showBack
+            ? `<button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer shrink-0" onclick="renderNeteasePlaylistsOverview()">‹ 返回歌单</button>`
+            : `<button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer shrink-0" onclick="loadNeteaseSubViewData(true)">刷新</button>`
+          }
+        </div>
+        ${neCurrentDisplayList.map((t, idx) => {
+          const isPlaying = t.id === playingId;
+          return `
+            <button type="button" class="room-pod-row" style="${isPlaying ? 'border-color:#7c2320;background:#fdf3ec;' : ''}" onclick="playNeteaseFromList(${idx})">
+              ${t.cover ? `<img src="${escapeHtml(t.cover)}" alt="" />` : ''}
+              <div class="flex-1 min-w-0">
+                <div class="text-[12.5px] font-medium truncate">${isPlaying ? '♪ ' : ''}${escapeHtml(t.name)}</div>
+                <div class="text-[11px] text-meta truncate">${escapeHtml(t.artists)}${t.album ? ' · ' + escapeHtml(t.album) : ''}</div>
+              </div>
+              <span class="text-[11px] font-semibold shrink-0" style="color:#7c2320">${isPlaying ? '播放中' : '播放'}</span>
+            </button>
+          `;
+        }).join('')}
+      `;
+    }
+
+    async function playNeteaseFromList(idx) {
+      if (!neCurrentDisplayList[idx]) return;
+      neQueue = [...neCurrentDisplayList];
+      neQueueIdx = idx;
+      await playCurrentNeteaseQueueTrack();
+    }
+
+    async function playCurrentNeteaseQueueTrack() {
+      const track = neQueue[neQueueIdx];
+      if (!track || !cloudCfg.endpoint || !cloudCfg.secret) return;
+      const playerEl = document.getElementById('ne-native-player');
+      const coverEl = document.getElementById('ne-np-cover');
+      const titleEl = document.getElementById('ne-np-title');
+      const artistEl = document.getElementById('ne-np-artist');
+      const trialEl = document.getElementById('ne-np-trial');
+      const playBtn = document.getElementById('ne-np-play-btn');
+      const audio = document.getElementById('ne-audio-el');
+
+      if (playerEl) playerEl.classList.remove('hidden');
+      if (titleEl) titleEl.textContent = track.name;
+      if (artistEl) artistEl.textContent = `${track.artists}${track.album ? ' · ' + track.album : ''}`;
+      if (coverEl) {
+        if (track.cover) { coverEl.src = track.cover; coverEl.classList.remove('hidden'); }
+        else coverEl.classList.add('hidden');
+      }
+      if (trialEl) trialEl.classList.add('hidden');
+      if (playBtn) playBtn.textContent = '加载…';
+
+      try {
+        const res = await fetch(`${cloudCfg.endpoint}/api/netease/song?id=${encodeURIComponent(track.id)}`, {
+          headers: { Authorization: `Bearer ${cloudCfg.secret}` },
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok || !json.url) {
+          throw new Error(json.error || `HTTP ${res.status}`);
+        }
+        if (trialEl) trialEl.classList.toggle('hidden', !json.isTrial);
+        if (audio) {
+          audio.src = json.url;
+          audio.play().then(() => {
+            if (playBtn) playBtn.textContent = '暂停';
+          }).catch(() => {
+            if (playBtn) playBtn.textContent = '播放';
+          });
+        }
+        // 高亮列表当前项
+        if (neCurrentDisplayList.length) {
+          renderNeteaseTrackList(neCurrentDisplayList, neSubView === 'daily' ? '每日推荐' : '歌单曲目', neSubView === 'playlists');
+        }
+      } catch (err) {
+        if (playBtn) playBtn.textContent = '播放';
+        showToast(`无法播放「${track.name}」：${err.message}`);
+      }
+    }
+
+    function toggleNeNativePlay() {
+      const audio = document.getElementById('ne-audio-el');
+      const btn = document.getElementById('ne-np-play-btn');
+      if (!audio || !audio.src) return;
+      if (audio.paused) {
+        audio.play().then(() => { if (btn) btn.textContent = '暂停'; }).catch(() => showToast('请点击播放允许音频播放'));
+      } else {
+        audio.pause();
+        if (btn) btn.textContent = '播放';
+      }
+    }
+
+    function scrubNeNative(pct) {
+      const audio = document.getElementById('ne-audio-el');
+      if (!audio || !audio.duration) return;
+      audio.currentTime = (Number(pct) / 100) * audio.duration;
+    }
+
+    function playPrevNeteaseTrack() {
+      if (!neQueue.length) return;
+      neQueueIdx = (neQueueIdx - 1 + neQueue.length) % neQueue.length;
+      playCurrentNeteaseQueueTrack();
+    }
+
+    function playNextNeteaseTrack() {
+      if (!neQueue.length) return;
+      neQueueIdx = (neQueueIdx + 1) % neQueue.length;
+      playCurrentNeteaseQueueTrack();
+    }
+
+    /* ---- 网易云音乐外链解析与迷你播放器（未登录兜底） ---- */
     function parseNeteaseLink(raw) {
       const text = String(raw || '').trim();
       const m = text.match(/(playlist|song|album)(?:\/|\?[^#\s]*?id=)(\d+)/i) || text.match(/[?&]id=(\d+)/);
@@ -8353,6 +8846,21 @@
           if (btn) btn.textContent = '播放';
         });
       }
+      const neAudio = document.getElementById('ne-audio-el');
+      if (neAudio) {
+        neAudio.addEventListener('timeupdate', () => {
+          const prog = document.getElementById('ne-np-progress');
+          const tEl = document.getElementById('ne-np-time');
+          if (neAudio.duration && isFinite(neAudio.duration)) {
+            if (prog) prog.value = String((neAudio.currentTime / neAudio.duration) * 100);
+            if (tEl) tEl.textContent = `${formatAudioClock(neAudio.currentTime)} / ${formatAudioClock(neAudio.duration)}`;
+          }
+        });
+        neAudio.addEventListener('ended', () => {
+          playNextNeteaseTrack();
+        });
+      }
+      renderNeteaseAccountBar();
       updateRoomStatsVisuals();
     }
 
@@ -8395,6 +8903,7 @@
         closeTimelineHelp();
         closeScenePopover();
         closeCustomPomoPopover();
+        if (!document.getElementById('ne-qr-backdrop')?.classList.contains('hidden')) { closeNeteaseQrModal(); return; }
         if (!document.getElementById('sync-force-confirm-backdrop')?.classList.contains('hidden')) { closeForcePushConfirm(); return; }
         if (ticketBookOpen) { closeTicketBook(); return; }
         if (!document.getElementById('ticket-print-backdrop')?.classList.contains('hidden')) { closeTicketPrintModal(); return; }
@@ -8419,6 +8928,9 @@
         cloudPull({ silent: true, smart: true });
         pullPlannerFromCloud({ silent: true, smart: true });
         checkDidaStatus();
+        checkNeteaseAuthStatus();
+      } else if (cloudCfg.endpoint && cloudCfg.secret) {
+        checkNeteaseAuthStatus();
       }
       scheduleDidaAutoPoll();
       document.addEventListener('visibilitychange', () => {
