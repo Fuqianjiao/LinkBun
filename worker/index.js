@@ -257,6 +257,44 @@ function extractMetaContent(html, propName) {
   return m ? unescapeHtmlEntities(m[1]) : "";
 }
 
+function stripCdata(str) {
+  return unescapeHtmlEntities(String(str || "").replace(/^<!\[CDATA\[([\s\S]*?)\]\]>$/i, "$1").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+}
+
+function extractXmlTag(xml, tagNames) {
+  for (const tag of tagNames) {
+    const esc = tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const m = xml.match(new RegExp(`<${esc}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${esc}>`, "i"));
+    if (m && m[1]) {
+      const val = stripCdata(m[1]);
+      if (val) return val;
+    }
+  }
+  return "";
+}
+
+function isSafePublicHttpUrl(rawUrl) {
+  let u;
+  try {
+    u = new URL(String(rawUrl || "").trim());
+  } catch {
+    return null;
+  }
+  if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+  if (u.port && u.port !== "80" && u.port !== "443") return null;
+  const host = u.hostname.toLowerCase();
+  if (!host || !host.includes(".") || host === "localhost" || host.endsWith(".local") || host.endsWith(".internal")) return null;
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
+    const parts = host.split(".").map(Number);
+    if (parts[0] === 10 || parts[0] === 127 || parts[0] === 0) return null;
+    if (parts[0] === 169 && parts[1] === 254) return null;
+    if (parts[0] === 192 && parts[1] === 168) return null;
+    if (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) return null;
+  }
+  if (host.startsWith("[") || host.includes(":")) return null;
+  return u;
+}
+
 async function resolveXiaoyuzhouEpisode(rawUrl) {
   let u;
   try {
@@ -268,23 +306,66 @@ async function resolveXiaoyuzhouEpisode(rawUrl) {
   if (host !== "www.xiaoyuzhoufm.com" && host !== "xiaoyuzhoufm.com") {
     throw new Error("仅支持小宇宙官网单集链接（xiaoyuzhoufm.com/episode/...）");
   }
-  if (!/^\/episode\/[a-zA-Z0-9_-]+/.test(u.pathname)) {
+  const epMatch = u.pathname.match(/^\/episode\/([a-zA-Z0-9_-]+)/);
+  if (!epMatch) {
     throw new Error("请粘贴具体单集链接（包含 /episode/）");
   }
 
-  const res = await fetch(u.href, {
-    method: "GET",
-    headers: {
+  const headerVariants = [
+    {
+      "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+      Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      "Accept-Language": "zh-CN,zh-Hans;q=0.9",
+      Referer: "https://www.xiaoyuzhoufm.com/",
+      "Sec-Fetch-Dest": "document",
+      "Sec-Fetch-Mode": "navigate",
+      "Sec-Fetch-Site": "same-origin",
+    },
+    {
       "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
       Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
       "Accept-Language": "zh-CN,zh;q=0.9",
     },
-    redirect: "follow",
-  });
-  if (!res.ok) {
-    throw new Error(`无法读取小宇宙页面（HTTP ${res.status}）`);
+  ];
+
+  let html = "";
+  let lastStatus = 0;
+  for (const headers of headerVariants) {
+    try {
+      const res = await fetch(u.href, { method: "GET", headers, redirect: "follow" });
+      lastStatus = res.status;
+      if (res.ok) {
+        html = await res.text();
+        break;
+      }
+    } catch {}
   }
-  const html = await res.text();
+
+  // 若直连因云机房 WAF 返回 403，尝试公开只读元信息兜底
+  if (!html && (lastStatus === 403 || lastStatus === 429 || lastStatus === 0)) {
+    try {
+      const mirrorRes = await fetch(`https://r.jina.ai/http://www.xiaoyuzhoufm.com/episode/${epMatch[1]}`, {
+        method: "GET",
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
+          Accept: "text/plain, text/html;q=0.9",
+          "X-Return-Format": "html",
+        },
+        redirect: "follow",
+      });
+      if (mirrorRes.ok) {
+        html = await mirrorRes.text();
+      }
+    } catch {}
+  }
+
+  if (!html) {
+    throw new Error(
+      lastStatus === 403
+        ? "小宇宙官网拦截了云端直接读取（HTTP 403），可直接输入播客节目名搜索收听（官方 RSS 稳定直连）"
+        : `无法读取小宇宙页面（HTTP ${lastStatus || "网络错误"}）`
+    );
+  }
 
   let audioUrl = extractMetaContent(html, "og:audio");
   let title = extractMetaContent(html, "og:title");
@@ -321,12 +402,12 @@ async function resolveXiaoyuzhouEpisode(rawUrl) {
 
   // 备选 3: xyzcdn 直链正则兜底
   if (!audioUrl) {
-    const cdnMatch = html.match(/https:\/\/media\.xyzcdn\.net\/[^"'\s<>]+\.(?:m4a|mp3)(?:\?[^"'\s<>]*)?/i);
+    const cdnMatch = html.match(/https:\/\/media\.xyzcdn\.net\/[^"'\s<>)]+\.(?:m4a|mp3)(?:\?[^"'\s<>)]*)?/i);
     if (cdnMatch) audioUrl = unescapeHtmlEntities(cdnMatch[0]);
   }
 
   if (!audioUrl || !/^https?:\/\//i.test(audioUrl)) {
-    throw new Error("未在该单集页面找到公开音频流（可能为付费/下架单集）");
+    throw new Error("未找到公开音频流（可能为付费单集或受限页面），可改用播客节目名搜索收听");
   }
 
   // 清理 og:title 末尾的 " - 播客名 | 小宇宙"
@@ -346,6 +427,101 @@ async function resolveXiaoyuzhouEpisode(rawUrl) {
     podcastName: (podcastName || "小宇宙播客").slice(0, 60),
     cover: /^https?:\/\//i.test(cover) ? cover.slice(0, 400) : "",
     audioUrl: audioUrl.slice(0, 500),
+  };
+}
+
+async function searchPublicPodcasts(query) {
+  const q = String(query || "").trim();
+  if (!q) throw new Error("请输入播客节目名或关键词");
+  const endpoint = `https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=podcast&country=cn&limit=10`;
+  const res = await fetch(endpoint, {
+    headers: {
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
+      Accept: "application/json",
+    },
+  });
+  if (!res.ok) throw new Error(`播客目录搜索失败（HTTP ${res.status}）`);
+  const json = await res.json().catch(() => ({}));
+  let list = Array.isArray(json.results) ? json.results : [];
+  if (!list.length) {
+    const fallbackRes = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=podcast&limit=10`, {
+      headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+    });
+    if (fallbackRes.ok) {
+      const fbJson = await fallbackRes.json().catch(() => ({}));
+      list = Array.isArray(fbJson.results) ? fbJson.results : [];
+    }
+  }
+  return list
+    .filter((item) => item && item.feedUrl && isSafePublicHttpUrl(item.feedUrl))
+    .slice(0, 8)
+    .map((item) => ({
+      name: String(item.collectionName || item.trackName || "未命名播客").slice(0, 80),
+      artist: String(item.artistName || "").slice(0, 60),
+      cover: String(item.artworkUrl600 || item.artworkUrl100 || "").slice(0, 400),
+      feedUrl: String(item.feedUrl).slice(0, 500),
+      episodeCount: Number(item.trackCount) || 0,
+    }));
+}
+
+async function resolvePodcastRssFeed(rawFeedUrl) {
+  const u = isSafePublicHttpUrl(rawFeedUrl);
+  if (!u) throw new Error("请输入有效的公开播客 RSS 链接（仅支持公网 HTTP/HTTPS）");
+
+  const res = await fetch(u.href, {
+    method: "GET",
+    headers: {
+      "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+      Accept: "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+      "Accept-Language": "zh-CN,zh;q=0.9",
+    },
+    redirect: "follow",
+  });
+  if (!res.ok) throw new Error(`无法读取播客 RSS 源（HTTP ${res.status}）`);
+  const xml = (await res.text()).slice(0, 2_500_000);
+  if (!/<rss[\s>]|<feed[\s>]|<channel[\s>]/i.test(xml)) {
+    throw new Error("该链接不是有效的播客 RSS Feed");
+  }
+
+  const headXml = xml.split(/<item[\s>]/i)[0] || xml;
+  const podcastName = extractXmlTag(headXml, ["title"]) || "公开播客";
+  const imgAttr = headXml.match(/<itunes:image[^>]+href=["']([^"']+)["']/i);
+  const imgTag = extractXmlTag(headXml, ["url"]);
+  const channelCover = unescapeHtmlEntities(imgAttr?.[1] || imgTag || "");
+
+  const itemMatches = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].slice(0, 20);
+  const episodes = [];
+  for (const m of itemMatches) {
+    const block = m[1];
+    const encMatch = block.match(/<enclosure[^>]+url=["']([^"']+)["']/i) || block.match(/<media:content[^>]+url=["']([^"']+)["']/i);
+    const audioUrl = encMatch ? unescapeHtmlEntities(encMatch[1]) : "";
+    if (!audioUrl || !/^https?:\/\//i.test(audioUrl)) continue;
+    const title = extractXmlTag(block, ["title", "itunes:title"]) || "未命名单集";
+    const pubDate = extractXmlTag(block, ["pubDate"]);
+    const duration = extractXmlTag(block, ["itunes:duration"]);
+    const epImgMatch = block.match(/<itunes:image[^>]+href=["']([^"']+)["']/i);
+    const epCover = unescapeHtmlEntities(epImgMatch?.[1] || "") || channelCover;
+    const link = extractXmlTag(block, ["link"]) || u.href;
+    episodes.push({
+      title: title.slice(0, 120),
+      podcastName: podcastName.slice(0, 60),
+      cover: /^https?:\/\//i.test(epCover) ? epCover.slice(0, 400) : "",
+      audioUrl: audioUrl.slice(0, 500),
+      url: /^https?:\/\//i.test(link) ? link.slice(0, 400) : u.href,
+      pubDate: pubDate.slice(0, 40),
+      duration: duration.slice(0, 20),
+    });
+  }
+
+  if (!episodes.length) {
+    throw new Error("该 RSS 源中未找到可播放的音频单集");
+  }
+
+  return {
+    feedUrl: u.href,
+    podcastName: podcastName.slice(0, 80),
+    cover: /^https?:\/\//i.test(channelCover) ? channelCover.slice(0, 400) : "",
+    episodes,
   };
 }
 
@@ -810,7 +986,7 @@ export default {
 
     // 公开健康检查（不暴露数据）
     if (url.pathname === "/health") {
-      return jsonResponse({ ok: true, service: "linkbun", version: 6, features: ["bookmarks", "planner", "dida-mcp", "room"] }, 200, env, request);
+      return jsonResponse({ ok: true, service: "linkbun", version: 7, features: ["bookmarks", "planner", "dida-mcp", "room", "podcast-rss"] }, 200, env, request);
     }
 
     // 公开白名单只读代理：解析小宇宙单集公开音频元数据（仅限 xiaoyuzhoufm.com/episode/*）
@@ -821,6 +997,28 @@ export default {
         return jsonResponse({ ok: true, ...ep }, 200, env, request);
       } catch (err) {
         return jsonResponse({ ok: false, error: err.message || "小宇宙单集解析失败" }, 400, env, request);
+      }
+    }
+
+    // 公开播客目录搜索（基于 Apple iTunes Search API，返回官方 RSS 源）
+    if (url.pathname === "/api/audio/podcast-search" && request.method === "GET") {
+      const q = url.searchParams.get("q") || "";
+      try {
+        const results = await searchPublicPodcasts(q);
+        return jsonResponse({ ok: true, results }, 200, env, request);
+      } catch (err) {
+        return jsonResponse({ ok: false, error: err.message || "播客搜索失败" }, 400, env, request);
+      }
+    }
+
+    // 公开播客 RSS Feed 解析（仅允许公网 HTTP/HTTPS，返回最新 20 期音频直链）
+    if (url.pathname === "/api/audio/rss" && request.method === "GET") {
+      const feedUrl = url.searchParams.get("url") || "";
+      try {
+        const feed = await resolvePodcastRssFeed(feedUrl);
+        return jsonResponse({ ok: true, ...feed }, 200, env, request);
+      } catch (err) {
+        return jsonResponse({ ok: false, error: err.message || "RSS 解析失败" }, 400, env, request);
       }
     }
 

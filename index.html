@@ -230,7 +230,42 @@
     }
     .menu::-webkit-scrollbar { width: 4px; }
     .menu::-webkit-scrollbar-thumb { background: var(--ink-faint); border-radius: 3px; }
-    .bloom-slot { width: 70px; height: 70.28px; margin: 14px auto 8px; flex: 0 0 auto; }
+    .bloom-slot {
+      width: 70px;
+      height: 70.28px;
+      margin: 14px auto 8px;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .menu-spacer { flex: 1 1 auto; min-height: 12px; }
+    body.view-room .menu-spacer { flex: 0 0 22px; min-height: 16px; }
+    /* 图标按钮可见悬停提示 */
+    .has-tip { position: relative; }
+    .has-tip::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 7px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #2f241b;
+      color: #fffdf8;
+      font-size: 11.5px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      z-index: 40;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+    .has-tip:hover::after,
+    .has-tip:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
     .brand { margin: 2px 0 14px; text-align: center; }
     .brand .script {
@@ -1032,6 +1067,7 @@
 
     /* ============ 计划面板：Atelier Hour × Muse 时间轴与 DIY 贴纸画布 ============ */
     .content-inner.is-plan-wide { max-width: 1360px; }
+    .content-inner.is-room-wide { max-width: 1480px; }
 
     .bookmark-cats-wrap { transition: opacity 0.2s ease; }
     .bookmark-cats-wrap.is-dimmed { opacity: 0.68; }
@@ -1953,9 +1989,9 @@
     }
     .room-pediment-sub {
       font-family: var(--serif);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      color: var(--ink-meta);
+      font-size: 12.5px;
+      letter-spacing: 0.1em;
+      color: #5c4a38;
     }
     .room-stage-shell {
       position: relative;
@@ -1968,7 +2004,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 16px 64px 18px;
+      padding: 14px 64px 24px;
       box-shadow: 0 12px 32px rgba(62, 42, 26, 0.16);
       --room-bright: 0.82;
       --room-ui-op: 0.92;
@@ -2012,7 +2048,7 @@
         linear-gradient(180deg, rgba(18, 14, 12, 0.34) 0%, rgba(18, 14, 12, 0.08) 38%, rgba(18, 14, 12, 0.44) 100%);
     }
 
-    /* 复古天鹅绒帷幕拉开动效（呼应欧阳娜娜 Carnival 小舞台） */
+    /* 复古天鹅绒帷幕拉开/合拢可逆动效 */
     .room-curtain-left,
     .room-curtain-right {
       position: absolute;
@@ -2024,17 +2060,43 @@
       background:
         repeating-linear-gradient(90deg, #6d1c1d 0 18px, #852627 18px 34px, #581517 34px 48px);
       box-shadow: inset -10px 0 24px rgba(0, 0, 0, 0.38);
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .room-curtain-left { left: 0; transform: translateX(0); border-right: 2px solid #d5b47c; }
     .room-curtain-right { right: 0; transform: translateX(0); border-left: 2px solid #d5b47c; box-shadow: inset 10px 0 24px rgba(0, 0, 0, 0.38); }
     .room-stage-shell.curtains-open .room-curtain-left { transform: translateX(-94.5%); }
     .room-stage-shell.curtains-open .room-curtain-right { transform: translateX(94.5%); }
+    .room-curtain-plaque {
+      position: absolute;
+      inset: 0;
+      z-index: 23;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .room-stage-shell.curtains-closed .room-curtain-plaque {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .room-curtain-plaque-card {
+      padding: 18px 28px;
+      border-radius: 14px;
+      background: rgba(251, 247, 238, 0.96);
+      border: 1.5px solid #d5b47c;
+      box-shadow: 0 14px 36px rgba(18, 10, 8, 0.42);
+      text-align: center;
+      color: var(--ink-strong);
+    }
 
-    /* 顶部悬浮控台（复刻图 2 Atelier Hour 房间顶栏） */
+    /* 顶部悬浮控台（置于幕布之上，合拢时仍可点击拉开） */
     .room-topbar {
       position: relative;
-      z-index: 12;
+      z-index: 25;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -2051,14 +2113,23 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 11.5px;
-      color: var(--ink-meta);
+      font-size: 13px;
+      font-weight: 500;
+      color: #4a3a2a;
       white-space: nowrap;
     }
     .room-slider {
-      width: 68px;
+      width: 72px;
       accent-color: #6e4f32;
       cursor: pointer;
+    }
+    .room-scene-credit-inline {
+      font-size: 12.5px;
+      color: #5c4a38;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(138, 110, 74, 0.12);
+      white-space: nowrap;
     }
     .room-scene-popover {
       position: absolute;
@@ -2099,7 +2170,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin: 14px auto 12px;
+      margin: 10px auto 8px;
       max-width: 600px;
       width: 100%;
     }
@@ -2118,18 +2189,98 @@
     .room-mode-pill {
       border: 0;
       background: transparent;
-      color: rgba(253, 248, 236, 0.82);
-      font-size: 12px;
-      padding: 4px 11px;
+      color: rgba(255, 251, 242, 0.9);
+      font-size: 13px;
+      padding: 5px 12px;
       border-radius: 999px;
       cursor: pointer;
       transition: background 0.15s, color 0.15s;
     }
     .room-mode-pill:hover { color: #fffdf8; }
     .room-mode-pill.on {
-      background: rgba(252, 248, 238, 0.94);
+      background: rgba(252, 248, 238, 0.96);
       color: var(--ink-strong);
       font-weight: 600;
+    }
+    /* 自定义时长弹出面板 */
+    .room-custom-pomo-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .room-custom-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(308px, calc(100vw - 40px));
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(252, 248, 240, 0.98);
+      border: 1px solid rgba(138, 110, 74, 0.32);
+      box-shadow: 0 14px 36px rgba(18, 12, 8, 0.36);
+      z-index: 32;
+      color: var(--ink-strong);
+      text-align: left;
+    }
+    .room-custom-popover.hidden { display: none; }
+    .room-custom-stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .room-custom-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .room-custom-quick button {
+      border: 1px solid rgba(138, 110, 74, 0.25);
+      background: #f5efe0;
+      color: var(--ink-strong);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .room-custom-quick button:hover { background: #e8dcc4; }
+    /* 云同步危险次级按钮与禁用态 */
+    .btn-danger-soft {
+      background: #fdf2f2;
+      color: #9b2220;
+      border: 1px solid rgba(155, 34, 32, 0.36);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+    }
+    .btn-danger-soft:hover:not(:disabled) {
+      background: #f8dfdf;
+      border-color: #9b2220;
+    }
+    button:disabled,
+    .btn-ink:disabled,
+    .btn-soft:disabled,
+    .btn-danger-soft:disabled,
+    .room-ctrl-btn:disabled {
+      opacity: 0.45 !important;
+      cursor: not-allowed !important;
+      transform: none !important;
+    }
+    .sync-action-hints {
+      display: grid;
+      gap: 4px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(138, 110, 74, 0.08);
+      border: 1px dashed rgba(138, 110, 74, 0.24);
+      font-size: 12px;
+      color: #5c4a38;
+      line-height: 1.45;
     }
     .room-clock {
       font-family: "SF Pro Display", "Helvetica Neue", var(--serif);
@@ -2143,70 +2294,148 @@
       margin: 2px 0 8px;
     }
     .room-topic-input {
-      width: min(360px, 92%);
-      padding: 6px 14px;
+      width: min(390px, 94%);
+      padding: 8px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 248, 234, 0.28);
-      background: rgba(24, 18, 14, 0.34);
-      color: #fdfaf2;
-      font-size: 12.5px;
+      border: 1px solid rgba(255, 248, 234, 0.42);
+      background: rgba(20, 14, 10, 0.58);
+      color: #fffdf8;
+      font-size: 13.5px;
       text-align: center;
       outline: none;
-      backdrop-filter: blur(6px);
-      margin-bottom: 12px;
+      backdrop-filter: blur(8px);
+      margin-bottom: 14px;
       transition: background 0.16s, border-color 0.16s;
     }
-    .room-topic-input::placeholder { color: rgba(253, 248, 236, 0.68); }
-    .room-topic-input:focus { background: rgba(24, 18, 14, 0.52); border-color: rgba(255, 248, 234, 0.55); }
+    .room-topic-input::placeholder { color: rgba(255, 250, 240, 0.86); }
+    .room-topic-input:focus { background: rgba(20, 14, 10, 0.72); border-color: rgba(255, 248, 234, 0.72); }
     .room-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
     }
     .room-ctrl-btn {
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: 10px;
-      border: 1px solid rgba(138, 110, 74, 0.24);
-      background: rgba(252, 248, 238, var(--room-ui-op));
-      color: var(--ink-strong);
-      font-size: 13px;
-      font-weight: 600;
+      border: 1px solid rgba(255, 248, 234, 0.34);
+      background: rgba(24, 18, 14, 0.42);
+      color: #fdfaf2;
+      font-size: 13.5px;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 4px 14px rgba(18, 12, 8, 0.20);
-      transition: transform 0.14s, background 0.15s;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(18, 12, 8, 0.22);
+      transition: transform 0.14s, background 0.15s, border-color 0.15s, box-shadow 0.15s;
     }
-    .room-ctrl-btn:hover { transform: translateY(-1px); background: #fffdf8; }
+    .room-ctrl-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: rgba(24, 18, 14, 0.62);
+      border-color: rgba(255, 248, 234, 0.62);
+    }
+    .room-ctrl-btn.is-primary {
+      padding: 11px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      background: #7c2320;
+      border: 1.5px solid #e6c68c;
+      color: #fffdf7;
+      box-shadow: 0 8px 22px rgba(124, 35, 32, 0.46);
+    }
+    .room-ctrl-btn.is-primary:hover:not(:disabled) {
+      background: #922a27;
+      border-color: #f3d7a3;
+      box-shadow: 0 10px 26px rgba(124, 35, 32, 0.56);
+    }
     .room-ctrl-btn.is-ticket {
-      background: #8a2c29;
-      border-color: #8a2c29;
+      background: #2f241b;
+      border-color: rgba(230, 198, 140, 0.65);
       color: #fbf7ec;
     }
-    .room-ctrl-btn.is-ticket:hover { background: #742220; }
+    .room-ctrl-btn.is-ticket:hover:not(:disabled) { background: #443427; }
     .room-status-line {
-      margin-top: 10px;
-      font-size: 12.5px;
-      color: rgba(253, 248, 236, 0.92);
-      text-shadow: 0 2px 10px rgba(18, 12, 8, 0.65);
+      margin-top: 12px;
+      padding: 5px 15px;
+      border-radius: 999px;
+      background: rgba(18, 13, 10, 0.58);
+      border: 1px solid rgba(255, 248, 234, 0.18);
+      backdrop-filter: blur(6px);
+      font-size: 13px;
+      color: #fffdf8;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
     }
 
-    /* 舞台便签墙（沉浸专注模式下平滑收起） */
+    /* 舞台便签墙 */
     .room-notes-area {
       position: relative;
       z-index: 10;
-      max-width: 760px;
+      max-width: 780px;
       width: 100%;
-      margin: 8px auto 14px;
+      margin: 10px auto 14px;
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
-    .room-stage-shell.is-immersed .room-notes-area,
-    .room-stage-shell.is-immersed .room-mode-pills {
+    /* 真沉浸专注模式：全屏化舞台，隐藏侧栏/页头/便签/音频/页脚，仅留计时核心与右上角退出按钮 */
+    .room-immerse-exit-fab {
       display: none;
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      z-index: 55;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(24, 18, 14, 0.72);
+      border: 1px solid rgba(255, 248, 234, 0.36);
+      color: #fffdf7;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: background 0.15s, transform 0.15s;
     }
+    .room-immerse-exit-fab:hover { background: rgba(24, 18, 14, 0.88); transform: translateY(-1px); }
+    .room-immerse-exit-fab kbd {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    body.room-immersed-mode .room-immerse-exit-fab { display: inline-flex; }
+    body.room-immersed-mode .stage { padding: 0; }
+    body.room-immersed-mode .panel-wrap { filter: none; }
+    body.room-immersed-mode .panel { clip-path: none; -webkit-mask-image: none; mask-image: none; }
+    body.room-immersed-mode .bloom-cutout,
+    body.room-immersed-mode .menu,
+    body.room-immersed-mode .perf,
+    body.room-immersed-mode #app-footer,
+    body.room-immersed-mode .room-pediment,
+    body.room-immersed-mode .room-topbar,
+    body.room-immersed-mode .room-notes-area,
+    body.room-immersed-mode .room-bottom-row,
+    body.room-immersed-mode .room-mode-pills {
+      display: none !important;
+    }
+    body.room-immersed-mode .content { padding: 0; overflow: hidden; }
+    body.room-immersed-mode #content-inner { max-width: none !important; height: 100%; }
+    body.room-immersed-mode #room-section,
+    body.room-immersed-mode .room-theater-wrap { height: 100%; }
+    body.room-immersed-mode .room-stage-shell {
+      min-height: 100vh;
+      height: 100%;
+      border: 0;
+      border-radius: 0;
+      justify-content: center;
+      padding: 24px 32px;
+    }
+    body.room-immersed-mode .room-center { margin: 0 auto; }
     .room-note-form {
       display: flex;
       align-items: center;
@@ -2234,16 +2463,27 @@
     }
     .room-note-card {
       position: relative;
-      min-width: 148px;
-      max-width: 215px;
-      padding: 14px 12px 10px;
+      min-width: 158px;
+      max-width: 235px;
+      padding: 15px 13px 11px;
       border-radius: 8px;
       background: rgba(253, 249, 239, var(--room-ui-op));
       color: var(--ink-strong);
-      font-size: 12.5px;
-      line-height: 1.45;
+      font-size: 13px;
+      line-height: 1.48;
       box-shadow: 0 6px 16px rgba(18, 12, 8, 0.22);
       word-break: break-word;
+    }
+    .room-note-demo-tag {
+      display: inline-block;
+      margin-bottom: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(138, 110, 74, 0.15);
+      color: #6b533b;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
     }
     .room-note-pin {
       position: absolute;
@@ -2275,22 +2515,25 @@
     }
     .room-note-del:hover { background: var(--ink-strong); color: #fbf8f0; }
 
-    /* 底部音频角（环境白噪音 + 小宇宙播客 + 网易云音乐） */
+    /* 底部音频角（与便签墙左边界严格对齐，减少遮挡） */
     .room-bottom-row {
       position: relative;
       z-index: 11;
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 12px;
     }
     .room-audio-dock {
-      width: min(520px, 100%);
+      width: min(540px, 100%);
       padding: 12px 14px;
       border-radius: 14px;
       background: rgba(252, 248, 238, var(--room-ui-op));
-      border: 1px solid rgba(138, 110, 74, 0.22);
+      border: 1px solid rgba(138, 110, 74, 0.24);
       box-shadow: 0 8px 24px rgba(18, 12, 8, 0.22);
       backdrop-filter: blur(10px);
       color: var(--ink-strong);
@@ -2307,10 +2550,10 @@
       border: 0;
       background: transparent;
       border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 12px;
+      padding: 5px 12px;
+      font-size: 13px;
       font-weight: 500;
-      color: #7c6b56;
+      color: #5c4a38;
       cursor: pointer;
       transition: all 0.15s;
     }
@@ -2321,21 +2564,45 @@
       box-shadow: 0 1px 4px rgba(61, 48, 34, 0.08);
     }
     .room-amb-btn {
-      padding: 5px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(138, 110, 74, 0.22);
+      padding: 6px 13px;
+      border-radius: 9px;
+      border: 1px solid rgba(138, 110, 74, 0.28);
       background: #fdfbf6;
-      color: var(--ink);
-      font-size: 12px;
+      color: var(--ink-strong);
+      font-size: 13px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: all 0.15s;
     }
+    .room-amb-btn:hover { border-color: var(--ink-strong); background: #f6eedc; }
     .room-amb-btn.on {
-      background: var(--ink-strong);
-      border-color: var(--ink-strong);
-      color: #fbf8f0;
+      background: #7c2320;
+      border-color: #7c2320;
+      color: #fffdf7;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(124, 35, 32, 0.28);
+    }
+    .room-amb-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #f5d292;
+      display: none;
+      animation: ambPulse 1.3s ease-in-out infinite;
+    }
+    .room-amb-btn.on .room-amb-dot { display: inline-block; }
+    @keyframes ambPulse {
+      0%, 100% { transform: scale(0.85); opacity: 0.7; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+    .room-saved-chip.on {
+      background: #7c2320;
+      color: #fffdf7;
       font-weight: 600;
     }
+    .room-saved-chip.on:hover { background: #6b1d1b; }
     .room-pod-player {
       margin-top: 8px;
       padding: 10px;
@@ -2343,6 +2610,35 @@
       background: #f5efe0;
       border: 1px solid rgba(138, 110, 74, 0.16);
     }
+    .room-pod-browse {
+      margin-top: 6px;
+      padding: 8px;
+      border-radius: 10px;
+      background: #f8f2e4;
+      border: 1px solid rgba(138, 110, 74, 0.2);
+      max-height: 172px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .room-pod-browse.hidden { display: none; }
+    .room-pod-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: #fffdf8;
+      color: var(--ink-strong);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .room-pod-row:hover { border-color: rgba(124, 35, 32, 0.45); background: #fdf7ea; }
+    .room-pod-row img { width: 32px; height: 32px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
     .room-saved-chips {
       display: flex;
       flex-wrap: wrap;
@@ -2353,12 +2649,12 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      max-width: 210px;
-      padding: 3px 8px;
+      max-width: 230px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: #ede3cf;
       color: var(--ink-strong);
-      font-size: 11.5px;
+      font-size: 12.5px;
       cursor: pointer;
       border: 0;
     }
@@ -2495,10 +2791,99 @@
       margin-top: 2px;
     }
     @media (max-width: 880px) {
-      .room-stage-shell { min-height: 540px; padding: 12px 18px 14px; }
+      .room-stage-shell { min-height: 520px; padding: 14px 16px 16px; gap: 10px; }
       .room-stage-shell.curtains-open .room-curtain-left { transform: translateX(-97.5%); }
       .room-stage-shell.curtains-open .room-curtain-right { transform: translateX(97.5%); }
-      .room-pediment { padding: 8px 12px; }
+      .room-pediment { padding: 10px 14px; }
+      .room-pediment-title { font-size: 22px; }
+      .room-scene-credit-inline { display: none; }
+      .room-audio-dock { width: 100%; }
+    }
+    @media (max-width: 768px) {
+      html, body { overflow-x: hidden; }
+      .panel-wrap { filter: none; }
+      .panel {
+        clip-path: none;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(72, 54, 34, 0.1);
+        padding-bottom: 70px;
+      }
+      .menu {
+        padding: 10px 14px;
+      }
+      .menu > .nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 48;
+        background: rgba(248, 243, 233, 0.96);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(138, 110, 74, 0.24);
+        box-shadow: 0 -4px 16px rgba(48, 34, 20, 0.1);
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 4px;
+      }
+      .menu > .nav .nav-btn {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 48px;
+        gap: 2px;
+        padding: 5px 4px;
+        font-size: 11px;
+        line-height: 1.15;
+        text-align: center;
+        position: relative;
+        white-space: nowrap;
+      }
+      .menu > .nav .nav-btn .cnt {
+        position: absolute;
+        top: 2px;
+        right: 6px;
+        margin: 0;
+        font-size: 10px;
+        min-width: auto;
+      }
+      .room-stage-shell {
+        min-height: auto;
+        padding: 12px 12px 16px;
+      }
+      .room-stage-shell::before,
+      .room-stage-shell::after { display: none; }
+      .room-topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 10px;
+      }
+      .room-topbar > div {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .room-slider-group { font-size: 12px; }
+      .room-slider { width: 58px; }
+      .room-mode-pills {
+        width: 100%;
+        border-radius: 14px;
+        padding: 5px;
+        gap: 4px;
+      }
+      .room-mode-pill {
+        font-size: 12px;
+        padding: 5px 9px;
+      }
+      .room-clock { font-size: 56px; }
+      .room-controls { gap: 8px; }
+      .room-ctrl-btn.is-primary { padding: 10px 22px; font-size: 14px; }
+      .room-note-cards { flex-direction: column; }
+      .room-note-card { max-width: none; width: 100%; transform: none !important; }
+      .room-bottom-row { margin-top: 4px; }
+      .room-audio-dock { width: 100%; padding: 11px 12px; }
+      body.room-immersed-mode .panel { padding-bottom: 0; }
     }
   </style>
 </head>
@@ -2507,11 +2892,17 @@
   <div class="bg" aria-hidden="true"></div>
 
   <div class="stage">
-    <!-- 左上角四瓣花镂空描边 -->
+    <!-- 左上角四瓣花镂空描边 + 烘焙徽章图标 -->
     <div class="bloom-cutout" aria-hidden="true">
       <svg viewBox="0 0 70 70.28" class="w-full h-full">
         <path d="M70.00 49.42 C70.00 61.06 60.77 70.03 49.14 70.03 C43.79 70.03 38.71 68.04 35.00 64.41 C31.29 68.04 26.21 70.03 20.60 70.03 C9.23 70.03 0.00 61.06 0.00 49.42 C0.00 44.00 2.29 38.87 6.00 35.14 C2.29 31.42 0.00 26.28 0.00 20.60 C0.00 9.23 9.23 0.00 20.60 0.00 C26.21 0.00 31.29 2.24 35.00 5.87 C38.71 2.24 43.79 0.00 49.14 0.00 C60.77 0.00 70.00 9.23 70.00 20.60 C70.00 26.28 67.71 31.42 64.00 35.14 C67.71 38.87 70.00 44.00 70.00 49.42 Z"
-              fill="none" stroke="rgba(120,92,58,0.22)" stroke-width="1.2" />
+              fill="rgba(248,242,229,0.55)" stroke="rgba(120,92,58,0.28)" stroke-width="1.2" />
+        <g transform="translate(17, 17) scale(0.75)" fill="none" stroke="rgba(110,76,46,0.78)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 31c0-9 5.5-16 12-16s12 7 12 16"/>
+          <path d="M9 31h30a3 3 0 0 1 0 6H9a3 3 0 0 1 0-6z" fill="rgba(213,180,124,0.32)"/>
+          <path d="M19 19l-2 7M24 17v9M29 19l2 7"/>
+          <path d="M18 11c0-2 1.2-3 1.2-5M24 10c0-2 1.2-3 1.2-5M30 11c0-2 1.2-3 1.2-5" stroke-opacity="0.6"/>
+        </g>
       </svg>
     </div>
 
@@ -2536,6 +2927,7 @@
             <button class="nav-btn" id="nav-shelf" onclick="switchView('shelf')">
               <svg class="w-4 h-4 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
               <span>烘焙图鉴画册</span>
+              <span class="cnt" id="cnt-shelf">28</span>
             </button>
             <button class="nav-btn" id="nav-plan" onclick="switchView('plan')">
               <svg class="w-4 h-4 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
@@ -2545,7 +2937,7 @@
             <button class="nav-btn" id="nav-room" onclick="switchView('room')">
               <svg class="w-4 h-4 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
               <span>房间</span>
-              <span class="cnt" id="cnt-room-min">0m</span>
+              <span class="cnt" id="cnt-room-min">0</span>
             </button>
           </nav>
 
@@ -2555,7 +2947,7 @@
             <div id="category-nav" class="nav"></div>
           </div>
 
-          <div class="flex-1 min-h-[12px]"></div>
+          <div class="menu-spacer"></div>
 
           <!-- 底部云端同步、换纸与备份 -->
           <div class="space-y-1.5 pt-2">
@@ -2590,10 +2982,10 @@
                 <span id="sound-icon-slot"></span>
                 <span id="sound-label">叮一声：开</span>
               </button>
-              <button type="button" class="btn-soft px-2.5 flex items-center justify-center" onclick="exportData()" title="导出 JSON 备份" aria-label="导出 JSON 备份">
+              <button type="button" class="btn-soft px-2.5 flex items-center justify-center has-tip" data-tip="导出 JSON 备份" onclick="exportData()" title="导出 JSON 备份" aria-label="导出 JSON 备份">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               </button>
-              <button type="button" class="btn-soft px-2.5 flex items-center justify-center" onclick="document.getElementById('import-file-input').click()" title="导入 JSON 备份" aria-label="导入 JSON 备份">
+              <button type="button" class="btn-soft px-2.5 flex items-center justify-center has-tip" data-tip="导入 JSON 备份" onclick="document.getElementById('import-file-input').click()" title="导入 JSON 备份" aria-label="导入 JSON 备份">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               </button>
               <input id="import-file-input" type="file" accept="application/json" class="hidden" onchange="importData(event)" aria-label="选择要导入的 JSON 备份文件" />
@@ -2928,13 +3320,13 @@
                 <!-- 微缩剧场山花顶栏 -->
                 <header class="room-pediment">
                   <div class="room-pediment-brand">
-                    <div class="room-pediment-emblem" aria-hidden="true">Na</div>
+                    <div id="room-pediment-icon" class="room-pediment-emblem" aria-hidden="true"></div>
                     <div class="min-w-0">
                       <div class="flex flex-wrap items-baseline gap-2">
-                        <span class="room-pediment-title">Carnival Stage</span>
-                        <span id="room-pediment-scene-name" class="text-xs font-semibold" style="color:#6e2220">· 游园会小舞台</span>
+                        <span id="room-pediment-title" class="room-pediment-title">Carnival Stage</span>
+                        <span id="room-pediment-scene-name" class="text-[13px] font-semibold" style="color:#6e2220">· 游园会小舞台</span>
                       </div>
-                      <div class="room-pediment-sub">QUIET POMODORO · 沉静专注微缩剧场</div>
+                      <div id="room-pediment-sub" class="room-pediment-sub">QUIET POMODORO · 沉静专注微缩剧场</div>
                     </div>
                   </div>
                   <div class="flex flex-wrap items-center gap-2">
@@ -2953,15 +3345,23 @@
                   <div class="room-scene-vignette" aria-hidden="true"></div>
                   <div class="room-curtain-left" aria-hidden="true"></div>
                   <div class="room-curtain-right" aria-hidden="true"></div>
+                  <div class="room-curtain-plaque" id="room-curtain-plaque" aria-hidden="true">
+                    <div class="room-curtain-plaque-card space-y-2">
+                      <div class="text-xs tracking-[0.16em] text-meta" style="font-family:var(--serif)">INTERMISSION · 幕间小憩</div>
+                      <div class="text-sm font-semibold">舞台帷幕已合拢</div>
+                      <button type="button" class="btn-ink text-xs py-1.5 px-4" onclick="toggleRoomCurtains()">拉开帷幕</button>
+                    </div>
+                  </div>
 
                   <!-- 顶部悬浮控台 -->
                   <div class="room-topbar">
-                    <div class="relative flex items-center gap-2">
+                    <div class="relative flex flex-wrap items-center gap-2">
                       <button type="button" id="room-scene-btn" class="btn-soft text-xs py-1.5 px-3 flex items-center gap-1.5" onclick="toggleScenePopover(event)" aria-expanded="false">
                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
                         <span>切换场景</span>
                       </button>
-                      <button type="button" class="btn-soft text-xs py-1.5 px-2.5" onclick="replayCurtains()" title="重新拉开帷幕" aria-label="重新拉开帷幕">拉幕</button>
+                      <button type="button" id="room-curtain-btn" class="btn-soft text-xs py-1.5 px-2.5" onclick="toggleRoomCurtains()" aria-pressed="false" title="合拢或拉开舞台帷幕">拉幕</button>
+                      <span id="room-scene-credit" class="room-scene-credit-inline">游园会水彩微缩舞台</span>
                       <div id="room-scene-popover" class="room-scene-popover hidden" role="menu" aria-label="选择舞台场景"></div>
                     </div>
 
@@ -2983,13 +3383,42 @@
 
                   <!-- 中央沉静番茄钟 -->
                   <div class="room-center">
-                    <div class="room-mode-pills" role="tablist" aria-label="番茄钟模式">
-                      <button type="button" class="room-mode-pill on" data-mode="25" onclick="selectPomoPreset('25')">25m 番茄</button>
-                      <button type="button" class="room-mode-pill" data-mode="45" onclick="selectPomoPreset('45')">45m 深度</button>
-                      <button type="button" class="room-mode-pill" data-mode="60" onclick="selectPomoPreset('60')">60m 沉浸</button>
-                      <button type="button" class="room-mode-pill" data-mode="5" onclick="selectPomoPreset('5')">5m 小憩</button>
-                      <button type="button" class="room-mode-pill" data-mode="countup" onclick="selectPomoPreset('countup')">正计时</button>
-                      <button type="button" class="room-mode-pill" data-mode="custom" onclick="promptCustomPomo()">自定义</button>
+                    <div class="room-custom-pomo-wrap">
+                      <div class="room-mode-pills" role="tablist" aria-label="番茄钟模式">
+                        <button type="button" class="room-mode-pill on" data-mode="25" onclick="selectPomoPreset('25')">25m 番茄</button>
+                        <button type="button" class="room-mode-pill" data-mode="45" onclick="selectPomoPreset('45')">45m 深度</button>
+                        <button type="button" class="room-mode-pill" data-mode="60" onclick="selectPomoPreset('60')">60m 沉浸</button>
+                        <button type="button" class="room-mode-pill" data-mode="5" onclick="selectPomoPreset('5')">5m 小憩</button>
+                        <button type="button" class="room-mode-pill" data-mode="countup" onclick="selectPomoPreset('countup')">正计时</button>
+                        <button type="button" id="room-custom-pill" class="room-mode-pill" data-mode="custom" onclick="toggleCustomPomoPopover(event)" aria-expanded="false">自定义</button>
+                      </div>
+                      <form id="room-custom-popover" class="room-custom-popover hidden" onsubmit="applyCustomPomo(event)">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-xs font-semibold">自定义专注时长（1–180 分钟）</span>
+                          <button type="button" class="text-xs text-meta bg-transparent border-0 cursor-pointer" onclick="closeCustomPomoPopover()">关闭</button>
+                        </div>
+                        <div class="room-custom-stepper">
+                          <button type="button" class="btn-soft px-2 py-1 text-xs" onclick="stepCustomPomo(-5)">-5</button>
+                          <button type="button" class="btn-soft px-2 py-1 text-xs" onclick="stepCustomPomo(-1)">-1</button>
+                          <div class="flex-1 flex items-center gap-1 rounded-lg px-2 py-1" style="background:#fffdf8;border:1px solid var(--frame-border)">
+                            <input id="room-custom-mins-input" type="number" min="1" max="180" value="30" class="w-full bg-transparent border-0 outline-none text-center text-sm font-semibold" style="color:var(--ink-strong)" aria-label="自定义分钟数" />
+                            <span class="text-xs text-meta shrink-0">分钟</span>
+                          </div>
+                          <button type="button" class="btn-soft px-2 py-1 text-xs" onclick="stepCustomPomo(1)">+1</button>
+                          <button type="button" class="btn-soft px-2 py-1 text-xs" onclick="stepCustomPomo(5)">+5</button>
+                        </div>
+                        <div class="room-custom-quick">
+                          <button type="button" onclick="setCustomPomoQuick(15)">15m</button>
+                          <button type="button" onclick="setCustomPomoQuick(30)">30m</button>
+                          <button type="button" onclick="setCustomPomoQuick(50)">50m</button>
+                          <button type="button" onclick="setCustomPomoQuick(90)">90m</button>
+                          <button type="button" onclick="setCustomPomoQuick(120)">120m</button>
+                        </div>
+                        <div class="flex items-center justify-end gap-2 mt-3">
+                          <button type="button" class="btn-soft py-1 px-3 text-xs" onclick="closeCustomPomoPopover()">取消</button>
+                          <button type="submit" class="btn-ink py-1 px-3.5 text-xs">确认时长</button>
+                        </div>
+                      </form>
                     </div>
 
                     <div id="room-clock-display" class="room-clock">25:00</div>
@@ -2997,15 +3426,15 @@
                     <input id="room-topic-input" type="text" class="room-topic-input" placeholder="写下本场专注主题，完成后印在票根上…" maxlength="48" autocomplete="off" />
 
                     <div class="room-controls">
-                      <button type="button" id="pomo-start-btn" class="room-ctrl-btn" onclick="startPomodoro()">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                      <button type="button" id="pomo-start-btn" class="room-ctrl-btn is-primary" onclick="startPomodoro()">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                         <span id="pomo-start-label">开始</span>
                       </button>
-                      <button type="button" id="pomo-pause-btn" class="room-ctrl-btn" onclick="pausePomodoro()">
+                      <button type="button" id="pomo-pause-btn" class="room-ctrl-btn" onclick="pausePomodoro()" disabled>
                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
                         <span>暂停</span>
                       </button>
-                      <button type="button" class="room-ctrl-btn" onclick="resetPomodoro()">
+                      <button type="button" id="pomo-reset-btn" class="room-ctrl-btn" onclick="resetPomodoro()">
                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
                         <span>重置</span>
                       </button>
@@ -3021,8 +3450,8 @@
                   <!-- 舞台便签墙 -->
                   <div class="room-notes-area">
                     <form class="room-note-form" onsubmit="addRoomNote(event)">
-                      <input id="room-note-input" type="text" placeholder="便签墙 · 写一句小提醒贴在舞台上…" maxlength="90" autocomplete="off" />
-                      <button type="submit" class="btn-soft text-xs py-1 px-3 shrink-0">+ 贴上</button>
+                      <input id="room-note-input" type="text" placeholder="便签墙 · 写一句小提醒贴在舞台上…" maxlength="90" autocomplete="off" oninput="updateRoomNoteSubmitState()" />
+                      <button type="submit" id="room-note-submit" class="btn-ink text-xs py-1 px-3 shrink-0" disabled>+ 贴上</button>
                     </form>
                     <div id="room-note-cards" class="room-note-cards"></div>
                   </div>
@@ -3041,25 +3470,26 @@
 
                       <!-- Tab 1: 纯 Web Audio 沉静环境音 -->
                       <div id="ra-panel-ambient" class="space-y-2.5">
-                        <div class="flex flex-wrap items-center gap-1.5">
-                          <button type="button" class="room-amb-btn" data-amb="rain" onclick="toggleAmbient('rain')">雨声</button>
-                          <button type="button" class="room-amb-btn" data-amb="cafe" onclick="toggleAmbient('cafe')">咖啡馆</button>
-                          <button type="button" class="room-amb-btn" data-amb="fire" onclick="toggleAmbient('fire')">炉火</button>
-                          <button type="button" class="room-amb-btn" data-amb="chime" onclick="toggleAmbient('chime')">农场风铃</button>
+                        <div class="flex flex-wrap items-center gap-2">
+                          <button type="button" class="room-amb-btn" data-amb="rain" aria-pressed="false" onclick="toggleAmbient('rain')"><span class="room-amb-dot" aria-hidden="true"></span><span>雨声</span></button>
+                          <button type="button" class="room-amb-btn" data-amb="cafe" aria-pressed="false" onclick="toggleAmbient('cafe')"><span class="room-amb-dot" aria-hidden="true"></span><span>咖啡馆</span></button>
+                          <button type="button" class="room-amb-btn" data-amb="fire" aria-pressed="false" onclick="toggleAmbient('fire')"><span class="room-amb-dot" aria-hidden="true"></span><span>炉火</span></button>
+                          <button type="button" class="room-amb-btn" data-amb="chime" aria-pressed="false" onclick="toggleAmbient('chime')"><span class="room-amb-dot" aria-hidden="true"></span><span>农场风铃</span></button>
                         </div>
-                        <div class="flex items-center gap-2.5 text-xs text-meta">
-                          <span id="room-amb-status" class="truncate flex-1">可与播客或网易云叠加轻柔环境音</span>
-                          <span class="shrink-0">音量</span>
+                        <div class="flex items-center gap-2.5 text-[13px]" style="color:#524130">
+                          <span id="room-amb-status" class="truncate flex-1">点击上方音效开启环境白噪音，可与播客/音乐叠加</span>
+                          <span class="shrink-0 font-medium">音量</span>
                           <input id="room-amb-vol" type="range" class="room-slider" min="0" max="100" value="38" oninput="setAmbientVolume(this.value)" aria-label="环境音量" />
                         </div>
                       </div>
 
-                      <!-- Tab 2: 小宇宙播客原生播放器 -->
+                      <!-- Tab 2: 播客搜索 / 小宇宙单集 / RSS 原生播放器 -->
                       <div id="ra-panel-xiaoyuzhou" class="hidden space-y-2">
                         <form class="flex items-center gap-1.5" onsubmit="loadXiaoyuzhouEpisode(event)">
-                          <input id="xyz-url-input" type="url" class="atelier-input py-1.5 text-xs flex-1" placeholder="粘贴小宇宙单集链接（xiaoyuzhoufm.com/episode/...）" autocomplete="off" />
-                          <button type="submit" id="xyz-load-btn" class="btn-ink py-1.5 px-3 text-xs shrink-0">解析播放</button>
+                          <input id="xyz-url-input" type="text" class="atelier-input py-1.5 text-[13px] flex-1" placeholder="搜播客名（如 故事FM），或粘贴小宇宙 / RSS / 音频链接" autocomplete="off" oninput="updateRoomAudioSubmitStates()" />
+                          <button type="submit" id="xyz-load-btn" class="btn-ink py-1.5 px-3 text-[13px] shrink-0" disabled>搜索/播放</button>
                         </form>
+                        <div id="xyz-browse-box" class="room-pod-browse hidden"></div>
                         <div id="xyz-player-box" class="room-pod-player hidden space-y-2">
                           <div class="flex items-center gap-2.5">
                             <img id="xyz-cover" class="w-11 h-11 rounded-lg object-cover shrink-0 hidden" alt="播客封面" />
@@ -3085,13 +3515,17 @@
                       <!-- Tab 3: 网易云音乐外链迷你播放器 -->
                       <div id="ra-panel-netease" class="hidden space-y-2">
                         <form class="flex items-center gap-1.5" onsubmit="loadNeteaseInput(event)">
-                          <input id="ne-url-input" type="text" class="atelier-input py-1.5 text-xs flex-1" placeholder="粘贴网易云歌单/单曲/专辑链接或分享文案…" autocomplete="off" />
-                          <button type="submit" class="btn-ink py-1.5 px-3 text-xs shrink-0">加载播放</button>
+                          <input id="ne-url-input" type="text" class="atelier-input py-1.5 text-[13px] flex-1" placeholder="粘贴网易云歌单/单曲/专辑链接或分享文案…" autocomplete="off" oninput="updateRoomAudioSubmitStates()" />
+                          <button type="submit" id="ne-load-btn" class="btn-ink py-1.5 px-3 text-[13px] shrink-0" disabled>加载播放</button>
                         </form>
+                        <div class="flex items-center justify-between gap-2 text-[12.5px]" style="color:#524130">
+                          <span id="ne-current-label" class="truncate font-medium">当前歌单：华语私人雷达 · 每日推荐</span>
+                          <span class="shrink-0 opacity-80">外链播放</span>
+                        </div>
                         <div id="ne-iframe-wrap" class="rounded-lg overflow-hidden bg-white/80 border border-black/5"></div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-meta">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-[12.5px]" style="color:#5c4a38">
                           <span>VIP 曲目受官方外链试听限制</span>
-                          <div class="flex items-center gap-2">
+                          <div class="flex items-center gap-3">
                             <button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="saveCurrentNetease()">收藏当前</button>
                             <a id="ne-open-link" href="https://music.163.com/" target="_blank" rel="noopener noreferrer" class="underline text-inherit">去网易云打开</a>
                           </div>
@@ -3099,11 +3533,13 @@
                         <div id="ne-saved-list" class="room-saved-chips"></div>
                       </div>
                     </div>
-
-                    <div id="room-scene-credit" class="room-scene-credit">插画 · LinkBun 水彩舞台</div>
                   </div>
                 </div>
               </div>
+              <button type="button" id="room-immerse-exit-fab" class="room-immerse-exit-fab" onclick="toggleRoomImmersed(false)" title="退出沉浸专注模式 (Esc)">
+                <span>退出沉浸</span>
+                <kbd>Esc</kbd>
+              </button>
             </section>
 
             <footer id="app-footer" class="pt-2 pb-1 text-center text-xs text-decor tracking-widest" style="font-family:var(--serif)">
@@ -3137,34 +3573,64 @@
 
       <div class="space-y-3">
         <div>
-          <label class="block text-xs opacity-75 mb-1">Worker 接口地址</label>
-          <input id="sync-endpoint" type="url" class="atelier-input" placeholder="例如：https://linkbun-sync.你的子域.workers.dev" autocomplete="off" />
+          <label for="sync-endpoint" class="block text-xs font-medium mb-1" style="color:var(--ink)">Worker 接口地址</label>
+          <input id="sync-endpoint" type="url" class="atelier-input" placeholder="例如：https://linkbun-sync.你的子域.workers.dev" autocomplete="off" oninput="updateSyncModalControls()" />
         </div>
 
         <div>
-          <label class="block text-xs opacity-75 mb-1">同步口令 <span class="opacity-60">（Worker 环境变量 SYNC_SECRET）</span></label>
+          <label for="sync-secret" class="block text-xs font-medium mb-1" style="color:var(--ink)">同步口令 <span class="text-meta font-normal">（Worker 环境变量 SYNC_SECRET）</span></label>
           <div class="flex gap-1.5">
-            <input id="sync-secret" type="password" class="atelier-input flex-1" placeholder="输入你在 Cloudflare 设置的访问口令" autocomplete="off" />
+            <input id="sync-secret" type="password" class="atelier-input flex-1" placeholder="输入你在 Cloudflare 设置的访问口令" autocomplete="off" oninput="updateSyncModalControls()" />
             <button type="button" onclick="toggleSecretVisibility()" id="sync-eye-btn" class="btn-soft px-2.5 shrink-0 text-xs">显示</button>
           </div>
-          <p class="text-[11px] opacity-60 mt-1">口令仅保存在当前浏览器 localStorage，不会被导出到 JSON 或写入代码仓库。</p>
+          <p class="text-xs text-meta mt-1">口令仅保存在当前浏览器 localStorage，不会被导出到 JSON 或写入代码仓库。</p>
         </div>
 
-        <label class="flex items-center gap-2 text-xs cursor-pointer select-none pt-0.5">
-          <input id="sync-auto" type="checkbox" class="brown-checkbox" checked />
-          <span>开启自动同步（打开页面自动拉取，每次修改后 1.5 秒自动推送）</span>
+        <label id="sync-auto-label" class="flex items-start gap-2 text-xs cursor-pointer select-none pt-0.5">
+          <input id="sync-auto" type="checkbox" class="brown-checkbox mt-0.5" checked />
+          <span>
+            <span>开启自动同步（打开页面自动拉取，修改后 1.5 秒自动推送）</span>
+            <span id="sync-auto-note" class="block text-[11.5px] text-meta mt-0.5">填写并保存同步口令后生效</span>
+          </span>
         </label>
+      </div>
+
+      <div id="sync-lock-hint" class="text-xs px-3 py-2 rounded-lg" style="background:rgba(138,110,74,0.1);color:#5c4a38">
+        请先填写 Worker 接口地址与同步口令，再执行拉取或推送操作。
+      </div>
+
+      <div class="sync-action-hints">
+        <div><strong>保存并智能同步</strong>：对比本地与云端更新时间，自动保留较新版本并对齐。</div>
+        <div><strong>立即拉取云端</strong>：以云端 KV 数据覆盖当前浏览器本地数据。</div>
+        <div><strong>强制推送本地</strong>：<span style="color:#9b2220">以当前浏览器本地数据覆盖云端 KV</span>（需二次确认）。</div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2 pt-1">
         <button type="button" onclick="connectAndSync()" id="sync-connect-btn" class="btn-ink flex-1 text-xs">保存并智能同步</button>
         <button type="button" onclick="manualCloudPull()" id="sync-pull-btn" class="btn-soft text-xs">立即拉取云端</button>
-        <button type="button" onclick="manualCloudPush()" id="sync-push-btn" class="btn-soft text-xs">强制推送本地</button>
+        <button type="button" onclick="requestForceCloudPush()" id="sync-push-btn" class="btn-danger-soft text-xs">强制推送本地</button>
       </div>
 
-      <div class="flex items-center justify-between pt-2 text-[11px] opacity-65" style="border-top:1px dashed var(--ink-faint)">
+      <div class="flex items-center justify-between pt-2 text-xs text-meta" style="border-top:1px dashed var(--ink-faint)">
         <span>Mac 与 Win 填相同地址与口令即可实时同步</span>
-        <button type="button" onclick="disconnectCloud()" class="underline cursor-pointer bg-transparent border-0 text-inherit">断开并清除口令</button>
+        <button type="button" id="sync-disconnect-btn" onclick="disconnectCloud()" class="underline cursor-pointer bg-transparent border-0 text-inherit disabled:no-underline">断开并清除口令</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 强制推送本地覆盖云端二次确认弹窗 -->
+  <div id="sync-force-confirm-backdrop" class="sync-backdrop hidden" style="z-index:68" onclick="if (event.target === this) closeForcePushConfirm()">
+    <div class="sync-modal space-y-4" style="max-width:400px" role="alertdialog" aria-modal="true" aria-labelledby="sync-force-title">
+      <div>
+        <div class="text-xs tracking-[0.14em]" style="font-family:var(--serif);color:#9b2220">CONFIRM OVERWRITE · 覆盖确认</div>
+        <h3 id="sync-force-title" class="text-base font-semibold mt-1" style="color:var(--ink-strong)">确认以本地数据强制覆盖云端？</h3>
+      </div>
+      <p class="text-xs leading-relaxed" style="color:var(--ink)">
+        此操作会将<strong>当前浏览器本地</strong>的书签与配置强制推送到 Cloudflare KV，直接覆盖云端已有版本且无法撤销。若只是想合并两端改动，请取消并改用「保存并智能同步」。
+      </p>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" class="btn-soft text-xs px-3 py-1.5" onclick="closeForcePushConfirm()">取消</button>
+        <button type="button" class="btn-danger-soft text-xs px-3.5 py-1.5" onclick="confirmForceCloudPush()">确认覆盖云端</button>
       </div>
     </div>
   </div>
@@ -3279,6 +3745,13 @@
         <div class="text-xs text-meta leading-relaxed">
           双向同步已就绪：可拉取滴答待办、新建任务、勾选完成，并将拖入时间轴的起止时间自动回写到滴答清单。
         </div>
+        <label class="flex items-start gap-2 text-xs cursor-pointer select-none rounded-lg px-3 py-2" style="background:var(--chip);border:1px solid var(--frame-border)">
+          <input id="dida-auto-poll" type="checkbox" class="brown-checkbox mt-0.5" checked onchange="toggleDidaAutoPoll(this.checked)" />
+          <span>
+            <span class="font-medium" style="color:var(--ink-strong)">开启自动轮询同步（每 1 分钟）</span>
+            <span class="block text-[11.5px] text-meta mt-0.5">后台静默检查滴答变更并自动更新待办池与时间轴；切回页面时自动补拉</span>
+          </span>
+        </label>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" onclick="syncDidaTasks(false)" class="btn-ink flex-1 text-xs">立即同步任务</button>
           <button type="button" onclick="showDidaRelinkInput()" class="btn-soft text-xs">更换口令</button>
@@ -3369,11 +3842,17 @@
       <button type="button" onclick="closeTicketBook()" class="btn-soft px-2.5 py-1 text-xs" aria-label="关闭票根簿">关闭</button>
     </div>
 
-    <!-- 手动补记一张专注票根（可选） -->
-    <form class="flex items-center gap-1.5" onsubmit="manualLogTicket(event)">
-      <input id="ticket-manual-topic" type="text" class="atelier-input py-1.5 text-xs flex-1" placeholder="补记一场线下学习（如：阅读 30 分钟）…" maxlength="48" />
-      <input id="ticket-manual-mins" type="number" min="1" max="300" value="25" class="atelier-input py-1.5 text-xs w-16 text-center" title="时长（分钟）" aria-label="学习分钟数" />
-      <button type="submit" class="btn-soft py-1.5 px-2.5 text-xs shrink-0">出票</button>
+    <!-- 手动补记一张专注票根 -->
+    <form class="space-y-1.5" onsubmit="manualLogTicket(event)">
+      <div class="flex items-center gap-1.5">
+        <input id="ticket-manual-topic" type="text" class="atelier-input py-1.5 text-[13px] flex-1 min-w-0" placeholder="输入学习主题（如：阅读）" maxlength="48" oninput="updateManualTicketSubmitState()" />
+        <div class="flex items-center gap-1 rounded-lg px-2 py-1 shrink-0" style="background:var(--input-bg);border:1px solid var(--frame-border)">
+          <input id="ticket-manual-mins" type="number" min="1" max="300" value="25" class="w-11 bg-transparent border-0 outline-none text-[13px] text-center font-medium" style="color:var(--ink-strong)" title="时长（分钟）" aria-label="学习分钟数" />
+          <span class="text-xs text-meta">分钟</span>
+        </div>
+        <button type="submit" id="ticket-manual-submit" class="btn-ink py-1.5 px-3 text-[13px] shrink-0" disabled title="填写主题后即可补记出票">出票</button>
+      </div>
+      <div class="text-[12px] text-meta">填写主题与分钟数可补记线下专注记录</div>
     </form>
 
     <div id="ticket-book-list" class="flex-1 min-h-0 overflow-y-auto space-y-4 pr-1 py-1" style="background:#efe6d5;padding:12px;border-radius:12px;"></div>
@@ -3765,16 +4244,26 @@
       document.getElementById('plan-section')?.classList.toggle('hidden', !isPlan);
       document.getElementById('room-section')?.classList.toggle('hidden', !isRoom);
       document.getElementById('content-inner')?.classList.toggle('is-plan-wide', isWide);
+      document.getElementById('content-inner')?.classList.toggle('is-room-wide', isRoom);
+      document.body.classList.toggle('view-room', isRoom);
+
+      if (!isRoom && roomImmersed) {
+        toggleRoomImmersed(false);
+      }
 
       const catsWrap = document.getElementById('bookmark-cats-wrap');
       const catsLabel = document.getElementById('bookmark-cats-label');
-      if (catsWrap) catsWrap.classList.toggle('is-dimmed', isWide);
-      if (catsLabel) catsLabel.textContent = isWide ? '书签分类 · 点击返回工坊' : 'CATEGORIES · 分类货架';
+      if (catsWrap) {
+        catsWrap.classList.toggle('hidden', isRoom);
+        catsWrap.classList.toggle('is-dimmed', isPlan);
+      }
+      if (catsLabel) catsLabel.textContent = isPlan ? '书签分类 · 点击返回工坊' : 'CATEGORIES · 分类货架';
 
       const footer = document.getElementById('app-footer');
       if (footer) {
         if (isRoom) {
-          footer.textContent = 'LINKBUN · CARNIVAL STAGE · 沉静专注小舞台 · 每次专注都会印制一张复古票根';
+          const meta = getSceneMeta(roomState.scene);
+          footer.textContent = `LINKBUN · ${meta.en.toUpperCase()} · ${meta.name}`;
         } else if (isPlan) {
           footer.textContent = 'LINKBUN · DAILY PLAN · 双击空白时段新建 · 拖入待办排期 · 贴纸按日保存';
         } else {
@@ -4423,10 +4912,63 @@
       document.getElementById('sync-auto').checked = cloudCfg.autoSync !== false;
       document.getElementById('sync-backdrop').classList.remove('hidden');
       setSyncVisual(syncVisualState, syncStatusText);
+      updateSyncModalControls();
+    }
+
+    function updateSyncModalControls() {
+      const epVal = (document.getElementById('sync-endpoint')?.value || '').trim();
+      const secVal = (document.getElementById('sync-secret')?.value || '').trim();
+      const hasValidInput = Boolean(normalizeEndpoint(epVal) && secVal);
+      const isConfigured = Boolean(cloudCfg.endpoint && cloudCfg.secret);
+
+      const connectBtn = document.getElementById('sync-connect-btn');
+      const pullBtn = document.getElementById('sync-pull-btn');
+      const pushBtn = document.getElementById('sync-push-btn');
+      const disconnectBtn = document.getElementById('sync-disconnect-btn');
+      const autoBox = document.getElementById('sync-auto');
+      const autoLabel = document.getElementById('sync-auto-label');
+      const autoNote = document.getElementById('sync-auto-note');
+      const lockHint = document.getElementById('sync-lock-hint');
+
+      if (connectBtn) connectBtn.disabled = !hasValidInput;
+      if (pullBtn) pullBtn.disabled = !hasValidInput;
+      if (pushBtn) pushBtn.disabled = !hasValidInput;
+      if (disconnectBtn) disconnectBtn.disabled = !isConfigured;
+
+      if (autoBox) autoBox.disabled = !hasValidInput && !isConfigured;
+      if (autoLabel) autoLabel.style.opacity = (!hasValidInput && !isConfigured) ? '0.6' : '1';
+      if (autoNote) {
+        if (isConfigured) {
+          autoNote.textContent = autoBox?.checked ? '已生效 · 修改后将自动同步至云端' : '已关闭 · 仅手动点击时同步';
+        } else if (hasValidInput) {
+          autoNote.textContent = '点击「保存并智能同步」后生效';
+        } else {
+          autoNote.textContent = '未配置口令，当前未生效';
+        }
+      }
+      if (lockHint) {
+        lockHint.classList.toggle('hidden', hasValidInput);
+      }
     }
 
     function closeSyncModal() {
+      closeForcePushConfirm();
       document.getElementById('sync-backdrop').classList.add('hidden');
+    }
+
+    function requestForceCloudPush() {
+      if (!readSyncFormIntoConfig()) return;
+      document.getElementById('sync-force-confirm-backdrop')?.classList.remove('hidden');
+    }
+
+    function closeForcePushConfirm() {
+      document.getElementById('sync-force-confirm-backdrop')?.classList.add('hidden');
+    }
+
+    async function confirmForceCloudPush() {
+      closeForcePushConfirm();
+      await manualCloudPush();
+      updateSyncModalControls();
     }
 
     function toggleSecretVisibility() {
@@ -4641,9 +5183,10 @@
       cloudCfg = { endpoint: '', secret: '', autoSync: true, lastSyncedAt: 0 };
       didaStatus = { connected: false, maskedToken: '', tools: [], tasks: [], syncing: false, lastSyncedAt: 0 };
       try { localStorage.removeItem(CLOUD_CFG_KEY); } catch {}
-      document.getElementById('sync-endpoint').value = '';
+      document.getElementById('sync-endpoint').value = defaultEndpointOrigin();
       document.getElementById('sync-secret').value = '';
       setSyncVisual('idle', '已断开云端同步并清除本机口令');
+      updateSyncModalControls();
       updateDidaVisuals();
       if (currentView === 'plan') renderPlanView();
       showToast('已断开云端同步，本机口令已清除');
@@ -4952,6 +5495,8 @@
       if (stepToken) stepToken.classList.toggle('hidden', state !== 'need_dida');
       if (stepConn) stepConn.classList.toggle('hidden', state !== 'connected');
       if (scopeSel) scopeSel.classList.toggle('hidden', state !== 'connected');
+      const autoPollCb = document.getElementById('dida-auto-poll');
+      if (autoPollCb) autoPollCb.checked = didaAutoPollEnabled;
 
       if (syncCb && syncLabel && syncHint) {
         if (state === 'connected') {
@@ -5096,7 +5641,46 @@
       }
     }
 
-    async function syncDidaTasks(silent = false) {
+    const DIDA_AUTO_POLL_KEY = 'linkbun_dida_auto_poll';
+    let didaAutoPollEnabled = (() => {
+      try { return localStorage.getItem(DIDA_AUTO_POLL_KEY) !== '0'; } catch { return true; }
+    })();
+    let didaPollTimer = null;
+    let didaPollFailures = 0;
+
+    function toggleDidaAutoPoll(enabled) {
+      didaAutoPollEnabled = Boolean(enabled);
+      try { localStorage.setItem(DIDA_AUTO_POLL_KEY, didaAutoPollEnabled ? '1' : '0'); } catch {}
+      didaPollFailures = 0;
+      scheduleDidaAutoPoll();
+      showToast(didaAutoPollEnabled ? '已开启滴答清单每 1 分钟自动同步' : '已关闭滴答清单自动轮询，仍可随时手动同步');
+    }
+
+    function computeDidaTasksSig(tasks) {
+      return (tasks || [])
+        .map(t => `${t.id}|${t.title || ''}|${t.done ? 1 : 0}|${t.startDate || ''}|${t.dueDate || ''}|${t.projectId || ''}`)
+        .sort()
+        .join('\n');
+    }
+
+    function scheduleDidaAutoPoll() {
+      if (didaPollTimer) {
+        clearTimeout(didaPollTimer);
+        didaPollTimer = null;
+      }
+      if (!didaAutoPollEnabled) return;
+      const delayMs = didaPollFailures >= 2 ? 300000 : (didaPollFailures === 1 ? 120000 : 60000);
+      didaPollTimer = setTimeout(async () => {
+        didaPollTimer = null;
+        const draggingTimeline = typeof activeBlockDrag !== 'undefined' && Boolean(activeBlockDrag);
+        if (!document.hidden && !draggingTimeline && cloudCfg.endpoint && cloudCfg.secret && didaStatus.connected && !didaStatus.syncing) {
+          await syncDidaTasks(true, { fromAutoPoll: true });
+        }
+        scheduleDidaAutoPoll();
+      }, delayMs);
+    }
+
+    async function syncDidaTasks(silent = false, { fromAutoPoll = false } = {}) {
       if (!cloudCfg.endpoint || !cloudCfg.secret) {
         if (!silent) {
           showToast('请先配置 LinkBun 云端同步口令');
@@ -5108,9 +5692,11 @@
         if (!silent) openDidaModal();
         return;
       }
+      if (didaStatus.syncing) return;
       const scope = document.getElementById('dida-scope-select')?.value || 'today';
+      const prevSig = computeDidaTasksSig(didaStatus.tasks);
       didaStatus.syncing = true;
-      updateDidaVisuals();
+      if (!fromAutoPoll) updateDidaVisuals();
       try {
         const res = await fetch(`${cloudCfg.endpoint}/api/dida/tasks?scope=${encodeURIComponent(scope)}`, {
           headers: { Authorization: `Bearer ${cloudCfg.secret}` },
@@ -5118,12 +5704,17 @@
         const json = await res.json().catch(() => ({}));
         if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
 
-        didaStatus.tasks = (json.tasks || []).map(t => ({ ...t, done: Number(t.status) === 2 }));
+        didaPollFailures = 0;
+        const nextTasks = (json.tasks || []).map(t => ({ ...t, done: Number(t.status) === 2 }));
+        const nextSig = computeDidaTasksSig(nextTasks);
+        const tasksChanged = nextSig !== prevSig;
+
+        didaStatus.tasks = nextTasks;
         if (Array.isArray(json.tools) && json.tools.length) didaStatus.tools = json.tools;
         didaStatus.lastSyncedAt = Number(json.syncedAt) || Date.now();
         didaStatus.syncing = false;
 
-        // 将滴答里已经带具体时刻的任务自动同步映射到对应日期的时间轴（若尚未排过）
+        // 将滴答里已经带具体时刻的任务自动同步映射到对应日期的时间轴（支持新增与时间变更同步）
         let placedAny = false;
         for (const t of didaStatus.tasks) {
           if (t.isAllDay || !t.startDate) continue;
@@ -5139,6 +5730,8 @@
               dur = Math.max(15, Math.min(480, parsedDue.mins - parsedStart.mins));
             }
           }
+          const snappedStart = Math.round(parsedStart.mins / 15) * 15;
+          const snappedDur = Math.round(dur / 15) * 15;
           if (!existing) {
             day.blocks.push({
               id: 'blk-dida-' + t.id,
@@ -5148,25 +5741,42 @@
               projectName: t.projectName || '滴答清单',
               title: t.title,
               note: t.note || '',
-              startMin: Math.round(parsedStart.mins / 15) * 15,
-              durationMin: Math.round(dur / 15) * 15,
+              startMin: snappedStart,
+              durationMin: snappedDur,
               color: 'sky',
               done: Boolean(t.done),
             });
             placedAny = true;
           } else {
-            existing.title = t.title;
-            existing.note = t.note || existing.note;
-            existing.done = Boolean(t.done);
+            if (
+              existing.title !== t.title ||
+              existing.done !== Boolean(t.done) ||
+              existing.startMin !== snappedStart ||
+              existing.durationMin !== snappedDur
+            ) {
+              existing.title = t.title;
+              existing.note = t.note || existing.note;
+              existing.done = Boolean(t.done);
+              existing.startMin = snappedStart;
+              existing.durationMin = snappedDur;
+              placedAny = true;
+            }
           }
         }
         if (placedAny) savePlannerState();
 
         updateDidaVisuals();
-        renderPlanView();
-        if (!silent) showToast(`已从滴答清单同步 ${didaStatus.tasks.length} 条任务`);
+        if (!fromAutoPoll || tasksChanged || placedAny) {
+          renderPlanView();
+        }
+        if (!silent) {
+          showToast(`已从滴答清单同步 ${didaStatus.tasks.length} 条任务`);
+        } else if (fromAutoPoll && (tasksChanged || placedAny) && currentView === 'plan') {
+          showToast('滴答清单有新变动，已自动同步');
+        }
       } catch (err) {
         didaStatus.syncing = false;
+        if (fromAutoPoll) didaPollFailures = Math.min(3, didaPollFailures + 1);
         updateDidaVisuals();
         if (!silent) showToast(`滴答同步失败：${err.message}`);
       }
@@ -6298,15 +6908,55 @@
     const ROOM_STORAGE_KEY = 'linkbun_room_v1';
 
     const ROOM_SCENES = [
-      { id: 'carnival',   name: '游园会小舞台', en: "Nana's Carnival", desc: '黄昏旋转木马 · 飞跃小兔与暖灯', patch: 'burgundy', motif: 'bunny',   credit: '场景 · 游园会水彩微缩舞台' },
-      { id: 'farm',       name: '晨雾小农场',   en: 'Pastoral Farm',   desc: '木屋风向标 · 麦田与野餐面包篮', patch: 'forest',   motif: 'vane',    credit: '场景 · 晨雾农场水彩舞台' },
-      { id: 'rainynight', name: '雨夜街角',     en: 'Rainy Street',    desc: '暖灯街树 · 烘焙橱窗与复古出租', patch: 'cocoa',    motif: 'stage',   credit: '场景 · 雨夜街角水彩舞台' },
-      { id: 'atelier',    name: '大提琴书房',   en: 'Atelier Study',   desc: '绒布沙发 · 古典大提琴与星夜窗', patch: 'plum',     motif: 'cello',   credit: '场景 · 大提琴书房微缩舞台' },
+      {
+        id: 'carnival',
+        name: '游园会小舞台',
+        en: 'Carnival Stage',
+        sub: 'QUIET POMODORO · 游园会沉静微缩剧场',
+        desc: '黄昏旋转木马 · 飞跃小兔与暖灯',
+        patch: 'burgundy',
+        motif: 'bunny',
+        credit: '游园会水彩微缩舞台',
+        icon: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.4L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.6L12 3z"/><circle cx="18.5" cy="17.5" r="1.5"/></svg>`
+      },
+      {
+        id: 'farm',
+        name: '晨雾小农场',
+        en: 'Morning Farm',
+        sub: 'PASTORAL FOCUS · 晨雾麦田与风向标小屋',
+        desc: '木屋风向标 · 麦田与野餐面包篮',
+        patch: 'forest',
+        motif: 'vane',
+        credit: '晨雾农场水彩舞台',
+        icon: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>`
+      },
+      {
+        id: 'rainynight',
+        name: '雨夜街角',
+        en: 'Rainy Street',
+        sub: 'MIDNIGHT RAIN · 暖灯橱窗与雨夜街角',
+        desc: '暖灯街树 · 烘焙橱窗与复古出租',
+        patch: 'cocoa',
+        motif: 'stage',
+        credit: '雨夜街角水彩舞台',
+        icon: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5C8.5 8 6.5 10.8 6.5 13.8a5.5 5.5 0 0 0 11 0C17.5 10.8 15.5 8 12 3.5z"/></svg>`
+      },
+      {
+        id: 'atelier',
+        name: '大提琴书房',
+        en: 'Cello Study',
+        sub: 'ATELIER STUDY · 绒布沙发与古典大提琴',
+        desc: '绒布沙发 · 古典大提琴与星夜窗',
+        patch: 'plum',
+        motif: 'cello',
+        credit: '大提琴书房微缩舞台',
+        icon: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`
+      },
     ];
 
     const DEFAULT_NETEASE_PRESETS = [
-      { id: 'ne-preset-1', name: '轻柔钢琴与雨声学习歌单', type: '0', neteaseId: '2829883282', url: 'https://music.163.com/#/playlist?id=2829883282' },
-      { id: 'ne-preset-2', name: '安静治愈 Lo-fi 书房纯音乐', type: '0', neteaseId: '24381616', url: 'https://music.163.com/#/playlist?id=24381616' },
+      { id: 'ne-preset-1', name: '华语私人雷达 · 每日推荐', type: '0', neteaseId: '2829883282', url: 'https://music.163.com/#/playlist?id=2829883282' },
+      { id: 'ne-preset-2', name: '经典影视与纯音乐歌单', type: '0', neteaseId: '24381616', url: 'https://music.163.com/#/playlist?id=24381616' },
     ];
 
     const TICKET_MOTIF_SVGS = {
@@ -6323,9 +6973,10 @@
         uiOpacity: 0.92,
         ambient: 'off',
         ambientVol: 0.38,
+        customMinutes: null,
         notes: [
-          { id: 'rn-1', text: '挑一个喜欢的舞台，泡杯热茶再开始吧', pin: 'gold', rotate: -1.5 },
-          { id: 'rn-2', text: '每次专注结束，都会印制一张复古票根', pin: 'blush', rotate: 1.2 },
+          { id: 'rn-demo-1', text: '挑一个喜欢的舞台，泡杯热茶再开始吧', pin: 'gold', rotate: -1.5, isDemo: true },
+          { id: 'rn-demo-2', text: '每次专注结束，都会印制一张复古票根', pin: 'blush', rotate: 1.2, isDemo: true },
         ],
         tickets: [],
         podcasts: [],
@@ -6339,13 +6990,24 @@
         if (raw) {
           const p = JSON.parse(raw);
           if (p && typeof p === 'object') {
+            const migratedPlaylists = Array.isArray(p.playlists) && p.playlists.length
+              ? p.playlists.map(item => {
+                  if (item && item.neteaseId === '2829883282' && item.name === '轻柔钢琴与雨声学习歌单') {
+                    return { ...item, name: '华语私人雷达 · 每日推荐' };
+                  }
+                  if (item && item.neteaseId === '24381616' && item.name === '安静治愈 Lo-fi 书房纯音乐') {
+                    return { ...item, name: '经典影视与纯音乐歌单' };
+                  }
+                  return item;
+                })
+              : [...DEFAULT_NETEASE_PRESETS];
             return {
               ...createDefaultRoomState(),
               ...p,
               notes: Array.isArray(p.notes) ? p.notes : [],
               tickets: Array.isArray(p.tickets) ? p.tickets : [],
               podcasts: Array.isArray(p.podcasts) ? p.podcasts : [],
-              playlists: Array.isArray(p.playlists) && p.playlists.length ? p.playlists : [...DEFAULT_NETEASE_PRESETS],
+              playlists: migratedPlaylists,
             };
           }
         }
@@ -6355,6 +7017,8 @@
 
     let roomState = loadRoomState();
     let roomImmersed = false;
+    let roomCurtainsClosed = false;
+    let roomCustomPopoverOpen = false;
     let roomAudioTab = 'ambient';
     let roomScenePopoverOpen = false;
     let ticketBookOpen = false;
@@ -6437,28 +7101,63 @@
           const disp = pomo.mode === 'countup' ? pomo.elapsedSec : pomo.remainingSec;
           navCnt.textContent = `${String(Math.floor(disp / 60)).padStart(2, '0')}:${String(disp % 60).padStart(2, '0')}`;
         } else {
-          navCnt.textContent = st.todayMin >= 60 ? `${Math.floor(st.todayMin / 60)}h` : `${st.todayMin}m`;
+          navCnt.textContent = String(st.count);
         }
       }
       const pill = document.getElementById('room-total-pill');
-      if (pill) pill.textContent = `今日 ${formatFocusDuration(st.todayMin)} · 累计 ${formatFocusDuration(st.totalMin)}`;
+      if (pill) {
+        pill.textContent = st.totalMin > 0
+          ? `今日 ${formatFocusDuration(st.todayMin)} · 累计 ${formatFocusDuration(st.totalMin)}`
+          : '准备开启今日第一场专注';
+      }
       const cntEl = document.getElementById('ticket-book-count');
       if (cntEl) cntEl.textContent = String(st.count);
       const bookStats = document.getElementById('ticket-book-stats');
-      if (bookStats) bookStats.textContent = `今日 ${formatFocusDuration(st.todayMin)} · 本周 ${formatFocusDuration(st.weekMin)} · 累计 ${formatFocusDuration(st.totalMin)}`;
+      if (bookStats) {
+        bookStats.textContent = st.totalMin > 0
+          ? `今日 ${formatFocusDuration(st.todayMin)} · 本周 ${formatFocusDuration(st.weekMin)} · 累计 ${formatFocusDuration(st.totalMin)}`
+          : '尚未累计专注时长 · 完成番茄钟或补记即可出票';
+      }
     }
 
     function onEnterRoomView() {
       renderRoomView();
-      replayCurtains();
+      if (!roomCurtainsClosed) {
+        const shell = document.getElementById('room-stage-shell');
+        if (shell) {
+          shell.classList.remove('curtains-open', 'curtains-closed');
+          void shell.offsetWidth;
+          setTimeout(() => {
+            if (!roomCurtainsClosed) shell.classList.add('curtains-open');
+          }, 70);
+        }
+      }
+      updateCurtainButtonState();
     }
 
-    function replayCurtains() {
+    function updateCurtainButtonState() {
+      const btn = document.getElementById('room-curtain-btn');
       const shell = document.getElementById('room-stage-shell');
-      if (!shell) return;
-      shell.classList.remove('curtains-open');
-      void shell.offsetWidth;
-      setTimeout(() => shell.classList.add('curtains-open'), 70);
+      const plaque = document.getElementById('room-curtain-plaque');
+      if (shell) {
+        shell.classList.toggle('curtains-closed', roomCurtainsClosed);
+        shell.classList.toggle('curtains-open', !roomCurtainsClosed);
+      }
+      if (btn) {
+        btn.textContent = roomCurtainsClosed ? '拉开' : '拉幕';
+        btn.setAttribute('aria-pressed', roomCurtainsClosed ? 'true' : 'false');
+        btn.title = roomCurtainsClosed ? '拉开舞台帷幕' : '合拢舞台帷幕';
+      }
+      if (plaque) {
+        plaque.setAttribute('aria-hidden', roomCurtainsClosed ? 'false' : 'true');
+      }
+    }
+
+    function toggleRoomCurtains() {
+      roomCurtainsClosed = !roomCurtainsClosed;
+      closeScenePopover();
+      closeCustomPomoPopover();
+      updateCurtainButtonState();
     }
 
     function renderRoomView() {
@@ -6467,10 +7166,20 @@
       if (img && ROOM_SCENE_IMAGES[meta.id]) {
         img.src = ROOM_SCENE_IMAGES[meta.id];
       }
+      const iconEl = document.getElementById('room-pediment-icon');
+      if (iconEl) iconEl.innerHTML = meta.icon || '';
+      const titleEl = document.getElementById('room-pediment-title');
+      if (titleEl) titleEl.textContent = meta.en;
       const nameEl = document.getElementById('room-pediment-scene-name');
       if (nameEl) nameEl.textContent = `· ${meta.name}`;
+      const subEl = document.getElementById('room-pediment-sub');
+      if (subEl) subEl.textContent = meta.sub;
       const creditEl = document.getElementById('room-scene-credit');
       if (creditEl) creditEl.textContent = meta.credit;
+      const footer = document.getElementById('app-footer');
+      if (footer && currentView === 'room') {
+        footer.textContent = `LINKBUN · ${meta.en.toUpperCase()} · ${meta.name}`;
+      }
 
       const shell = document.getElementById('room-stage-shell');
       if (shell) {
@@ -6484,6 +7193,9 @@
       const aSlider = document.getElementById('room-amb-vol');
       if (aSlider) aSlider.value = String(Math.round((roomState.ambientVol ?? 0.38) * 100));
 
+      syncCustomPomoPillLabel();
+      updateRoomNoteSubmitState();
+      updateRoomAudioSubmitStates();
       renderScenePopover();
       renderRoomClock();
       renderRoomNotes();
@@ -6527,14 +7239,15 @@
     function selectRoomScene(sceneId) {
       if (!ROOM_SCENES.some(s => s.id === sceneId)) return;
       roomState.scene = sceneId;
+      roomCurtainsClosed = false;
       closeScenePopover();
       saveRoomState();
       const shell = document.getElementById('room-stage-shell');
       if (shell) {
-        shell.classList.remove('curtains-open');
+        shell.classList.remove('curtains-open', 'curtains-closed');
         setTimeout(() => {
           renderRoomView();
-          shell.classList.add('curtains-open');
+          updateCurtainButtonState();
         }, 320);
       } else {
         renderRoomView();
@@ -6554,8 +7267,17 @@
       try { localStorage.setItem(ROOM_STORAGE_KEY, JSON.stringify(roomState)); } catch {}
     }
 
-    function toggleRoomImmersed() {
-      roomImmersed = !roomImmersed;
+    function toggleRoomImmersed(forceState) {
+      roomImmersed = typeof forceState === 'boolean' ? forceState : !roomImmersed;
+      if (roomImmersed) {
+        closeScenePopover();
+        closeCustomPomoPopover();
+        if (roomCurtainsClosed) {
+          roomCurtainsClosed = false;
+          updateCurtainButtonState();
+        }
+      }
+      document.body.classList.toggle('room-immersed-mode', roomImmersed);
       document.getElementById('room-stage-shell')?.classList.toggle('is-immersed', roomImmersed);
       const lbl = document.getElementById('room-immerse-label');
       if (lbl) lbl.textContent = roomImmersed ? '退出沉浸' : '沉浸专注';
@@ -6563,6 +7285,7 @@
 
     /* ---- 沉静番茄钟核心逻辑 ---- */
     function selectPomoPreset(mode) {
+      closeCustomPomoPopover();
       pausePomodoro();
       pomo.mode = mode;
       pomo.elapsedSec = 0;
@@ -6580,21 +7303,70 @@
       renderRoomClock();
     }
 
-    function promptCustomPomo() {
-      const raw = prompt('输入自定义专注分钟数（1 - 180 分钟）：', '30');
-      if (raw === null) return;
-      const mins = Math.max(1, Math.min(180, Math.round(Number(raw) || 0)));
-      if (!mins) return;
+    function syncCustomPomoPillLabel() {
+      const pill = document.getElementById('room-custom-pill');
+      if (!pill) return;
+      const saved = Number(roomState.customMinutes);
+      pill.textContent = saved >= 1 && saved <= 180 ? `自定义 ${saved}m` : '自定义';
+    }
+
+    function toggleCustomPomoPopover(e) {
+      if (e) e.stopPropagation();
+      roomCustomPopoverOpen = !roomCustomPopoverOpen;
+      const pop = document.getElementById('room-custom-popover');
+      const pill = document.getElementById('room-custom-pill');
+      const inp = document.getElementById('room-custom-mins-input');
+      if (pop) pop.classList.toggle('hidden', !roomCustomPopoverOpen);
+      if (pill) pill.setAttribute('aria-expanded', roomCustomPopoverOpen ? 'true' : 'false');
+      if (roomCustomPopoverOpen && inp) {
+        const cur = Number(roomState.customMinutes) || Math.max(1, Math.round((pomo.targetSec || 1800) / 60));
+        inp.value = String(Math.max(1, Math.min(180, cur)));
+        setTimeout(() => { inp.focus(); inp.select(); }, 20);
+      }
+    }
+
+    function closeCustomPomoPopover() {
+      if (!roomCustomPopoverOpen) return;
+      roomCustomPopoverOpen = false;
+      document.getElementById('room-custom-popover')?.classList.add('hidden');
+      document.getElementById('room-custom-pill')?.setAttribute('aria-expanded', 'false');
+    }
+
+    function stepCustomPomo(delta) {
+      const inp = document.getElementById('room-custom-mins-input');
+      if (!inp) return;
+      const next = Math.max(1, Math.min(180, (Math.round(Number(inp.value) || 25) + delta)));
+      inp.value = String(next);
+    }
+
+    function setCustomPomoQuick(mins) {
+      const inp = document.getElementById('room-custom-mins-input');
+      if (inp) inp.value = String(mins);
+    }
+
+    function applyCustomPomo(e) {
+      if (e) e.preventDefault();
+      const inp = document.getElementById('room-custom-mins-input');
+      const raw = Number(inp?.value);
+      if (!raw || raw < 1 || raw > 180) {
+        showToast('请输入 1–180 之间的分钟数');
+        return;
+      }
+      const mins = Math.round(raw);
       pausePomodoro();
       pomo.mode = 'custom';
       pomo.targetSec = mins * 60;
       pomo.remainingSec = mins * 60;
       pomo.elapsedSec = 0;
+      roomState.customMinutes = mins;
+      saveRoomState();
+      syncCustomPomoPillLabel();
       document.querySelectorAll('.room-mode-pill').forEach(btn => {
         btn.classList.toggle('on', btn.dataset.mode === 'custom');
       });
+      closeCustomPomoPopover();
       renderRoomClock();
-      showToast(`已设为 ${mins} 分钟专注`);
+      showToast(`已设为自定义 ${mins} 分钟专注`);
     }
 
     function renderRoomClock() {
@@ -6604,8 +7376,12 @@
       const clockEl = document.getElementById('room-clock-display');
       if (clockEl) clockEl.textContent = `${mm}:${ss}`;
 
+      const startBtn = document.getElementById('pomo-start-btn');
+      const pauseBtn = document.getElementById('pomo-pause-btn');
       const startLbl = document.getElementById('pomo-start-label');
       if (startLbl) startLbl.textContent = pomo.running ? '专注中' : (pomo.elapsedSec > 0 ? '继续' : '开始');
+      if (startBtn) startBtn.disabled = pomo.running;
+      if (pauseBtn) pauseBtn.disabled = !pomo.running;
 
       const finishBtn = document.getElementById('pomo-finish-btn');
       if (finishBtn) finishBtn.classList.toggle('hidden', pomo.elapsedSec < 60);
@@ -6690,16 +7466,30 @@
     }
 
     /* ---- 舞台便签墙 ---- */
+    function isDemoRoomNote(n) {
+      return Boolean(n && (n.isDemo || n.id === 'rn-1' || n.id === 'rn-2'));
+    }
+
+    function updateRoomNoteSubmitState() {
+      const inp = document.getElementById('room-note-input');
+      const btn = document.getElementById('room-note-submit');
+      if (btn) btn.disabled = !(inp?.value || '').trim();
+    }
+
     function renderRoomNotes() {
       const box = document.getElementById('room-note-cards');
       if (!box) return;
-      box.innerHTML = roomState.notes.map(n => `
-        <div class="room-note-card" style="transform:rotate(${n.rotate || 0}deg)">
-          <span class="room-note-pin pin-${escapeHtml(n.pin || 'blush')}" aria-hidden="true"></span>
-          <div>${escapeHtml(n.text)}</div>
-          <button type="button" class="room-note-del" onclick="removeRoomNote('${escapeHtml(n.id)}')" title="撕下便签" aria-label="撕下便签">×</button>
-        </div>
-      `).join('');
+      box.innerHTML = roomState.notes.map(n => {
+        const demo = isDemoRoomNote(n);
+        return `
+          <div class="room-note-card" style="transform:rotate(${n.rotate || 0}deg)">
+            <span class="room-note-pin pin-${escapeHtml(n.pin || 'blush')}" aria-hidden="true"></span>
+            ${demo ? '<span class="room-note-demo-tag">示例</span>' : ''}
+            <div>${escapeHtml(n.text)}</div>
+            <button type="button" class="room-note-del" onclick="removeRoomNote('${escapeHtml(n.id)}')" title="撕下便签" aria-label="撕下便签">×</button>
+          </div>
+        `;
+      }).join('');
     }
 
     function addRoomNote(e) {
@@ -6708,6 +7498,9 @@
       const text = (inp?.value || '').trim();
       if (!text) return;
       inp.value = '';
+      updateRoomNoteSubmitState();
+      // 首次贴上真实便签时自动移除示例便签
+      roomState.notes = roomState.notes.filter(n => !isDemoRoomNote(n));
       const pins = ['blush', 'matcha', 'gold', 'sky'];
       roomState.notes.unshift({
         id: 'rn-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
@@ -6738,13 +7531,37 @@
       }
     }
 
+    function updateRoomAudioSubmitStates() {
+      const xyzInp = document.getElementById('xyz-url-input');
+      const xyzBtn = document.getElementById('xyz-load-btn');
+      if (xyzBtn && !['解析中…', '搜索中…', '读取中…'].includes(xyzBtn.textContent)) {
+        xyzBtn.disabled = !(xyzInp?.value || '').trim();
+      }
+      const neInp = document.getElementById('ne-url-input');
+      const neBtn = document.getElementById('ne-load-btn');
+      if (neBtn) {
+        neBtn.disabled = !(neInp?.value || '').trim();
+      }
+    }
+
     function renderAmbientButtons() {
       document.querySelectorAll('.room-amb-btn').forEach(btn => {
-        btn.classList.toggle('on', btn.dataset.amb === ambAudio.active);
+        const isOn = btn.dataset.amb === ambAudio.active;
+        btn.classList.toggle('on', isOn);
+        btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
       });
       const stEl = document.getElementById('room-amb-status');
-      const labels = { off: '可与播客或网易云叠加轻柔环境音', rain: '正在播放 · 细雨沙沙', cafe: '正在播放 · 暖调咖啡馆低语', fire: '正在播放 · 炉火轻噼啪', chime: '正在播放 · 农场微风与风铃' };
+      const badgeEl = document.getElementById('room-audio-badge');
+      const labels = {
+        off: '点击上方音效开启环境白噪音，可与播客/音乐叠加',
+        rain: '正在播放 · 细雨沙沙（再次点击可停止）',
+        cafe: '正在播放 · 暖调咖啡馆低语（再次点击可停止）',
+        fire: '正在播放 · 炉火轻噼啪（再次点击可停止）',
+        chime: '正在播放 · 农场微风与风铃（再次点击可停止）',
+      };
+      const shortNames = { rain: '雨声播放中', cafe: '咖啡馆播放中', fire: '炉火播放中', chime: '风铃播放中' };
       if (stEl) stEl.textContent = labels[ambAudio.active] || labels.off;
+      if (badgeEl) badgeEl.textContent = shortNames[ambAudio.active] || '';
     }
 
     function stopAmbientSound() {
@@ -6878,30 +7695,177 @@
         : `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
     }
 
-    async function loadXiaoyuzhouEpisode(e) {
-      e.preventDefault();
+    let xyzSearchCache = [];
+    let xyzFeedEpisodesCache = [];
+
+    function closeXyzBrowseBox() {
+      document.getElementById('xyz-browse-box')?.classList.add('hidden');
+    }
+
+    function quickSearchPodcast(term) {
       const inp = document.getElementById('xyz-url-input');
-      const raw = (inp?.value || '').trim();
-      const match = raw.match(/https?:\/\/(?:www\.)?xiaoyuzhoufm\.com\/episode\/[a-zA-Z0-9_-]+/);
-      if (!match) {
-        showToast('请粘贴有效的小宇宙单集链接（含 xiaoyuzhoufm.com/episode/）');
-        return;
+      if (inp) {
+        inp.value = term;
+        updateRoomAudioSubmitStates();
       }
-      const btn = document.getElementById('xyz-load-btn');
-      if (btn) { btn.disabled = true; btn.textContent = '解析中…'; }
+      loadXiaoyuzhouEpisode({ preventDefault() {} });
+    }
+
+    async function loadPodcastRssByUrl(feedUrl, podcastLabel = '') {
+      const box = document.getElementById('xyz-browse-box');
+      if (box) {
+        box.classList.remove('hidden');
+        box.innerHTML = `<div class="text-xs text-meta py-2 text-center">正在读取「${escapeHtml(podcastLabel || '播客 RSS')}」单集列表…</div>`;
+      }
       try {
-        const api = `${getPublicApiOrigin()}/api/audio/xiaoyuzhou?url=${encodeURIComponent(match[0])}`;
+        const api = `${getPublicApiOrigin()}/api/audio/rss?url=${encodeURIComponent(feedUrl)}`;
         const res = await fetch(api);
         const json = await res.json().catch(() => ({}));
-        if (!res.ok || !json.ok || !json.audioUrl) {
+        if (!res.ok || !json.ok || !Array.isArray(json.episodes) || !json.episodes.length) {
           throw new Error(json.error || `HTTP ${res.status}`);
         }
-        mountXiaoyuzhouEpisode(json, true);
-        showToast(`已加载小宇宙单集 · ${json.title}`);
+        xyzFeedEpisodesCache = json.episodes;
+        if (box) {
+          box.innerHTML = `
+            <div class="flex items-center justify-between gap-2 px-1 text-[12px]" style="color:#5c4a38">
+              <span class="font-semibold truncate">🎙 ${escapeHtml(json.podcastName)} · 最新 ${json.episodes.length} 期</span>
+              <button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer shrink-0" onclick="closeXyzBrowseBox()">收起</button>
+            </div>
+            ${json.episodes.map((ep, idx) => `
+              <button type="button" class="room-pod-row" onclick="playFeedEpisodeAt(${idx})">
+                ${ep.cover ? `<img src="${escapeHtml(ep.cover)}" alt="" />` : ''}
+                <div class="flex-1 min-w-0">
+                  <div class="text-[12.5px] font-medium truncate">${escapeHtml(ep.title)}</div>
+                  <div class="text-[11px] text-meta truncate">${escapeHtml(ep.duration || ep.pubDate || ep.podcastName)}</div>
+                </div>
+                <span class="text-[11px] font-semibold shrink-0" style="color:#7c2320">播放</span>
+              </button>
+            `).join('')}
+          `;
+        }
       } catch (err) {
-        showToast(`解析失败：${err.message}`);
+        if (box) {
+          box.innerHTML = `<div class="text-xs text-meta py-2 px-2">读取 RSS 失败：${escapeHtml(err.message)}</div>`;
+        }
+        showToast(`RSS 读取失败：${err.message}`);
+      }
+    }
+
+    function selectSearchedPodcastAt(idx) {
+      const item = xyzSearchCache[idx];
+      if (!item || !item.feedUrl) return;
+      loadPodcastRssByUrl(item.feedUrl, item.name);
+    }
+
+    function playFeedEpisodeAt(idx) {
+      const ep = xyzFeedEpisodesCache[idx];
+      if (!ep) return;
+      mountXiaoyuzhouEpisode(ep, true);
+      closeXyzBrowseBox();
+      showToast(`开始播放 · ${ep.title}`);
+    }
+
+    async function loadXiaoyuzhouEpisode(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const inp = document.getElementById('xyz-url-input');
+      const raw = (inp?.value || '').trim();
+      if (!raw) return;
+
+      const btn = document.getElementById('xyz-load-btn');
+      const setBusy = (busy, label = '搜索/播放') => {
+        if (!btn) return;
+        btn.textContent = label;
+        btn.disabled = busy ? true : !(inp?.value || '').trim();
+      };
+
+      // 路径 1：直接是公开音频直链（.m4a / .mp3 / .aac / .ogg）
+      if (/^https?:\/\/\S+\.(?:m4a|mp3|aac|ogg)(?:\?\S*)?$/i.test(raw)) {
+        const cleanName = decodeURIComponent(raw.split('/').pop().split('?')[0] || '公开音频单集').replace(/\.(m4a|mp3|aac|ogg)$/i, '');
+        mountXiaoyuzhouEpisode({
+          url: raw,
+          title: cleanName.slice(0, 80) || '播客音频直链',
+          podcastName: '音频直链播放',
+          cover: '',
+          audioUrl: raw,
+        }, true);
+        closeXyzBrowseBox();
+        showToast('已加载音频直链');
+        return;
+      }
+
+      // 路径 2：小宇宙单集链接
+      const xyzMatch = raw.match(/https?:\/\/(?:www\.)?xiaoyuzhoufm\.com\/episode\/[a-zA-Z0-9_-]+/);
+      if (xyzMatch) {
+        setBusy(true, '解析中…');
+        try {
+          const api = `${getPublicApiOrigin()}/api/audio/xiaoyuzhou?url=${encodeURIComponent(xyzMatch[0])}`;
+          const res = await fetch(api);
+          const json = await res.json().catch(() => ({}));
+          if (!res.ok || !json.ok || !json.audioUrl) {
+            throw new Error(json.error || `HTTP ${res.status}`);
+          }
+          mountXiaoyuzhouEpisode(json, true);
+          closeXyzBrowseBox();
+          showToast(`已加载小宇宙单集 · ${json.title}`);
+        } catch (err) {
+          showToast(`解析失败：${err.message}`);
+        } finally {
+          setBusy(false, '搜索/播放');
+        }
+        return;
+      }
+
+      // 路径 3：公开 RSS Feed 链接
+      if (/^https?:\/\//i.test(raw)) {
+        setBusy(true, '读取中…');
+        try {
+          await loadPodcastRssByUrl(raw, 'RSS 播客源');
+        } finally {
+          setBusy(false, '搜索/播放');
+        }
+        return;
+      }
+
+      // 路径 4：播客节目名关键词搜索（iTunes → 官方 RSS 稳定直连）
+      setBusy(true, '搜索中…');
+      const box = document.getElementById('xyz-browse-box');
+      if (box) {
+        box.classList.remove('hidden');
+        box.innerHTML = `<div class="text-xs text-meta py-2 text-center">正在搜索「${escapeHtml(raw)}」公开播客节目…</div>`;
+      }
+      try {
+        const api = `${getPublicApiOrigin()}/api/audio/podcast-search?q=${encodeURIComponent(raw)}`;
+        const res = await fetch(api);
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
+        xyzSearchCache = Array.isArray(json.results) ? json.results : [];
+        if (!xyzSearchCache.length) {
+          if (box) box.innerHTML = `<div class="text-xs text-meta py-2 text-center">未找到匹配「${escapeHtml(raw)}」的公开播客，可换个关键词或粘贴 RSS 链接</div>`;
+          return;
+        }
+        if (box) {
+          box.innerHTML = `
+            <div class="flex items-center justify-between gap-2 px-1 text-[12px]" style="color:#5c4a38">
+              <span class="font-semibold">找到 ${xyzSearchCache.length} 个节目 · 点击选单集</span>
+              <button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="closeXyzBrowseBox()">收起</button>
+            </div>
+            ${xyzSearchCache.map((p, idx) => `
+              <button type="button" class="room-pod-row" onclick="selectSearchedPodcastAt(${idx})">
+                ${p.cover ? `<img src="${escapeHtml(p.cover)}" alt="" />` : ''}
+                <div class="flex-1 min-w-0">
+                  <div class="text-[12.5px] font-semibold truncate">${escapeHtml(p.name)}</div>
+                  <div class="text-[11px] text-meta truncate">${escapeHtml(p.artist || '公开播客 RSS')}</div>
+                </div>
+                <span class="text-[11px] font-medium shrink-0" style="color:#6e4f32">选单集 ›</span>
+              </button>
+            `).join('')}
+          `;
+        }
+      } catch (err) {
+        if (box) box.innerHTML = `<div class="text-xs text-meta py-2 px-2">搜索失败：${escapeHtml(err.message)}</div>`;
+        showToast(`播客搜索失败：${err.message}`);
       } finally {
-        if (btn) { btn.disabled = false; btn.textContent = '解析播放'; }
+        setBusy(false, '搜索/播放');
       }
     }
 
@@ -7000,7 +7964,12 @@
       const box = document.getElementById('xyz-saved-list');
       if (!box) return;
       if (!roomState.podcasts.length) {
-        box.innerHTML = `<span class="text-[11px] text-meta">贴入任意小宇宙单集链接即可原生播放、调倍速与收藏</span>`;
+        box.innerHTML = `
+          <span class="text-[12px]" style="color:#5c4a38">快捷搜节目：</span>
+          <button type="button" class="room-saved-chip" onclick="quickSearchPodcast('故事FM')">故事FM</button>
+          <button type="button" class="room-saved-chip" onclick="quickSearchPodcast('知行小酒馆')">知行小酒馆</button>
+          <button type="button" class="room-saved-chip" onclick="quickSearchPodcast('纵横四海')">纵横四海</button>
+        `;
         return;
       }
       box.innerHTML = roomState.podcasts.map(p => `
@@ -7041,10 +8010,13 @@
       currentNetease = item;
       const wrap = document.getElementById('ne-iframe-wrap');
       const openLink = document.getElementById('ne-open-link');
+      const curLabel = document.getElementById('ne-current-label');
       if (!wrap) return;
       wrap.dataset.loaded = '1';
       wrap.innerHTML = `<iframe frameborder="no" border="0" marginwidth="0" marginheight="0" width="100%" height="86" src="https://music.163.com/outchain/player?type=${encodeURIComponent(item.type)}&id=${encodeURIComponent(item.neteaseId)}&auto=0&height=66" title="${escapeHtml(item.name)}"></iframe>`;
       if (openLink) openLink.href = item.url || 'https://music.163.com/';
+      if (curLabel) curLabel.textContent = `当前加载：${item.name}`;
+      renderSavedNetease();
     }
 
     function loadNeteaseInput(e) {
@@ -7057,6 +8029,7 @@
       }
       mountNeteaseIframe(parsed);
       inp.value = '';
+      updateRoomAudioSubmitStates();
       showToast(`已加载 · ${parsed.name}`);
     }
 
@@ -7094,12 +8067,16 @@
     function renderSavedNetease() {
       const box = document.getElementById('ne-saved-list');
       if (!box) return;
-      box.innerHTML = roomState.playlists.map(p => `
-        <button type="button" class="room-saved-chip" onclick="selectSavedNetease('${escapeHtml(p.id)}')" title="${escapeHtml(p.name)}">
-          <span class="truncate">${escapeHtml(p.name)}</span>
-          <span onclick="removeSavedNetease(event, '${escapeHtml(p.id)}')" class="opacity-65 hover:opacity-100 pl-1">×</span>
-        </button>
-      `).join('');
+      box.innerHTML = roomState.playlists.map(p => {
+        const isCurrent = currentNetease && p.neteaseId === currentNetease.neteaseId && p.type === currentNetease.type;
+        return `
+          <button type="button" class="room-saved-chip ${isCurrent ? 'on' : ''}" onclick="selectSavedNetease('${escapeHtml(p.id)}')" title="${escapeHtml(p.name)}" aria-pressed="${isCurrent ? 'true' : 'false'}">
+            ${isCurrent ? '<span aria-hidden="true">♪</span>' : ''}
+            <span class="truncate">${escapeHtml(p.name)}</span>
+            <span onclick="removeSavedNetease(event, '${escapeHtml(p.id)}')" class="opacity-65 hover:opacity-100 pl-1" title="移除预设">×</span>
+          </button>
+        `;
+      }).join('');
     }
 
     /* ---- 「The Playlist」同款复古邮票锯齿票根系统 + 2× PNG 导出 ---- */
@@ -7168,10 +8145,17 @@
       `;
     }
 
+    function updateManualTicketSubmitState() {
+      const topicEl = document.getElementById('ticket-manual-topic');
+      const submitBtn = document.getElementById('ticket-manual-submit');
+      if (submitBtn) submitBtn.disabled = !(topicEl?.value || '').trim();
+    }
+
     function openTicketBook() {
       ticketBookOpen = true;
       renderTicketBookList();
       updateRoomStatsVisuals();
+      updateManualTicketSubmitState();
       document.getElementById('ticket-book-backdrop')?.classList.remove('hidden');
       document.getElementById('ticket-book-panel')?.classList.remove('hidden');
     }
@@ -7187,14 +8171,42 @@
       document.getElementById('ticket-print-backdrop')?.classList.add('hidden');
     }
 
+    function focusManualTicketInput() {
+      const inp = document.getElementById('ticket-manual-topic');
+      if (inp) { inp.focus(); inp.scrollIntoView({ block: 'nearest' }); }
+    }
+
+    function startFocusFromTicketBook() {
+      closeTicketBook();
+      const topicInp = document.getElementById('room-topic-input');
+      if (topicInp) topicInp.focus();
+    }
+
     function renderTicketBookList() {
       const box = document.getElementById('ticket-book-list');
       if (!box) return;
       if (!roomState.tickets.length) {
         box.innerHTML = `
-          <div class="text-xs text-meta text-center py-10 px-4 leading-relaxed">
-            票根簿还是空白的 ♪<br/>
-            在舞台完成一次番茄钟，或在上方补记一场学习，就会印出你的第一张复古票根。
+          <div class="h-full min-h-[320px] flex flex-col items-center justify-center text-center px-5 py-8 gap-3.5">
+            <svg width="92" height="74" viewBox="0 0 110 86" fill="none" aria-hidden="true">
+              <rect x="10" y="10" width="90" height="66" rx="8" fill="#fffdf8" stroke="#9b2d29" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <circle cx="10" cy="43" r="7" fill="#efe6d5"/>
+              <circle cx="100" cy="43" r="7" fill="#efe6d5"/>
+              <line x1="22" y1="43" x2="88" y2="43" stroke="#8a6e4a" stroke-width="1.4" stroke-dasharray="3 4"/>
+              <path d="M55 20l2.2 4.6 5.1.7-3.7 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.7-3.5 5.1-.7L55 20z" fill="#d5b47c" stroke="#9b2d29" stroke-width="1.2"/>
+              <rect x="34" y="53" width="42" height="12" rx="3" fill="#8a2c29" fill-opacity="0.14"/>
+              <line x1="42" y1="59" x2="68" y2="59" stroke="#8a2c29" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <div class="space-y-1">
+              <div class="text-sm font-semibold" style="color:var(--ink-strong)">还没有专注票根</div>
+              <p class="text-[13px] leading-relaxed" style="color:#5c4a38">
+                每完成一次番茄钟，都会印制一张带邮票齿孔的复古纪念票根。
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button type="button" class="btn-ink text-[13px] py-1.5 px-3.5" onclick="startFocusFromTicketBook()">完成一次专注</button>
+              <button type="button" class="btn-soft text-[13px] py-1.5 px-3.5" onclick="focusManualTicketInput()">补记一张</button>
+            </div>
           </div>`;
         return;
       }
@@ -7206,9 +8218,15 @@
       e.preventDefault();
       const topicEl = document.getElementById('ticket-manual-topic');
       const minsEl = document.getElementById('ticket-manual-mins');
-      const topic = (topicEl?.value || '').trim() || '沉静专注学习';
+      const topic = (topicEl?.value || '').trim();
+      if (!topic) {
+        showToast('请先输入学习主题');
+        topicEl?.focus();
+        return;
+      }
       const mins = Math.max(1, Math.min(300, Math.round(Number(minsEl?.value) || 25)));
       if (topicEl) topicEl.value = '';
+      updateManualTicketSubmitState();
       issueFocusTicket(mins, topic);
     }
 
@@ -7317,6 +8335,9 @@
     }
 
     function initRoom() {
+      if (Number(roomState.customMinutes) >= 1 && Number(roomState.customMinutes) <= 180) {
+        syncCustomPomoPillLabel();
+      }
       const audio = document.getElementById('xyz-audio-el');
       if (audio) {
         audio.addEventListener('timeupdate', () => {
@@ -7366,18 +8387,22 @@
       document.addEventListener('click', (ev) => {
         if (!ev.target.closest('.timeline-help-wrap')) closeTimelineHelp();
         if (!ev.target.closest('#room-scene-popover') && !ev.target.closest('#room-scene-btn')) closeScenePopover();
+        if (!ev.target.closest('#room-custom-popover') && !ev.target.closest('#room-custom-pill')) closeCustomPomoPopover();
       });
 
       window.addEventListener('keydown', (ev) => {
         if (ev.key !== 'Escape') return;
         closeTimelineHelp();
         closeScenePopover();
+        closeCustomPomoPopover();
+        if (!document.getElementById('sync-force-confirm-backdrop')?.classList.contains('hidden')) { closeForcePushConfirm(); return; }
         if (ticketBookOpen) { closeTicketBook(); return; }
         if (!document.getElementById('ticket-print-backdrop')?.classList.contains('hidden')) { closeTicketPrintModal(); return; }
         if (stickerDrawerOpen) { closeStickerDrawer(); return; }
         if (!document.getElementById('dida-backdrop')?.classList.contains('hidden')) { closeDidaModal(); return; }
         if (!document.getElementById('block-backdrop')?.classList.contains('hidden')) { closeBlockModal(); return; }
         if (!document.getElementById('sync-backdrop')?.classList.contains('hidden')) { closeSyncModal(); return; }
+        if (roomImmersed) { toggleRoomImmersed(false); return; }
       });
 
       window.addEventListener('hashchange', () => {
@@ -7395,6 +8420,16 @@
         pullPlannerFromCloud({ silent: true, smart: true });
         checkDidaStatus();
       }
+      scheduleDidaAutoPoll();
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) return;
+        if (didaAutoPollEnabled && cloudCfg.endpoint && cloudCfg.secret && didaStatus.connected && !didaStatus.syncing) {
+          if (Date.now() - (didaStatus.lastSyncedAt || 0) >= 30000) {
+            syncDidaTasks(true, { fromAutoPoll: true });
+          }
+        }
+        scheduleDidaAutoPoll();
+      });
       setInterval(() => {
         if (currentView === 'plan') renderTimelineGrid();
       }, 60000);
