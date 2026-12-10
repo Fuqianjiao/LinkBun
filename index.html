@@ -2844,96 +2844,179 @@
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* 立体音乐盒子（唱片收纳盒） */
-    .vinyl-crate-hero {
-      display: flex;
+    /* 立体音乐盒子（横向滚动斜叠正方形黑胶封套排） */
+    #ne-account-list.is-collapsed {
+      max-height: none;
+      height: auto;
+      overflow: hidden;
+      padding-bottom: 4px;
+    }
+    #ne-account-list.is-collapsed > :not(.room-pod-sticky-head) {
+      display: none !important;
+    }
+    .ne-view-switch {
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #f9f2e3 0%, #f1e4cb 100%);
-      border: 1px solid rgba(138, 110, 74, 0.24);
-      margin-bottom: 6px;
+      background: rgba(138, 110, 74, 0.12);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
     }
-    .vinyl-crate-box {
+    .ne-view-btn {
+      border: 0;
+      background: transparent;
+      color: #5c4a38;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s, color 0.16s;
+    }
+    .ne-view-btn.on {
+      background: #7c2320;
+      color: #fffdf7;
+      font-weight: 600;
+    }
+    .vinyl-crate-shelf {
       position: relative;
-      width: 124px;
-      height: 132px;
-      flex-shrink: 0;
-      user-select: none;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #ecdcc1 0%, #e1c79f 72%, #c9a170 72%, #b58753 100%);
+      border: 1px solid rgba(122, 84, 42, 0.34);
+      box-shadow: inset 0 6px 14px rgba(92, 60, 26, 0.16), 0 3px 10px rgba(72, 46, 20, 0.1);
+      overflow: hidden;
     }
-    .vinyl-crate-img {
+    .vinyl-crate-rail {
+      display: flex;
+      align-items: flex-end;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      overflow-y: visible;
+      padding: 24px 28px 14px 16px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(114, 72, 34, 0.38) transparent;
+    }
+    .vinyl-crate-rail::-webkit-scrollbar { height: 6px; }
+    .vinyl-crate-rail::-webkit-scrollbar-thumb {
+      background: rgba(114, 72, 34, 0.36);
+      border-radius: 999px;
+    }
+    .vinyl-sleeve-card {
+      position: relative;
+      isolation: isolate;
+      width: 112px;
+      height: 112px;
+      flex: 0 0 112px;
+      margin-left: -14px;
+      border-radius: 8px;
+      background: #f5ebd8;
+      border: 1.5px solid rgba(255, 250, 240, 0.85);
+      box-shadow: -3px 4px 10px rgba(56, 34, 14, 0.24);
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      transform: rotate(-2deg);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, margin-right 0.26s ease, border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .vinyl-sleeve-card:first-child { margin-left: 0; }
+    .vinyl-sleeve-card:nth-child(even) { transform: rotate(1.4deg); }
+    @media (hover: hover) {
+      .vinyl-sleeve-card:hover:not(.is-pulled) {
+        transform: translateY(-7px) rotate(0deg);
+        z-index: 12;
+        box-shadow: 0 8px 16px rgba(56, 34, 14, 0.28);
+      }
+    }
+    .vinyl-sleeve-card.is-pulled {
+      transform: translateY(-16px) rotate(0deg) scale(1.04);
+      z-index: 20;
+      margin-right: 22px;
+      border-color: #7c2320;
+      box-shadow: 0 12px 24px rgba(102, 32, 24, 0.34);
+    }
+    .vinyl-sleeve-disc {
       position: absolute;
-      inset: 0;
+      right: -8px;
+      top: 10px;
+      width: 92px;
+      height: 92px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #f3d79b 0 6%, #8a2c29 7% 25%, #1d1917 27% 46%, #2b2420 50%, #161311 72%, #29221d 76%, #14110f 100%);
+      box-shadow: 2px 3px 8px rgba(24, 14, 6, 0.36);
+      z-index: 0;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .vinyl-sleeve-card.is-pulled .vinyl-sleeve-disc {
+      transform: translateX(16px) rotate(28deg);
+    }
+    .vinyl-sleeve-face {
+      position: relative;
+      z-index: 2;
+      display: block;
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      pointer-events: none;
-      z-index: 1;
-      filter: drop-shadow(0 4px 8px rgba(82, 54, 24, 0.16));
-    }
-    .vinyl-crate-sleeves {
-      position: absolute;
-      left: 22px;
-      right: 16px;
-      top: 8px;
-      bottom: 54px;
-      z-index: 2;
-    }
-    .vinyl-crate-sleeve {
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 50px;
-      border-radius: 6px;
-      background: #fffaf0;
-      border: 1px solid rgba(122, 86, 48, 0.35);
-      box-shadow: 0 3px 8px rgba(56, 36, 16, 0.18);
+      border-radius: 7px;
       overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 5px;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      background: linear-gradient(135deg, #efe2c8, #d8be96);
     }
-    .vinyl-crate-sleeve:hover {
-      transform: translateY(-13px) rotate(-1.5deg) !important;
-      box-shadow: 0 8px 16px rgba(82, 42, 18, 0.26);
-      z-index: 10 !important;
-    }
-    .vinyl-crate-sleeve img {
-      width: 34px;
-      height: 34px;
-      border-radius: 4px;
+    .vinyl-sleeve-face img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      flex-shrink: 0;
+      display: block;
     }
-    .vinyl-crate-front-lip {
-      position: absolute;
-      left: 42px;
-      right: 12px;
-      bottom: 12px;
-      height: 44px;
-      border-radius: 4px;
-      background: linear-gradient(180deg, rgba(196, 146, 94, 0.92), rgba(164, 114, 68, 0.96));
-      border: 1px solid rgba(114, 72, 38, 0.45);
-      z-index: 5;
-      pointer-events: none;
+    .vinyl-sleeve-fallback {
+      width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.45);
+      font-size: 28px;
+      color: rgba(107, 72, 41, 0.55);
     }
-    .vinyl-crate-plaque {
-      font-family: var(--serif);
-      font-size: 9px;
-      letter-spacing: 0.12em;
-      color: #5b3b1e;
-      background: linear-gradient(180deg, #f3dc9e, #d5af63);
-      border: 1px solid rgba(122, 84, 34, 0.5);
-      padding: 1px 7px;
-      border-radius: 3px;
+    .vinyl-sleeve-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 16px 6px 5px;
+      background: linear-gradient(180deg, rgba(28, 18, 10, 0) 0%, rgba(28, 18, 10, 0.72) 48%, rgba(24, 15, 8, 0.88) 100%);
+      color: #fffaf0;
+    }
+    .vinyl-sleeve-name {
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .vinyl-sleeve-count {
+      font-size: 9.5px;
+      opacity: 0.82;
+      margin-top: 1px;
+    }
+    .vinyl-crate-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-top: 6px;
+      border-radius: 10px;
+      background: #fdf6e9;
+      border: 1px solid rgba(124, 35, 32, 0.24);
+      box-shadow: 0 3px 10px rgba(82, 48, 22, 0.08);
     }
     /* 歌单/单曲行迷你黑胶露边 */
     .vinyl-mini-sleeve {
@@ -3012,6 +3095,7 @@
       animation-play-state: running;
     }
     @media (max-width: 768px) {
+      .room-audio-card, #ra-panel-netease, #ne-account-list { min-width: 0; max-width: 100%; }
       .ne-turntable-card { flex-direction: column; align-items: stretch; gap: 10px; }
       .vinyl-deck-stage { width: 168px; margin: 0 auto; }
       .vinyl-crate-hero { flex-direction: column; text-align: center; }
@@ -8414,6 +8498,31 @@
       showToast(`开始播放 · ${ep.title}`);
     }
 
+    async function searchPublicPodcastsDirect(term) {
+      const queries = [
+        `https://itunes.apple.com/search?media=podcast&entity=podcast&country=cn&limit=10&term=${encodeURIComponent(term)}`,
+        `https://itunes.apple.com/search?media=podcast&entity=podcast&limit=10&term=${encodeURIComponent(term)}`,
+      ];
+      for (const url of queries) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const json = await res.json().catch(() => ({}));
+          const rows = (json.results || [])
+            .filter(item => item && item.feedUrl)
+            .map(item => ({
+              name: item.collectionName || item.trackName || '未命名播客',
+              artist: item.artistName || '',
+              feedUrl: item.feedUrl,
+              cover: item.artworkUrl600 || item.artworkUrl100 || '',
+              trackCount: item.trackCount || 0,
+            }));
+          if (rows.length) return rows;
+        } catch {}
+      }
+      return null;
+    }
+
     async function loadXiaoyuzhouEpisode(e) {
       if (e && e.preventDefault) e.preventDefault();
       const inp = document.getElementById('xyz-url-input');
@@ -8475,7 +8584,7 @@
         return;
       }
 
-      // 路径 4：播客节目名关键词搜索（iTunes → 官方 RSS 稳定直连）
+      // 路径 4：播客节目名关键词搜索（优先浏览器直连 iTunes 绕开云端 IP 429，失败再回落 Worker）
       setBusy(true, '搜索中…');
       const box = document.getElementById('xyz-browse-box');
       if (box) {
@@ -8483,11 +8592,15 @@
         box.innerHTML = `<div class="text-xs text-meta py-2 text-center">正在搜索「${escapeHtml(raw)}」公开播客节目…</div>`;
       }
       try {
-        const api = `${getPublicApiOrigin()}/api/audio/podcast-search?q=${encodeURIComponent(raw)}`;
-        const res = await fetch(api);
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
-        xyzSearchCache = Array.isArray(json.results) ? json.results : [];
+        let results = await searchPublicPodcastsDirect(raw);
+        if (!results) {
+          const api = `${getPublicApiOrigin()}/api/audio/podcast-search?q=${encodeURIComponent(raw)}`;
+          const res = await fetch(api);
+          const json = await res.json().catch(() => ({}));
+          if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
+          results = Array.isArray(json.results) ? json.results : [];
+        }
+        xyzSearchCache = results;
         if (!xyzSearchCache.length) {
           if (box) box.innerHTML = `<div class="text-xs text-meta py-2 text-center">未找到匹配「${escapeHtml(raw)}」的公开播客，可换个关键词或粘贴 RSS 链接</div>`;
           return;
@@ -8643,6 +8756,9 @@
     let neCurrentListHeading = '每日推荐';
     let neCurrentListShowBack = false;
     let neListExpanded = false;
+    let neListCollapsed = false;
+    let nePlaylistViewMode = 'crate'; // 'crate' | 'list'
+    let neSelectedCrateId = '';
     let neVolume = 0.8;
     let neMuted = false;
     let neScrubbing = false;
@@ -8674,6 +8790,8 @@
           volume: neVolume,
           muted: neMuted,
           listExpanded: neListExpanded,
+          listCollapsed: neListCollapsed,
+          playlistViewMode: nePlaylistViewMode,
           savedAt: now,
         };
         localStorage.setItem(ROOM_AUDIO_RUNTIME_KEY, JSON.stringify(payload));
@@ -8720,6 +8838,10 @@
         }
         neMuted = Boolean(s.muted);
         neListExpanded = Boolean(s.listExpanded);
+        neListCollapsed = Boolean(s.listCollapsed);
+        if (s.playlistViewMode === 'crate' || s.playlistViewMode === 'list') {
+          nePlaylistViewMode = s.playlistViewMode;
+        }
         applyNeVolumeUi();
         if (['daily', 'playlists', 'outchain'].includes(s.subView)) {
           neSubView = s.subView;
@@ -8806,8 +8928,6 @@
       }
       updateNeteasePlayingIndicators();
     }
-
-    let neCratePage = 0;
 
     function triggerVinylDropAnimation() {
       const disc = document.getElementById('ne-vinyl-disc');
@@ -9020,7 +9140,10 @@
       listEl?.classList.toggle('hidden', showOutchain);
       // 已登录且非外链视图时始终展示复古黑胶唱片机，待机也可随时感受手账仪式感
       playerEl?.classList.toggle('hidden', showOutchain);
-      if (listEl) listEl.classList.toggle('is-expanded', neListExpanded);
+      if (listEl) {
+        listEl.classList.toggle('is-expanded', neListExpanded && !neListCollapsed);
+        listEl.classList.toggle('is-collapsed', neListCollapsed);
+      }
     }
 
     function switchNeteaseSubView(view) {
@@ -9233,11 +9356,45 @@
       row.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    function stepVinylCratePage(delta) {
-      const pageSize = 4;
-      const totalPages = Math.max(1, Math.ceil(neUserPlaylists.length / pageSize));
-      neCratePage = (neCratePage + delta + totalPages) % totalPages;
+    function toggleNeteaseListCollapsed() {
+      neListCollapsed = !neListCollapsed;
+      const box = document.getElementById('ne-account-list');
+      if (box) {
+        box.classList.toggle('is-collapsed', neListCollapsed);
+        box.classList.toggle('is-expanded', neListExpanded && !neListCollapsed);
+      }
+      const btn = document.getElementById('ne-list-collapse-btn');
+      if (btn) btn.textContent = neListCollapsed ? '展开列表' : '收起列表';
+      saveRoomAudioRuntime(true);
+    }
+
+    function setNeteasePlaylistViewMode(mode) {
+      if (mode !== 'crate' && mode !== 'list') return;
+      nePlaylistViewMode = mode;
+      if (neListCollapsed) {
+        neListCollapsed = false;
+        const box = document.getElementById('ne-account-list');
+        if (box) box.classList.remove('is-collapsed');
+      }
       renderNeteasePlaylistsOverview();
+      saveRoomAudioRuntime(true);
+    }
+
+    function selectCratePlaylist(plId) {
+      const nextId = neSelectedCrateId === String(plId) ? '' : String(plId);
+      neSelectedCrateId = nextId;
+      const rail = document.getElementById('ne-vinyl-crate-rail');
+      const prevScrollLeft = rail ? rail.scrollLeft : 0;
+      renderNeteasePlaylistsOverview({ preserveScrollLeft: prevScrollLeft });
+    }
+
+    function handleVinylRailWheel(ev) {
+      const rail = ev.currentTarget;
+      if (!rail || rail.scrollWidth <= rail.clientWidth) return;
+      if (Math.abs(ev.deltaY) > Math.abs(ev.deltaX)) {
+        ev.preventDefault();
+        rail.scrollLeft += ev.deltaY;
+      }
     }
 
     async function playNeteasePlaylistDirectly(e, plId, plName) {
@@ -9262,58 +9419,80 @@
       }
     }
 
-    function renderNeteasePlaylistsOverview() {
+    function renderNeteasePlaylistsOverview({ preserveScrollLeft = null } = {}) {
       const box = document.getElementById('ne-account-list');
       if (!box) return;
-      box.scrollTop = 0;
+      if (preserveScrollLeft === null) box.scrollTop = 0;
+      box.classList.toggle('is-collapsed', neListCollapsed);
+      box.classList.toggle('is-expanded', neListExpanded && !neListCollapsed);
       if (!neUserPlaylists.length) {
         box.innerHTML = `<div class="text-xs text-meta py-3 text-center">暂无歌单</div>`;
         return;
       }
-      const pageSize = 4;
-      const totalPages = Math.max(1, Math.ceil(neUserPlaylists.length / pageSize));
-      if (neCratePage >= totalPages) neCratePage = 0;
-      const crateSlice = neUserPlaylists.slice(neCratePage * pageSize, neCratePage * pageSize + pageSize);
+      const selectedPl = neUserPlaylists.find(pl => String(pl.id) === String(neSelectedCrateId)) || null;
 
-      const sleevesHtml = crateSlice.map((pl, idx) => {
-        const topPx = idx * 13;
-        const scale = (0.9 + idx * 0.033).toFixed(3);
-        return `
-          <div class="vinyl-crate-sleeve" style="top:${topPx}px;transform:scale(${scale});z-index:${idx + 1}" onclick="openNeteaseUserPlaylist('${escapeHtml(pl.id)}', '${escapeHtml(pl.name)}')" title="打开「${escapeHtml(pl.name)}」">
-            ${pl.cover ? `<img src="${escapeHtml(pl.cover)}" alt="" />` : `<span class="vinyl-mini-sleeve-fallback" style="width:34px;height:34px">♪</span>`}
-            <div class="min-w-0 flex-1 text-left">
-              <div class="text-[10.5px] font-semibold truncate" style="color:var(--ink-strong)">${escapeHtml(pl.name)}</div>
-              <div class="text-[9.5px] text-meta truncate">${pl.trackCount} 首</div>
+      const headerHtml = `
+        <div class="room-pod-sticky-head flex flex-wrap items-center justify-between gap-2 text-[12px]" style="color:#5c4a38">
+          <span class="font-semibold truncate">我的歌单（${neUserPlaylists.length}）</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="ne-view-switch" role="tablist" aria-label="歌单展示视图">
+              <button type="button" id="ne-view-crate-btn" class="ne-view-btn ${nePlaylistViewMode === 'crate' ? 'on' : ''}" role="tab" aria-selected="${nePlaylistViewMode === 'crate'}" onclick="setNeteasePlaylistViewMode('crate')">箱子视图</button>
+              <button type="button" id="ne-view-list-btn" class="ne-view-btn ${nePlaylistViewMode === 'list' ? 'on' : ''}" role="tab" aria-selected="${nePlaylistViewMode === 'list'}" onclick="setNeteasePlaylistViewMode('list')">列表视图</button>
             </div>
-          </div>
-        `;
-      }).join('');
-
-      box.innerHTML = `
-        <div class="room-pod-sticky-head flex items-center justify-between gap-2 text-[12px]" style="color:#5c4a38">
-          <span class="font-semibold truncate">📦 复古音乐盒子 · 我的歌单（${neUserPlaylists.length}）</span>
-          <div class="flex items-center gap-2.5 shrink-0">
-            <button type="button" id="ne-list-expand-btn" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="toggleNeteaseListExpanded()">${neListExpanded ? '收起高度' : '展开列表'}</button>
+            <button type="button" id="ne-list-collapse-btn" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="toggleNeteaseListCollapsed()">${neListCollapsed ? '展开列表' : '收起列表'}</button>
             <button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="loadNeteaseSubViewData(true)">刷新</button>
           </div>
         </div>
-        <div class="vinyl-crate-hero">
-          <div class="vinyl-crate-box" title="悬停抽出唱片封套，点击打开歌单">
-            <img src="${VINYL_ASSETS.crate}" class="vinyl-crate-img" alt="水彩复古唱片收纳盒" />
-            <div class="vinyl-crate-sleeves">${sleevesHtml}</div>
+      `;
+
+      if (nePlaylistViewMode === 'crate') {
+        const sleevesHtml = neUserPlaylists.map(pl => {
+          const isPulled = selectedPl && String(selectedPl.id) === String(pl.id);
+          return `
+            <button type="button" class="vinyl-sleeve-card ${isPulled ? 'is-pulled' : ''}" data-crate-id="${escapeHtml(String(pl.id))}" onclick="selectCratePlaylist('${escapeHtml(String(pl.id))}')" aria-pressed="${isPulled ? 'true' : 'false'}" title="${escapeHtml(pl.name)}（${pl.trackCount} 首）">
+              <span class="vinyl-sleeve-disc" aria-hidden="true"></span>
+              <span class="vinyl-sleeve-face">
+                ${pl.cover ? `<img src="${escapeHtml(pl.cover)}" alt="" loading="lazy" />` : `<span class="vinyl-sleeve-fallback">♪</span>`}
+                <span class="vinyl-sleeve-caption">
+                  <span class="vinyl-sleeve-name">${escapeHtml(pl.name)}</span>
+                  <span class="vinyl-sleeve-count">${pl.trackCount} 首</span>
+                </span>
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        const actionBarHtml = selectedPl ? `
+          <div id="ne-crate-action-bar" class="vinyl-crate-action-bar">
+            <div class="min-w-0 flex-1">
+              <div class="text-[12.5px] font-semibold truncate" style="color:var(--ink-strong)">${escapeHtml(selectedPl.name)}</div>
+              <div class="text-[11px] text-meta truncate">${selectedPl.trackCount} 首 · ${escapeHtml(selectedPl.creator || '')}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" class="btn-ink py-1 px-2.5 text-xs" onclick="playNeteasePlaylistDirectly(event, '${escapeHtml(String(selectedPl.id))}', '${escapeHtml(selectedPl.name)}')">♪ 放上唱片机</button>
+              <button type="button" class="btn-soft py-1 px-2.5 text-xs" onclick="openNeteaseUserPlaylist('${escapeHtml(String(selectedPl.id))}', '${escapeHtml(selectedPl.name)}')">查看曲目</button>
+            </div>
           </div>
-          <div class="flex-1 min-w-0 space-y-1.5">
-            <div class="text-[13px] font-semibold" style="color:var(--ink-strong)">从音乐盒里抽一张黑胶吧</div>
-            <div class="text-[11.5px] text-meta leading-relaxed">悬停左侧盒子里的唱片封套可轻轻抽出；点任意歌单「♪ 放上唱片机」即可直接落针开转。</div>
-            ${totalPages > 1 ? `
-              <div class="flex items-center gap-2 pt-0.5">
-                <button type="button" class="btn-soft py-0.5 px-2 text-[11px]" onclick="stepVinylCratePage(-1)">‹ 上一叠</button>
-                <span class="text-[11px] text-meta">${neCratePage + 1} / ${totalPages}</span>
-                <button type="button" class="btn-soft py-0.5 px-2 text-[11px]" onclick="stepVinylCratePage(1)">下一叠 ›</button>
-              </div>
-            ` : ''}
+        ` : '';
+
+        box.innerHTML = `
+          ${headerHtml}
+          <div class="vinyl-crate-shelf">
+            <div id="ne-vinyl-crate-rail" class="vinyl-crate-rail" onwheel="handleVinylRailWheel(event)">
+              ${sleevesHtml}
+            </div>
           </div>
-        </div>
+          ${actionBarHtml}
+        `;
+        if (preserveScrollLeft !== null) {
+          const rail = document.getElementById('ne-vinyl-crate-rail');
+          if (rail) rail.scrollLeft = preserveScrollLeft;
+        }
+        return;
+      }
+
+      box.innerHTML = `
+        ${headerHtml}
         ${neUserPlaylists.map(pl => `
           <div class="room-pod-row" role="button" tabindex="0" onclick="openNeteaseUserPlaylist('${escapeHtml(pl.id)}', '${escapeHtml(pl.name)}')" onkeydown="if(event.key==='Enter')openNeteaseUserPlaylist('${escapeHtml(pl.id)}', '${escapeHtml(pl.name)}')">
             <span class="vinyl-mini-sleeve">
@@ -9362,12 +9541,14 @@
       const playingId = neQueue[neQueueIdx]?.id ? String(neQueue[neQueueIdx].id) : '';
       const hasCurrentInList = Boolean(playingId && neCurrentDisplayList.some(t => String(t.id) === playingId));
 
+      box.classList.toggle('is-collapsed', neListCollapsed);
+      box.classList.toggle('is-expanded', neListExpanded && !neListCollapsed);
       box.innerHTML = `
         <div class="room-pod-sticky-head flex items-center justify-between gap-2 text-[12px]" style="color:#5c4a38">
           <span class="font-semibold truncate">🎵 ${escapeHtml(neCurrentListHeading)}（${neCurrentDisplayList.length}）</span>
           <div class="flex items-center gap-2.5 shrink-0">
             ${hasCurrentInList ? `<button type="button" class="underline bg-transparent border-0 cursor-pointer" style="color:#7c2320" onclick="scrollToCurrentNeteaseTrack()">定位当前曲</button>` : ''}
-            <button type="button" id="ne-list-expand-btn" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="toggleNeteaseListExpanded()">${neListExpanded ? '收起高度' : '展开列表'}</button>
+            <button type="button" id="ne-list-collapse-btn" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="toggleNeteaseListCollapsed()">${neListCollapsed ? '展开列表' : '收起列表'}</button>
             ${showBack
               ? `<button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="renderNeteasePlaylistsOverview()">‹ 返回歌单</button>`
               : `<button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="loadNeteaseSubViewData(true)">刷新</button>`
