@@ -17,12 +17,124 @@ const KV_DIDA_TOKEN_KEY = "linkbun:dida:token";
 const KV_NETEASE_AUTH_KEY = "linkbun:netease:auth";
 const KV_IDEAS_KEY = "linkbun:ideas:v1";
 const KV_FLOMO_CFG_KEY = "linkbun:flomo:cfg";
+const KV_MEDIA_PREFIX = "linkbun:media:";
 
 const MAX_PAYLOAD_BYTES = 512 * 1024; // 512 KB for bookmarks
 const MAX_PLANNER_BYTES = 1536 * 1024; // 1.5 MB for timeline + DIY stickers + room tickets
 const MAX_IDEAS_BYTES = 1024 * 1024; // 1 MB for inspiration board notes
+const MAX_MEDIA_BYTES = 15 * 1024 * 1024; // 15 MB per uploaded image/video in KV
 const MAX_SITE_BYTES = 3 * 1024 * 1024; // 3 MB for single-file HTML with watercolor scenes
 const DIDA_MCP_ENDPOINT = "https://mcp.dida365.com";
+
+async function signMediaId(mediaId, secret) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw",
+    enc.encode(String(secret || "")),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const sigBuf = await crypto.subtle.sign("HMAC", key, enc.encode("linkbun-media:" + String(mediaId)));
+  return Array.from(new Uint8Array(sigBuf)).slice(0, 16).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function isSafePublicUrl(rawUrl) {
+  try {
+    const u = new URL(String(rawUrl || "").trim());
+    if (u.protocol !== "http:" && u.protocol !== "https:") return null;
+    const h = u.hostname.toLowerCase();
+    if (
+      h === "localhost" ||
+      h === "127.0.0.1" ||
+      h === "0.0.0.0" ||
+      h === "::1" ||
+      h.endsWith(".local") ||
+      h.endsWith(".internal") ||
+      /^10\./.test(h) ||
+      /^192\.168\./.test(h) ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(h) ||
+      /^169\.254\./.test(h)
+    ) {
+      return null;
+    }
+    return u;
+  } catch {
+    return null;
+  }
+}
+
+function decodeHtmlEntitiesBasic(str) {
+  return String(str || "")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&#(\d+);/g, (_, n) => {
+      const code = parseInt(n, 10);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : _;
+    })
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+async function fetchLinkPreview(rawUrl) {
+  const u = isSafePublicUrl(rawUrl);
+  if (!u) throw new Error("请输入有效的公网 http/https 链接");
+  const host = u.hostname.replace(/^www\./, "");
+  const fallback = { url: u.toString(), title: host, host, image: "" };
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 5500);
+    const resp = await fetch(u.toString(), {
+      method: "GET",
+      redirect: "follow",
+      signal: ctrl.signal,
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+      },
+    });
+    clearTimeout(timer);
+    if (!resp.ok) return fallback;
+    const ct = (resp.headers.get("content-type") || "").toLowerCase();
+    if (!ct.includes("text/html") && !ct.includes("application/xhtml")) return fallback;
+    const reader = resp.body && resp.body.getReader ? resp.body.getReader() : null;
+    let html = "";
+    if (reader) {
+      const dec = new TextDecoder("utf-8", { fatal: false });
+      let total = 0;
+      while (total < 65536) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        total += value.byteLength;
+        html += dec.decode(value, { stream: true });
+      }
+      try { await reader.cancel(); } catch {}
+    } else {
+      html = (await resp.text()).slice(0, 65536);
+    }
+    const ogTitle =
+      html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i)?.[1] ||
+      html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:title["']/i)?.[1] ||
+      html.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1] ||
+      "";
+    let ogImage =
+      html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)?.[1] ||
+      html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i)?.[1] ||
+      "";
+    if (ogImage && ogImage.startsWith("//")) ogImage = u.protocol + ogImage;
+    else if (ogImage && ogImage.startsWith("/")) ogImage = u.origin + ogImage;
+    if (ogImage && !/^https?:\/\//i.test(ogImage)) ogImage = "";
+    const title = decodeHtmlEntitiesBasic(ogTitle).slice(0, 120) || host;
+    return { url: u.toString(), title, host, image: ogImage };
+  } catch {
+    return fallback;
+  }
+}
 
 function flomoMd5Hex(str) {
   const bytes = new TextEncoder().encode(String(str));
@@ -1202,7 +1314,69 @@ export default {
 
     // 公开健康检查（不暴露数据）
     if (url.pathname === "/health") {
-      return jsonResponse({ ok: true, service: "linkbun", version: 9, features: ["bookmarks", "planner", "dida-mcp", "room", "podcast-rss", "netease-auth", "ideas", "flomo"] }, 200, env, request);
+      return jsonResponse({ ok: true, service: "linkbun", version: 10, features: ["bookmarks", "planner", "dida-mcp", "room", "podcast-rss", "netease-auth", "ideas", "flomo", "media", "link-preview"] }, 200, env, request);
+    }
+
+    // 私有签名媒体读取（<img> / <video> 直连，使用 HMAC 签名鉴权，支持视频 Range 分片拖动）
+    if (url.pathname.startsWith("/api/media/") && request.method === "GET") {
+      if (!env.LINKBUN_KV || !env.SYNC_SECRET) {
+        return jsonResponse({ ok: false, error: "Media service not configured" }, 503, env, request);
+      }
+      const mediaId = decodeURIComponent(url.pathname.slice("/api/media/".length)).trim();
+      if (!/^[a-zA-Z0-9_-]{8,64}$/.test(mediaId)) {
+        return jsonResponse({ ok: false, error: "Invalid media ID" }, 400, env, request);
+      }
+      const sig = (url.searchParams.get("sig") || "").trim();
+      const expectedSig = await signMediaId(mediaId, env.SYNC_SECRET);
+      const bearer = extractBearerToken(request);
+      const bearerOk = bearer ? await verifySecret(bearer, env.SYNC_SECRET) : false;
+      const sigOk = sig.length === expectedSig.length && (await verifySecret(sig, expectedSig));
+      if (!sigOk && !bearerOk) {
+        return jsonResponse({ ok: false, error: "媒体访问签名无效（Unauthorized）" }, 401, env, request);
+      }
+      const kvRes = await env.LINKBUN_KV.getWithMetadata(KV_MEDIA_PREFIX + mediaId, "arrayBuffer");
+      if (!kvRes || !kvRes.value) {
+        return jsonResponse({ ok: false, error: "媒体文件不存在" }, 404, env, request);
+      }
+      const buf = kvRes.value;
+      const totalLen = buf.byteLength;
+      const contentType = (kvRes.metadata && kvRes.metadata.contentType) || "application/octet-stream";
+      const baseHeaders = {
+        "Content-Type": contentType,
+        "Accept-Ranges": "bytes",
+        "Cache-Control": "private, max-age=604800",
+        ...corsHeaders(env, request),
+      };
+      const rangeHeader = request.headers.get("Range");
+      if (rangeHeader && /^bytes=\d*-\d*$/i.test(rangeHeader.trim())) {
+        const [, startStr, endStr] = rangeHeader.trim().match(/^bytes=(\d*)-(\d*)$/i);
+        let start = startStr ? parseInt(startStr, 10) : 0;
+        let end = endStr ? parseInt(endStr, 10) : totalLen - 1;
+        if (Number.isNaN(start)) start = 0;
+        if (Number.isNaN(end) || end >= totalLen) end = totalLen - 1;
+        if (start > end || start >= totalLen) {
+          return new Response(null, {
+            status: 416,
+            headers: { ...baseHeaders, "Content-Range": `bytes */${totalLen}` },
+          });
+        }
+        const slice = buf.slice(start, end + 1);
+        return new Response(slice, {
+          status: 206,
+          headers: {
+            ...baseHeaders,
+            "Content-Range": `bytes ${start}-${end}/${totalLen}`,
+            "Content-Length": String(slice.byteLength),
+          },
+        });
+      }
+      return new Response(buf, {
+        status: 200,
+        headers: {
+          ...baseHeaders,
+          "Content-Length": String(totalLen),
+        },
+      });
     }
 
     // 公开白名单只读代理：解析小宇宙单集公开音频元数据（仅限 xiaoyuzhoufm.com/episode/*）
@@ -1244,6 +1418,9 @@ export default {
       url.pathname === "/api/site" ||
       url.pathname === "/api/planner" ||
       url.pathname === "/api/ideas" ||
+      url.pathname === "/api/media" ||
+      url.pathname.startsWith("/api/media/") ||
+      url.pathname === "/api/link-preview" ||
       url.pathname.startsWith("/api/flomo/") ||
       url.pathname.startsWith("/api/dida/") ||
       url.pathname.startsWith("/api/netease/");
@@ -1307,6 +1484,98 @@ export default {
       }
 
       return jsonResponse({ ok: false, error: "Method Not Allowed" }, 405, env, request);
+    }
+
+    // 2.6.5 私有媒体上传与清理（图片 / 短视频，单文件 <= 15MB，存独立 KV Key）
+    if (url.pathname === "/api/media" && request.method === "POST") {
+      const allowedMime = new Set([
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/gif",
+        "image/avif",
+        "video/mp4",
+        "video/webm",
+        "video/quicktime",
+      ]);
+      let fileBytes = null;
+      let contentType = "";
+      let fileName = "";
+      const reqCt = (request.headers.get("Content-Type") || "").toLowerCase();
+      if (reqCt.includes("multipart/form-data")) {
+        let fd;
+        try {
+          fd = await request.formData();
+        } catch {
+          return jsonResponse({ ok: false, error: "无法解析上传表单" }, 400, env, request);
+        }
+        const f = fd.get("file");
+        if (!f || typeof f.arrayBuffer !== "function") {
+          return jsonResponse({ ok: false, error: "缺少上传文件（file）" }, 400, env, request);
+        }
+        contentType = String(f.type || "").split(";")[0].trim().toLowerCase();
+        fileName = String(f.name || "").slice(0, 120);
+        fileBytes = await f.arrayBuffer();
+      } else {
+        contentType = reqCt.split(";")[0].trim();
+        fileName = decodeURIComponent(request.headers.get("X-File-Name") || "").slice(0, 120);
+        fileBytes = await request.arrayBuffer();
+      }
+      if (!allowedMime.has(contentType)) {
+        return jsonResponse({ ok: false, error: `不支持的媒体类型：${contentType || "未知"}` }, 415, env, request);
+      }
+      if (!fileBytes || fileBytes.byteLength === 0) {
+        return jsonResponse({ ok: false, error: "上传文件内容为空" }, 400, env, request);
+      }
+      if (fileBytes.byteLength > MAX_MEDIA_BYTES) {
+        return jsonResponse({ ok: false, error: "单个媒体文件不能超过 15 MB（大视频建议直接贴链接）" }, 413, env, request);
+      }
+      const randBytes = new Uint8Array(8);
+      crypto.getRandomValues(randBytes);
+      const randHex = Array.from(randBytes).map(b => b.toString(16).padStart(2, "0")).join("");
+      const mediaId = `m_${Date.now().toString(36)}_${randHex}`;
+      await env.LINKBUN_KV.put(KV_MEDIA_PREFIX + mediaId, fileBytes, {
+        metadata: {
+          contentType,
+          size: fileBytes.byteLength,
+          name: fileName,
+          createdAt: Date.now(),
+        },
+      });
+      const sig = await signMediaId(mediaId, env.SYNC_SECRET);
+      return jsonResponse({
+        ok: true,
+        mediaId,
+        url: `/api/media/${mediaId}?sig=${sig}`,
+        contentType,
+        size: fileBytes.byteLength,
+        name: fileName,
+      }, 200, env, request);
+    }
+
+    if (url.pathname.startsWith("/api/media/") && request.method === "DELETE") {
+      const mediaId = decodeURIComponent(url.pathname.slice("/api/media/".length)).trim();
+      if (!/^[a-zA-Z0-9_-]{8,64}$/.test(mediaId)) {
+        return jsonResponse({ ok: false, error: "Invalid media ID" }, 400, env, request);
+      }
+      await env.LINKBUN_KV.delete(KV_MEDIA_PREFIX + mediaId);
+      return jsonResponse({ ok: true, deleted: mediaId }, 200, env, request);
+    }
+
+    // 2.6.6 网页链接轻预览（提取 <title> / og:title 与域名）
+    if (url.pathname === "/api/link-preview" && request.method === "POST") {
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return jsonResponse({ ok: false, error: "请求体不是合法 JSON" }, 400, env, request);
+      }
+      try {
+        const meta = await fetchLinkPreview(body && body.url);
+        return jsonResponse({ ok: true, ...meta }, 200, env, request);
+      } catch (err) {
+        return jsonResponse({ ok: false, error: err.message || "链接解析失败" }, 400, env, request);
+      }
     }
 
     // 2.7 flomo 双向同步代理（写入官方 Webhook + 可选私有 Token 拉取）

@@ -3359,6 +3359,227 @@
       transition: background 0.14s, color 0.14s;
     }
     .idea-act-btn:hover { background: rgba(138, 110, 74, 0.12); color: #7c2320; }
+    /* 灵感面板多媒体附件（图片 / 视频 / 链接 + 灯箱） */
+    .ideas-capture-card.is-file-over {
+      border-color: #9b2220;
+      background: rgba(255, 250, 242, 0.98);
+      box-shadow: 0 0 0 3px rgba(155, 34, 32, 0.12);
+    }
+    .idea-media-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .idea-media-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(138, 110, 74, 0.24);
+      background: rgba(255, 252, 245, 0.85);
+      color: #5c4632;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+    }
+    .idea-media-btn:hover {
+      background: rgba(246, 236, 219, 0.98);
+      border-color: rgba(155, 34, 32, 0.35);
+      color: #7c2320;
+    }
+    .idea-url-pop {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px dashed rgba(138, 110, 74, 0.32);
+      background: rgba(247, 239, 224, 0.65);
+    }
+    .idea-url-pop.hidden { display: none; }
+    .idea-draft-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .idea-draft-list:empty { display: none; }
+    .idea-draft-chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 24px 4px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(138, 110, 74, 0.22);
+      background: rgba(255, 253, 248, 0.96);
+      font-size: 11.5px;
+      color: #5a4532;
+      max-width: 240px;
+    }
+    .idea-draft-chip.is-img {
+      padding: 3px;
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .idea-draft-chip.is-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 7px;
+      display: block;
+    }
+    .idea-draft-rm {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(45, 34, 24, 0.72);
+      color: #fff;
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .idea-att-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .idea-att-images {
+      display: grid;
+      gap: 5px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .idea-att-images.cnt-1 { grid-template-columns: 1fr; }
+    .idea-att-images.cnt-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .idea-att-img-btn {
+      position: relative;
+      padding: 0;
+      border: 1px solid rgba(138, 110, 74, 0.18);
+      border-radius: 9px;
+      overflow: hidden;
+      background: rgba(244, 236, 223, 0.7);
+      cursor: zoom-in;
+      aspect-ratio: 1 / 1;
+      display: block;
+    }
+    .idea-att-images.cnt-1 .idea-att-img-btn {
+      aspect-ratio: auto;
+      max-height: 175px;
+    }
+    .idea-att-img-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+    .idea-att-img-btn:hover img { transform: scale(1.03); }
+    .idea-att-video-box {
+      border-radius: 10px;
+      border: 1px solid rgba(138, 110, 74, 0.2);
+      background: rgba(247, 239, 224, 0.6);
+      overflow: hidden;
+    }
+    .idea-att-video-box video {
+      width: 100%;
+      max-height: 175px;
+      background: #1d1712;
+      display: block;
+    }
+    .idea-att-video-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      cursor: pointer;
+      transition: background 0.14s;
+    }
+    .idea-att-video-card:hover { background: rgba(240, 228, 206, 0.85); }
+    .idea-att-video-play {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: #7c2320;
+      color: #fffaf0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .idea-att-link {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      border: 1px solid rgba(138, 110, 74, 0.2);
+      background: rgba(248, 241, 229, 0.72);
+      color: #4f3a27;
+      text-decoration: none;
+      font-size: 11.5px;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .idea-att-link:hover {
+      background: rgba(243, 232, 212, 0.96);
+      border-color: rgba(155, 34, 32, 0.35);
+      color: #7c2320;
+    }
+    .idea-swipe-media-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+    .idea-swipe-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid rgba(138, 110, 74, 0.22);
+      flex-shrink: 0;
+    }
+    .idea-lightbox-stage {
+      max-width: min(92vw, 860px);
+      width: 100%;
+      background: rgba(30, 23, 18, 0.94);
+      border: 1px solid rgba(255, 244, 226, 0.16);
+      border-radius: 18px;
+      padding: 14px;
+      color: #f6efe2;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .idea-lightbox-media {
+      width: 100%;
+      max-height: 74vh;
+      border-radius: 12px;
+      object-fit: contain;
+      background: #120e0b;
+      display: block;
+      margin: 0 auto;
+    }
+    .idea-lightbox-iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 72vh;
+      border: 0;
+      border-radius: 12px;
+      background: #000;
+      display: block;
+    }
     @media (max-width: 960px) {
       .ideas-top-grid { grid-template-columns: 1fr; }
       .ideas-board { grid-template-columns: 1fr; }
@@ -4091,12 +4312,31 @@
                 <!-- 上半区：① 随手记（左） + ② 翻一张旧灵感动效区（右） -->
                 <div class="ideas-top-grid">
                   <!-- ① 随手记 -->
-                  <div class="ideas-capture-card">
+                  <div id="idea-capture-card" class="ideas-capture-card" ondragover="onIdeaCaptureDragOver(event)" ondragleave="onIdeaCaptureDragLeave(event)" ondrop="onIdeaCaptureDrop(event)">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-xs font-semibold tracking-wide" style="color:#6e4f32">✦ 随手记 · 先不分类</span>
-                      <span class="text-[11px] text-meta">直接写 #标签 自动归档 · Enter 存，Shift+Enter 换行</span>
+                      <span class="text-[11px] text-meta">支持 #标签 · Cmd+V 贴图 · 拖入图片/短视频 · Enter 存</span>
                     </div>
-                    <textarea id="idea-quick-input" class="ideas-capture-input" placeholder="刚想到什么？写一句直接存，比如：Dot 那期从我练韩语切进去 #视频选题" onkeydown="handleIdeaQuickKeydown(event)"></textarea>
+                    <textarea id="idea-quick-input" class="ideas-capture-input" placeholder="刚想到什么？写一句、贴张截图、或直接粘贴链接/视频…" onkeydown="handleIdeaQuickKeydown(event)" onpaste="handleIdeaPaste(event, 'quick')"></textarea>
+                    <!-- 多媒体工具栏（图片 / 视频 / 链接） -->
+                    <div class="idea-media-bar">
+                      <button type="button" class="idea-media-btn" onclick="triggerIdeaFilePicker('quick', 'image')" title="上传图片（也支持 Cmd+V 粘贴或拖入）">🖼️ 图片</button>
+                      <button type="button" class="idea-media-btn" onclick="toggleIdeaInlineComposer('quick', 'video')" title="上传短视频或贴 B站/YouTube/直链">🎬 视频</button>
+                      <button type="button" class="idea-media-btn" onclick="toggleIdeaInlineComposer('quick', 'link')" title="添加网页链接卡片">🔗 链接</button>
+                      <span id="idea-quick-upload-status" class="text-[11px] text-meta ml-auto"></span>
+                    </div>
+                    <input id="idea-quick-img-input" type="file" accept="image/*" multiple class="hidden" onchange="handleIdeaFileInputChange(event, 'quick', 'image')" />
+                    <input id="idea-quick-vid-input" type="file" accept="video/mp4,video/webm,video/quicktime" class="hidden" onchange="handleIdeaFileInputChange(event, 'quick', 'video')" />
+                    <!-- 视频/链接内联插入条 -->
+                    <div id="idea-quick-url-pop" class="idea-url-pop hidden">
+                      <input id="idea-quick-url-val" type="url" class="atelier-input py-1 px-2.5 text-xs flex-1 min-w-[180px]" placeholder="粘贴链接地址…" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmIdeaInlineUrl('quick');}" />
+                      <input id="idea-quick-url-title" type="text" class="atelier-input py-1 px-2.5 text-xs" style="width:130px" placeholder="标题（选填）" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmIdeaInlineUrl('quick');}" />
+                      <button type="button" id="idea-quick-vid-local-btn" class="btn-soft py-1 px-2.5 text-xs hidden" onclick="triggerIdeaFilePicker('quick', 'video')">上传本地视频</button>
+                      <button type="button" class="btn-ink py-1 px-3 text-xs" onclick="confirmIdeaInlineUrl('quick')">添加</button>
+                      <button type="button" class="btn-soft py-1 px-2 text-xs" onclick="closeIdeaInlineComposer('quick')">取消</button>
+                    </div>
+                    <!-- 待发附件预览条 -->
+                    <div id="idea-quick-draft-list" class="idea-draft-list"></div>
                     <div class="flex flex-wrap items-center justify-between gap-2">
                       <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer select-none" style="color:#5c4a38">
                         <input id="idea-auto-flomo" type="checkbox" class="brown-checkbox" style="width:15px;height:15px;flex-basis:15px" onchange="toggleIdeaAutoFlomo(this.checked)" />
@@ -4863,12 +5103,28 @@
 
   <!-- 灵感编辑弹窗 -->
   <div id="idea-edit-backdrop" class="sync-backdrop hidden" style="z-index:67" onclick="if (event.target === this) closeIdeaEditModal()">
-    <div class="sync-modal space-y-3" style="max-width:440px" role="dialog" aria-modal="true" aria-labelledby="idea-edit-title">
+    <div class="sync-modal space-y-3" style="max-width:500px" role="dialog" aria-modal="true" aria-labelledby="idea-edit-title">
       <div class="flex items-center justify-between">
         <h3 id="idea-edit-title" class="text-sm font-semibold" style="color:var(--ink-strong)">编辑灵感卡片</h3>
         <button type="button" class="btn-soft py-1 px-2.5 text-xs" onclick="closeIdeaEditModal()">关闭</button>
       </div>
-      <textarea id="idea-edit-textarea" class="ideas-capture-input" style="min-height:130px"></textarea>
+      <textarea id="idea-edit-textarea" class="ideas-capture-input" style="min-height:110px" onpaste="handleIdeaPaste(event, 'edit')"></textarea>
+      <div class="idea-media-bar">
+        <button type="button" class="idea-media-btn" onclick="triggerIdeaFilePicker('edit', 'image')">🖼️ 图片</button>
+        <button type="button" class="idea-media-btn" onclick="toggleIdeaInlineComposer('edit', 'video')">🎬 视频</button>
+        <button type="button" class="idea-media-btn" onclick="toggleIdeaInlineComposer('edit', 'link')">🔗 链接</button>
+        <span id="idea-edit-upload-status" class="text-[11px] text-meta ml-auto"></span>
+      </div>
+      <input id="idea-edit-img-input" type="file" accept="image/*" multiple class="hidden" onchange="handleIdeaFileInputChange(event, 'edit', 'image')" />
+      <input id="idea-edit-vid-input" type="file" accept="video/mp4,video/webm,video/quicktime" class="hidden" onchange="handleIdeaFileInputChange(event, 'edit', 'video')" />
+      <div id="idea-edit-url-pop" class="idea-url-pop hidden">
+        <input id="idea-edit-url-val" type="url" class="atelier-input py-1 px-2.5 text-xs flex-1 min-w-[160px]" placeholder="粘贴链接地址…" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmIdeaInlineUrl('edit');}" />
+        <input id="idea-edit-url-title" type="text" class="atelier-input py-1 px-2.5 text-xs" style="width:110px" placeholder="标题（选填）" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmIdeaInlineUrl('edit');}" />
+        <button type="button" id="idea-edit-vid-local-btn" class="btn-soft py-1 px-2 text-xs hidden" onclick="triggerIdeaFilePicker('edit', 'video')">本地视频</button>
+        <button type="button" class="btn-ink py-1 px-2.5 text-xs" onclick="confirmIdeaInlineUrl('edit')">添加</button>
+        <button type="button" class="btn-soft py-1 px-2 text-xs" onclick="closeIdeaInlineComposer('edit')">取消</button>
+      </div>
+      <div id="idea-edit-draft-list" class="idea-draft-list"></div>
       <div class="flex items-center justify-between gap-2">
         <select id="idea-edit-status" class="atelier-input py-1 px-2 text-xs" style="width:auto">
           <option value="inbox">📥 未整理</option>
@@ -4880,6 +5136,22 @@
           <button type="button" class="btn-ink py-1.5 px-4 text-xs" onclick="saveIdeaEditModal()">保存修改</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- 灵感多媒体灯箱（图片大图切换 / 视频播放） -->
+  <div id="idea-lightbox-backdrop" class="sync-backdrop hidden" style="z-index:75;background:rgba(20,15,11,0.78)" onclick="if (event.target === this) closeIdeaLightbox()">
+    <div class="idea-lightbox-stage space-y-3" role="dialog" aria-modal="true" aria-label="灵感媒体预览">
+      <div class="flex items-center justify-between gap-3">
+        <div id="idea-lightbox-title" class="text-xs font-medium truncate opacity-90">媒体预览</div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="idea-lightbox-open" href="#" target="_blank" rel="noopener noreferrer" class="btn-soft py-1 px-2.5 text-xs hidden">新窗口打开</a>
+          <button type="button" id="idea-lightbox-prev" class="btn-soft py-1 px-2.5 text-xs hidden" onclick="stepIdeaLightbox(-1)">‹ 上一张</button>
+          <button type="button" id="idea-lightbox-next" class="btn-soft py-1 px-2.5 text-xs hidden" onclick="stepIdeaLightbox(1)">下一张 ›</button>
+          <button type="button" class="btn-soft py-1 px-2.5 text-xs" onclick="closeIdeaLightbox()">关闭</button>
+        </div>
+      </div>
+      <div id="idea-lightbox-body"></div>
     </div>
   </div>
 
@@ -10966,18 +11238,547 @@
       }
     }
 
+    /* ---- 灵感多媒体附件（图片 / 视频 / 链接）与灯箱 ---- */
+    const ideaDraftAttachments = { quick: [], edit: [] };
+    const ideaInlineMode = { quick: '', edit: '' };
+    let ideaLightboxState = { items: [], index: 0 };
+
+    function resolveIdeaMediaUrl(url) {
+      const s = String(url || '').trim();
+      if (!s) return '';
+      if (s.startsWith('/api/media/') && cloudCfg?.endpoint) {
+        return cloudCfg.endpoint.replace(/\/+$/, '') + s;
+      }
+      return s;
+    }
+
+    function parseVideoMetaFromUrl(rawUrl) {
+      const s = String(rawUrl || '').trim();
+      let u;
+      try { u = new URL(s); } catch { return null; }
+      const host = u.hostname.toLowerCase();
+      // B站
+      const bvMatch = s.match(/BV[0-9A-Za-z]{10}/);
+      if (host.includes('bilibili.com') || host.includes('b23.tv')) {
+        return {
+          isVideo: true,
+          platform: 'B站',
+          embedUrl: bvMatch ? `https://player.bilibili.com/player.html?bvid=${bvMatch[0]}&high_quality=1&autoplay=1` : '',
+          host: 'bilibili.com',
+        };
+      }
+      // YouTube
+      if (host.includes('youtube.com') || host === 'youtu.be') {
+        let vid = '';
+        if (host === 'youtu.be') vid = u.pathname.slice(1).split('/')[0];
+        else if (u.pathname.startsWith('/shorts/')) vid = u.pathname.split('/')[2] || '';
+        else if (u.pathname.startsWith('/embed/')) vid = u.pathname.split('/')[2] || '';
+        else vid = u.searchParams.get('v') || '';
+        return {
+          isVideo: true,
+          platform: 'YouTube',
+          embedUrl: vid ? `https://www.youtube.com/embed/${encodeURIComponent(vid)}?autoplay=1` : '',
+          host: 'youtube.com',
+        };
+      }
+      if (host.includes('xiaohongshu.com') || host.includes('xhslink.com')) {
+        return { isVideo: false, platform: '小红书', embedUrl: '', host: 'xiaohongshu.com' };
+      }
+      if (host.includes('douyin.com') || host.includes('iesdouyin.com')) {
+        return { isVideo: true, platform: '抖音', embedUrl: '', host: 'douyin.com' };
+      }
+      if (/\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(u.pathname)) {
+        return { isVideo: true, platform: '视频直链', directVideo: true, embedUrl: '', host: u.hostname.replace(/^www\./, '') };
+      }
+      return null;
+    }
+
+    function setIdeaUploadStatus(scope, msg) {
+      const el = document.getElementById(`idea-${scope}-upload-status`);
+      if (el) el.textContent = msg || '';
+    }
+
+    function renderIdeaDraftList(scope) {
+      const box = document.getElementById(`idea-${scope}-draft-list`);
+      if (!box) return;
+      const list = ideaDraftAttachments[scope] || [];
+      box.innerHTML = list.map((att, idx) => {
+        if (att.type === 'image') {
+          return `
+            <div class="idea-draft-chip is-img" title="${escapeHtml(att.title || '图片')}">
+              <img src="${escapeHtml(resolveIdeaMediaUrl(att.url))}" alt="待上传图片" />
+              <button type="button" class="idea-draft-rm" onclick="removeIdeaDraftAttachment('${scope}', ${idx})" title="移除">×</button>
+            </div>
+          `;
+        }
+        const icon = att.type === 'video' ? '🎬' : '🔗';
+        const label = att.title || att.platform || att.url;
+        return `
+          <div class="idea-draft-chip" title="${escapeHtml(att.url)}">
+            <span>${icon}</span>
+            <span class="truncate">${escapeHtml(label)}</span>
+            <button type="button" class="idea-draft-rm" onclick="removeIdeaDraftAttachment('${scope}', ${idx})" title="移除">×</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function removeIdeaDraftAttachment(scope, idx) {
+      const list = ideaDraftAttachments[scope];
+      if (!Array.isArray(list) || idx < 0 || idx >= list.length) return;
+      const [removed] = list.splice(idx, 1);
+      // 仅在 quick 草稿中立即清理云端文件；edit 模式在点击保存时再按差异清理
+      if (scope === 'quick' && removed?.mediaId) {
+        deleteIdeaCloudMedia(removed.mediaId);
+      }
+      renderIdeaDraftList(scope);
+    }
+
+    async function deleteIdeaCloudMedia(mediaId) {
+      if (!mediaId || !cloudCfg?.endpoint || !cloudCfg?.secret) return;
+      try {
+        await fetch(`${cloudCfg.endpoint.replace(/\/+$/, '')}/api/media/${encodeURIComponent(mediaId)}`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${cloudCfg.secret}` },
+        });
+      } catch {}
+    }
+
+    function triggerIdeaFilePicker(scope, kind) {
+      const inp = document.getElementById(`idea-${scope}-${kind === 'video' ? 'vid' : 'img'}-input`);
+      if (inp) {
+        inp.value = '';
+        inp.click();
+      }
+    }
+
+    function toggleIdeaInlineComposer(scope, mode) {
+      const pop = document.getElementById(`idea-${scope}-url-pop`);
+      const urlInp = document.getElementById(`idea-${scope}-url-val`);
+      const titleInp = document.getElementById(`idea-${scope}-url-title`);
+      const localBtn = document.getElementById(`idea-${scope}-vid-local-btn`);
+      if (!pop) return;
+      if (ideaInlineMode[scope] === mode && !pop.classList.contains('hidden')) {
+        closeIdeaInlineComposer(scope);
+        return;
+      }
+      ideaInlineMode[scope] = mode;
+      pop.classList.remove('hidden');
+      if (localBtn) localBtn.classList.toggle('hidden', mode !== 'video');
+      if (urlInp) {
+        urlInp.value = '';
+        urlInp.placeholder = mode === 'video'
+          ? '贴 B站 / YouTube / 抖音 / .mp4 链接，或点右侧传本地视频…'
+          : '粘贴网页链接 https://…';
+        setTimeout(() => urlInp.focus(), 15);
+      }
+      if (titleInp) titleInp.value = '';
+    }
+
+    function closeIdeaInlineComposer(scope) {
+      ideaInlineMode[scope] = '';
+      document.getElementById(`idea-${scope}-url-pop`)?.classList.add('hidden');
+    }
+
+    async function fetchIdeaLinkTitle(rawUrl) {
+      let host = rawUrl;
+      try { host = new URL(rawUrl).hostname.replace(/^www\./, ''); } catch {}
+      if (!cloudCfg?.endpoint || !cloudCfg?.secret) {
+        return { url: rawUrl, title: host, host, image: '' };
+      }
+      try {
+        const res = await fetch(`${cloudCfg.endpoint.replace(/\/+$/, '')}/api/link-preview`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cloudCfg.secret}` },
+          body: JSON.stringify({ url: rawUrl }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.ok) return { url: json.url || rawUrl, title: json.title || host, host: json.host || host, image: json.image || '' };
+      } catch {}
+      return { url: rawUrl, title: host, host, image: '' };
+    }
+
+    async function confirmIdeaInlineUrl(scope) {
+      const mode = ideaInlineMode[scope] || 'link';
+      const urlInp = document.getElementById(`idea-${scope}-url-val`);
+      const titleInp = document.getElementById(`idea-${scope}-url-title`);
+      let raw = (urlInp?.value || '').trim();
+      const customTitle = (titleInp?.value || '').trim();
+      if (!raw) { showToast('请先粘贴链接地址'); urlInp?.focus(); return; }
+      if (!/^https?:\/\//i.test(raw)) raw = 'https://' + raw;
+      try { new URL(raw); } catch { showToast('链接格式不正确'); return; }
+
+      setIdeaUploadStatus(scope, '正在解析链接…');
+      const vMeta = parseVideoMetaFromUrl(raw);
+      const isVid = mode === 'video' || Boolean(vMeta?.isVideo);
+      let resolvedTitle = customTitle;
+      let host = '';
+      try { host = new URL(raw).hostname.replace(/^www\./, ''); } catch {}
+      if (!resolvedTitle && !vMeta?.directVideo) {
+        const preview = await fetchIdeaLinkTitle(raw);
+        resolvedTitle = preview.title || host;
+        host = preview.host || host;
+      }
+      setIdeaUploadStatus(scope, '');
+
+      ideaDraftAttachments[scope].push({
+        id: 'att-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        type: isVid ? 'video' : 'link',
+        url: raw,
+        title: resolvedTitle || host || raw,
+        host: host || vMeta?.host || '',
+        platform: vMeta?.platform || '',
+        embedUrl: vMeta?.embedUrl || '',
+        directVideo: Boolean(vMeta?.directVideo),
+      });
+      closeIdeaInlineComposer(scope);
+      renderIdeaDraftList(scope);
+      showToast(isVid ? '已添加视频附件' : '已添加链接卡片');
+    }
+
+    async function compressIdeaImage(file) {
+      if (file.type === 'image/gif') {
+        return { blob: file, mime: 'image/gif', name: file.name || 'image.gif' };
+      }
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const objUrl = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(objUrl);
+          const maxSide = 1440;
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (w > maxSide || h > maxSide) {
+            const ratio = Math.min(maxSide / w, maxSide / h);
+            w = Math.max(1, Math.round(w * ratio));
+            h = Math.max(1, Math.round(h * ratio));
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          canvas.toBlob((blob) => {
+            if (blob) {
+              resolve({ blob, mime: blob.type || 'image/webp', name: (file.name || 'photo').replace(/\.[^.]+$/, '') + '.webp' });
+            } else {
+              canvas.toBlob((jpegBlob) => {
+                if (jpegBlob) resolve({ blob: jpegBlob, mime: 'image/jpeg', name: (file.name || 'photo').replace(/\.[^.]+$/, '') + '.jpg' });
+                else reject(new Error('图片压缩失败'));
+              }, 'image/jpeg', 0.84);
+            }
+          }, 'image/webp', 0.82);
+        };
+        img.onerror = () => { URL.revokeObjectURL(objUrl); reject(new Error('无法读取该图片')); };
+        img.src = objUrl;
+      });
+    }
+
+    function blobToDataUrl(blob) {
+      return new Promise((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onload = () => resolve(String(fr.result || ''));
+        fr.onerror = () => reject(new Error('读取本地文件失败'));
+        fr.readAsDataURL(blob);
+      });
+    }
+
+    async function uploadIdeaMediaFile(file, kind, scope) {
+      const isVideo = kind === 'video' || String(file.type || '').startsWith('video/');
+      if (isVideo) {
+        if (file.size > 15 * 1024 * 1024) {
+          throw new Error('单个本地视频不能超过 15 MB，更长视频建议贴链接');
+        }
+        if (!cloudCfg?.endpoint || !cloudCfg?.secret) {
+          throw new Error('上传本地视频需先在左下角配置「云端同步」，或直接粘贴视频链接');
+        }
+      }
+
+      let uploadBlob = file;
+      let uploadMime = file.type || (isVideo ? 'video/mp4' : 'image/webp');
+      let uploadName = file.name || (isVideo ? 'clip.mp4' : 'image.webp');
+
+      if (!isVideo) {
+        setIdeaUploadStatus(scope, '正在压缩图片…');
+        const compressed = await compressIdeaImage(file);
+        uploadBlob = compressed.blob;
+        uploadMime = compressed.mime;
+        uploadName = compressed.name;
+      }
+
+      if (cloudCfg?.endpoint && cloudCfg?.secret) {
+        setIdeaUploadStatus(scope, isVideo ? '正在上传视频到私有云端…' : '正在上传图片…');
+        const fd = new FormData();
+        fd.append('file', uploadBlob, uploadName);
+        const res = await fetch(`${cloudCfg.endpoint.replace(/\/+$/, '')}/api/media`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${cloudCfg.secret}` },
+          body: fd,
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) throw new Error(json.error || `上传失败（HTTP ${res.status}）`);
+        return {
+          id: 'att-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          type: isVideo ? 'video' : 'image',
+          url: json.url,
+          mediaId: json.mediaId || '',
+          title: uploadName,
+          mime: json.contentType || uploadMime,
+          directVideo: isVideo,
+        };
+      }
+
+      // 未配云同步：图片降级转 dataURL 存本地
+      if (uploadBlob.size > 650 * 1024) {
+        throw new Error('未配置云同步时单张本地图片需小于 650 KB');
+      }
+      const dataUrl = await blobToDataUrl(uploadBlob);
+      return {
+        id: 'att-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        type: 'image',
+        url: dataUrl,
+        title: uploadName,
+        mime: uploadMime,
+      };
+    }
+
+    async function handleIdeaFilesAdded(files, scope, forcedKind = '') {
+      const arr = Array.from(files || []).filter(Boolean);
+      if (!arr.length) return;
+      for (const f of arr) {
+        const kind = forcedKind || (String(f.type || '').startsWith('video/') ? 'video' : 'image');
+        try {
+          const att = await uploadIdeaMediaFile(f, kind, scope);
+          ideaDraftAttachments[scope].push(att);
+          renderIdeaDraftList(scope);
+        } catch (err) {
+          showToast(err.message || '附件处理失败');
+        }
+      }
+      setIdeaUploadStatus(scope, '');
+    }
+
+    function handleIdeaFileInputChange(ev, scope, kind) {
+      const files = ev.target?.files;
+      if (files && files.length) handleIdeaFilesAdded(files, scope, kind);
+    }
+
+    function handleIdeaPaste(ev, scope) {
+      const items = ev.clipboardData?.items;
+      if (!items) return;
+      const mediaFiles = [];
+      for (const it of items) {
+        if (it.kind === 'file' && (it.type.startsWith('image/') || it.type.startsWith('video/'))) {
+          const f = it.getAsFile();
+          if (f) mediaFiles.push(f);
+        }
+      }
+      if (mediaFiles.length) {
+        ev.preventDefault();
+        handleIdeaFilesAdded(mediaFiles, scope);
+      }
+    }
+
+    function onIdeaCaptureDragOver(ev) {
+      if (ev.dataTransfer?.types?.includes('Files')) {
+        ev.preventDefault();
+        document.getElementById('idea-capture-card')?.classList.add('is-file-over');
+      }
+    }
+
+    function onIdeaCaptureDragLeave(ev) {
+      if (!ev.currentTarget?.contains(ev.relatedTarget)) {
+        document.getElementById('idea-capture-card')?.classList.remove('is-file-over');
+      }
+    }
+
+    function onIdeaCaptureDrop(ev) {
+      document.getElementById('idea-capture-card')?.classList.remove('is-file-over');
+      const files = ev.dataTransfer?.files;
+      if (files && files.length) {
+        ev.preventDefault();
+        const valid = Array.from(files).filter(f => f.type.startsWith('image/') || f.type.startsWith('video/'));
+        if (valid.length) handleIdeaFilesAdded(valid, 'quick');
+      }
+    }
+
+    function extractInlineUrlsToAttachments(text, existingAtts) {
+      const list = Array.isArray(existingAtts) ? existingAtts.slice() : [];
+      const seen = new Set(list.map(a => String(a.url || '').trim()));
+      const matches = String(text || '').match(/https?:\/\/[^\s<>"{}|\\^`[\]]+/gi) || [];
+      for (const raw of matches) {
+        const clean = raw.replace(/[),.;!?，。；！？）】》]+$/, '');
+        if (!clean || seen.has(clean)) continue;
+        let host = clean;
+        try { host = new URL(clean).hostname.replace(/^www\./, ''); } catch { continue; }
+        seen.add(clean);
+        const vMeta = parseVideoMetaFromUrl(clean);
+        if (vMeta?.isVideo) {
+          list.push({
+            id: 'att-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            type: 'video',
+            url: clean,
+            title: `${vMeta.platform} 视频`,
+            host: vMeta.host || host,
+            platform: vMeta.platform,
+            embedUrl: vMeta.embedUrl || '',
+            directVideo: Boolean(vMeta.directVideo),
+          });
+        } else {
+          list.push({
+            id: 'att-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            type: 'link',
+            url: clean,
+            title: vMeta?.platform ? `${vMeta.platform} · ${host}` : host,
+            host,
+          });
+        }
+      }
+      return list;
+    }
+
+    function renderIdeaAttachmentsHtml(it) {
+      const atts = Array.isArray(it.attachments) ? it.attachments : [];
+      if (!atts.length) return '';
+      const imgs = atts.filter(a => a.type === 'image');
+      const vids = atts.filter(a => a.type === 'video');
+      const links = atts.filter(a => a.type === 'link');
+      const parts = [];
+
+      if (imgs.length) {
+        const cntCls = imgs.length === 1 ? 'cnt-1' : (imgs.length === 2 ? 'cnt-2' : 'cnt-3');
+        parts.push(`
+          <div class="idea-att-images ${cntCls}">
+            ${imgs.map((img, i) => `
+              <button type="button" class="idea-att-img-btn" onclick="openIdeaImageLightbox('${escapeHtml(it.id)}', ${i})" title="点击查看大图">
+                <img src="${escapeHtml(resolveIdeaMediaUrl(img.url))}" alt="${escapeHtml(img.title || '灵感图片')}" loading="lazy" />
+              </button>
+            `).join('')}
+          </div>
+        `);
+      }
+
+      vids.forEach((v, idx) => {
+        const resolved = resolveIdeaMediaUrl(v.url);
+        if (v.directVideo || v.mediaId) {
+          parts.push(`
+            <div class="idea-att-video-box">
+              <video src="${escapeHtml(resolved)}" controls playsinline preload="metadata"></video>
+              <div class="flex items-center justify-between px-2.5 py-1 text-[11px] text-meta">
+                <span class="truncate">🎬 ${escapeHtml(v.title || '本地视频')}</span>
+                <button type="button" class="idea-act-btn shrink-0" onclick="openIdeaVideoLightbox('${escapeHtml(it.id)}', ${idx})">放大</button>
+              </div>
+            </div>
+          `);
+        } else {
+          parts.push(`
+            <div class="idea-att-video-box">
+              <div class="idea-att-video-card" onclick="openIdeaVideoLightbox('${escapeHtml(it.id)}', ${idx})">
+                <span class="idea-att-video-play">▶</span>
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-medium truncate" style="color:var(--ink-strong)">${escapeHtml(v.title || v.url)}</div>
+                  <div class="text-[10.5px] text-meta truncate">${escapeHtml(v.platform || v.host || '视频链接')}${v.embedUrl ? ' · 点击弹窗播放' : ' · 点击打开'}</div>
+                </div>
+              </div>
+            </div>
+          `);
+        }
+      });
+
+      links.forEach(l => {
+        parts.push(`
+          <a class="idea-att-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
+            <span>🔗</span>
+            <span class="truncate font-medium flex-1">${escapeHtml(l.title || l.host || l.url)}</span>
+            <span class="text-[10px] text-meta shrink-0">${escapeHtml(l.host || '')}</span>
+          </a>
+        `);
+      });
+
+      return `<div class="idea-att-wrap">${parts.join('')}</div>`;
+    }
+
+    function openIdeaImageLightbox(ideaId, imgIndex = 0) {
+      const it = ideasState.items.find(x => x.id === ideaId);
+      if (!it) return;
+      const imgs = (it.attachments || []).filter(a => a.type === 'image');
+      if (!imgs.length) return;
+      ideaLightboxState = { items: imgs, index: Math.max(0, Math.min(imgIndex, imgs.length - 1)) };
+      renderIdeaLightboxImage();
+      document.getElementById('idea-lightbox-backdrop')?.classList.remove('hidden');
+    }
+
+    function renderIdeaLightboxImage() {
+      const { items, index } = ideaLightboxState;
+      const cur = items[index];
+      if (!cur) return;
+      const url = resolveIdeaMediaUrl(cur.url);
+      document.getElementById('idea-lightbox-title').textContent = `${cur.title || '图片预览'} (${index + 1} / ${items.length})`;
+      const openA = document.getElementById('idea-lightbox-open');
+      if (openA) {
+        if (!url.startsWith('data:')) { openA.href = url; openA.classList.remove('hidden'); }
+        else openA.classList.add('hidden');
+      }
+      document.getElementById('idea-lightbox-prev')?.classList.toggle('hidden', items.length <= 1);
+      document.getElementById('idea-lightbox-next')?.classList.toggle('hidden', items.length <= 1);
+      document.getElementById('idea-lightbox-body').innerHTML = `<img class="idea-lightbox-media" src="${escapeHtml(url)}" alt="${escapeHtml(cur.title || '大图预览')}" />`;
+    }
+
+    function stepIdeaLightbox(delta) {
+      const len = ideaLightboxState.items.length;
+      if (len <= 1) return;
+      ideaLightboxState.index = (ideaLightboxState.index + delta + len) % len;
+      renderIdeaLightboxImage();
+    }
+
+    function openIdeaVideoLightbox(ideaId, vidIndex = 0) {
+      const it = ideasState.items.find(x => x.id === ideaId);
+      if (!it) return;
+      const vids = (it.attachments || []).filter(a => a.type === 'video');
+      const v = vids[vidIndex];
+      if (!v) return;
+      const url = resolveIdeaMediaUrl(v.url);
+      if (!v.directVideo && !v.mediaId && !v.embedUrl) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      ideaLightboxState = { items: [], index: 0 };
+      document.getElementById('idea-lightbox-title').textContent = `🎬 ${v.title || v.platform || '视频播放'}`;
+      const openA = document.getElementById('idea-lightbox-open');
+      if (openA) { openA.href = url; openA.classList.remove('hidden'); }
+      document.getElementById('idea-lightbox-prev')?.classList.add('hidden');
+      document.getElementById('idea-lightbox-next')?.classList.add('hidden');
+      const body = document.getElementById('idea-lightbox-body');
+      if (v.directVideo || v.mediaId) {
+        body.innerHTML = `<video class="idea-lightbox-media" src="${escapeHtml(url)}" controls autoplay playsinline></video>`;
+      } else {
+        body.innerHTML = `<iframe class="idea-lightbox-iframe" src="${escapeHtml(v.embedUrl)}" allowfullscreen allow="autoplay; fullscreen"></iframe>`;
+      }
+      document.getElementById('idea-lightbox-backdrop')?.classList.remove('hidden');
+    }
+
+    function closeIdeaLightbox() {
+      const bd = document.getElementById('idea-lightbox-backdrop');
+      const body = document.getElementById('idea-lightbox-body');
+      if (body) body.innerHTML = '';
+      bd?.classList.add('hidden');
+    }
+
     async function submitQuickIdea() {
       const inp = document.getElementById('idea-quick-input');
       const text = (inp?.value || '').trim();
-      if (!text) {
-        showToast('先随手写一句灵感吧');
+      const draftAtts = ideaDraftAttachments.quick.slice();
+      if (!text && !draftAtts.length) {
+        showToast('先写一句灵感，或插张图/视频/链接吧');
         inp?.focus();
         return;
       }
+      const attachments = extractInlineUrlsToAttachments(text, draftAtts);
       const now = Date.now();
       const item = {
         id: 'idea-' + now + '-' + Math.random().toString(36).slice(2, 6),
         text,
+        attachments,
         status: 'inbox',
         tags: extractIdeaTags(text),
         source: 'local',
@@ -10987,6 +11788,9 @@
       };
       ideasState.items.unshift(item);
       if (inp) inp.value = '';
+      ideaDraftAttachments.quick = [];
+      closeIdeaInlineComposer('quick');
+      renderIdeaDraftList('quick');
       saveIdeasState();
       renderIdeasTagBar();
       renderIdeasBoard();
@@ -11031,9 +11835,26 @@
       for (let layer = visibleCount - 1; layer >= 0; layer--) {
         const it = pool[(ideasSwipeCursor + layer) % pool.length];
         const statusLabel = it.status === 'ready' ? '✨ 准备做' : (it.status === 'done' ? '✅ 已产出' : '📥 未整理');
+        const atts = Array.isArray(it.attachments) ? it.attachments : [];
+        const imgs = atts.filter(a => a.type === 'image');
+        const vidCnt = atts.filter(a => a.type === 'video').length;
+        const linkCnt = atts.filter(a => a.type === 'link').length;
+        const mediaBadges = [];
+        if (vidCnt) mediaBadges.push(`🎬${vidCnt}`);
+        if (linkCnt) mediaBadges.push(`🔗${linkCnt}`);
+        const mediaStrip = (imgs.length || mediaBadges.length)
+          ? `<div class="idea-swipe-media-strip">
+              ${imgs.slice(0, 3).map(im => `<img class="idea-swipe-thumb" src="${escapeHtml(resolveIdeaMediaUrl(im.url))}" alt="" />`).join('')}
+              ${mediaBadges.length ? `<span class="text-[10.5px] text-meta">${mediaBadges.join(' · ')}</span>` : ''}
+            </div>`
+          : '';
+        const displayText = it.text || (imgs.length ? '[图片灵感]' : (vidCnt ? '[视频灵感]' : '[链接灵感]'));
         cards.push(`
           <div class="idea-swipe-item" data-layer="${layer}" data-idea-id="${escapeHtml(it.id)}">
-            <div class="text-[13px] leading-relaxed line-clamp-3" style="color:var(--ink-strong)">${escapeHtml(it.text)}</div>
+            <div>
+              <div class="text-[13px] leading-relaxed ${mediaStrip ? 'line-clamp-2' : 'line-clamp-3'}" style="color:var(--ink-strong)">${escapeHtml(displayText)}</div>
+              ${mediaStrip}
+            </div>
             <div class="flex items-center justify-between gap-2 text-[11px] text-meta pt-1.5">
               <span class="truncate">${it.tags?.length ? it.tags.slice(0, 2).map(t => '#' + escapeHtml(t)).join(' ') : statusLabel}</span>
               <span class="shrink-0">${formatIdeaAge(it.createdAt)}</span>
@@ -11156,7 +11977,8 @@
       ideasState.items.forEach(it => {
         if (ideasActiveTag !== '全部' && !(it.tags || []).includes(ideasActiveTag)) return;
         if (q) {
-          const hay = (it.text + ' ' + (it.tags || []).join(' ')).toLowerCase();
+          const attHay = (it.attachments || []).map(a => (a.title || '') + ' ' + (a.url || '')).join(' ');
+          const hay = (it.text + ' ' + (it.tags || []).join(' ') + ' ' + attHay).toLowerCase();
           if (!hay.includes(q)) return;
         }
         const st = cols[it.status] ? it.status : 'inbox';
@@ -11183,7 +12005,8 @@
           const nextLabel = status === 'inbox' ? '→ 准备做' : (status === 'ready' ? '→ 已产出' : '↩ 未整理');
           return `
             <article class="idea-note-card" draggable="true" data-idea-id="${escapeHtml(it.id)}" ondragstart="onIdeaDragStart(event, '${escapeHtml(it.id)}')" ondragend="onIdeaDragEnd(event)">
-              <div class="idea-note-text">${escapeHtml(it.text)}</div>
+              ${it.text ? `<div class="idea-note-text">${escapeHtml(it.text)}</div>` : ''}
+              ${renderIdeaAttachmentsHtml(it)}
               <div class="flex flex-wrap items-center gap-1.5 mt-2">
                 ${(it.tags || []).map(t => `<span class="idea-note-chip">#${escapeHtml(t)}</span>`).join('')}
                 ${(it.source === 'flomo' || it.flomoSlug) ? `<span class="idea-flomo-badge">● flomo</span>` : ''}
@@ -11247,6 +12070,10 @@
     }
 
     function deleteIdeaItem(id) {
+      const target = ideasState.items.find(x => x.id === id);
+      if (target && Array.isArray(target.attachments)) {
+        target.attachments.forEach(a => { if (a.mediaId) deleteIdeaCloudMedia(a.mediaId); });
+      }
       ideasState.items = ideasState.items.filter(x => x.id !== id);
       saveIdeasState();
       renderIdeasTagBar();
@@ -11261,14 +12088,20 @@
       ideasEditingId = id;
       const ta = document.getElementById('idea-edit-textarea');
       const sel = document.getElementById('idea-edit-status');
-      if (ta) ta.value = it.text;
+      if (ta) ta.value = it.text || '';
       if (sel) sel.value = it.status || 'inbox';
+      ideaDraftAttachments.edit = Array.isArray(it.attachments) ? it.attachments.map(a => ({ ...a })) : [];
+      closeIdeaInlineComposer('edit');
+      renderIdeaDraftList('edit');
       document.getElementById('idea-edit-backdrop')?.classList.remove('hidden');
       setTimeout(() => ta?.focus(), 20);
     }
 
     function closeIdeaEditModal() {
       ideasEditingId = null;
+      ideaDraftAttachments.edit = [];
+      closeIdeaInlineComposer('edit');
+      renderIdeaDraftList('edit');
       document.getElementById('idea-edit-backdrop')?.classList.add('hidden');
     }
 
@@ -11276,8 +12109,14 @@
       const it = ideasState.items.find(x => x.id === ideasEditingId);
       if (!it) return;
       const text = (document.getElementById('idea-edit-textarea')?.value || '').trim();
-      if (!text) { showToast('内容不能为空'); return; }
+      const nextAtts = extractInlineUrlsToAttachments(text, ideaDraftAttachments.edit);
+      if (!text && !nextAtts.length) { showToast('内容和附件不能同时为空'); return; }
+      const keptMediaIds = new Set(nextAtts.map(a => a.mediaId).filter(Boolean));
+      (it.attachments || []).forEach(a => {
+        if (a.mediaId && !keptMediaIds.has(a.mediaId)) deleteIdeaCloudMedia(a.mediaId);
+      });
       it.text = text;
+      it.attachments = nextAtts;
       it.tags = extractIdeaTags(text);
       it.status = document.getElementById('idea-edit-status')?.value || it.status;
       it.updatedAt = Date.now();
@@ -11292,7 +12131,8 @@
     function sendIdeaToPlanner(id) {
       const it = ideasState.items.find(x => x.id === id);
       if (!it) return;
-      const title = it.text.replace(/#[^\s#]+/g, '').trim().slice(0, 60) || it.text.slice(0, 60);
+      const fallbackTitle = (it.attachments?.[0]?.title || '灵感任务').slice(0, 60);
+      const title = (it.text || '').replace(/#[^\s#]+/g, '').trim().slice(0, 60) || fallbackTitle;
       const dayKey = todayDateKey();
       const task = {
         id: 'lt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
@@ -11471,6 +12311,24 @@
       showToast('已清除云端 flomo 凭证');
     }
 
+    function buildFlomoContentForIdea(it) {
+      const lines = [];
+      if (it.text) lines.push(it.text.trim());
+      const atts = Array.isArray(it.attachments) ? it.attachments : [];
+      atts.forEach(a => {
+        if (a.type === 'link' || (a.type === 'video' && !a.mediaId)) {
+          if (!it.text || !it.text.includes(a.url)) {
+            lines.push(`${a.type === 'video' ? '🎬' : '🔗'} ${a.title ? a.title + ' ' : ''}${a.url}`);
+          }
+        } else if (a.mediaId && cloudCfg?.endpoint) {
+          lines.push(`${a.type === 'video' ? '🎬' : '🖼️'} ${a.title || '附件'} ${resolveIdeaMediaUrl(a.url)}`);
+        } else if (a.type === 'image') {
+          lines.push(`🖼️ [图片附件：${a.title || '本地图片'}]`);
+        }
+      });
+      return lines.join('\n').trim() || '[灵感附件]';
+    }
+
     async function pushSingleIdeaToFlomo(id, { silentSuccess = false } = {}) {
       const it = ideasState.items.find(x => x.id === id);
       if (!it) return;
@@ -11483,7 +12341,7 @@
         const res = await fetch(`${cloudCfg.endpoint}/api/flomo/push`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cloudCfg.secret}` },
-          body: JSON.stringify({ content: it.text }),
+          body: JSON.stringify({ content: buildFlomoContentForIdea(it) }),
         });
         const json = await res.json().catch(() => ({}));
         if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
@@ -11629,6 +12487,7 @@
         closeTimelineHelp();
         closeScenePopover();
         closeCustomPomoPopover();
+        if (!document.getElementById('idea-lightbox-backdrop')?.classList.contains('hidden')) { closeIdeaLightbox(); return; }
         if (!document.getElementById('idea-edit-backdrop')?.classList.contains('hidden')) { closeIdeaEditModal(); return; }
         if (!document.getElementById('flomo-backdrop')?.classList.contains('hidden')) { closeFlomoModal(); return; }
         if (!document.getElementById('ne-logout-confirm-backdrop')?.classList.contains('hidden')) { closeNeteaseLogoutConfirm(); return; }
