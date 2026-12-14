@@ -15,11 +15,47 @@ const KV_SITE_KEY = "linkbun:site:html";
 const KV_PLANNER_KEY = "linkbun:planner:v1";
 const KV_DIDA_TOKEN_KEY = "linkbun:dida:token";
 const KV_NETEASE_AUTH_KEY = "linkbun:netease:auth";
+const KV_IDEAS_KEY = "linkbun:ideas:v1";
+const KV_FLOMO_CFG_KEY = "linkbun:flomo:cfg";
 
 const MAX_PAYLOAD_BYTES = 512 * 1024; // 512 KB for bookmarks
 const MAX_PLANNER_BYTES = 1536 * 1024; // 1.5 MB for timeline + DIY stickers + room tickets
+const MAX_IDEAS_BYTES = 1024 * 1024; // 1 MB for inspiration board notes
 const MAX_SITE_BYTES = 3 * 1024 * 1024; // 3 MB for single-file HTML with watercolor scenes
 const DIDA_MCP_ENDPOINT = "https://mcp.dida365.com";
+
+function flomoMd5Hex(str) {
+  const bytes = new TextEncoder().encode(String(str));
+  const len = bytes.length;
+  const wordsLen = (((len + 8) >>> 6) + 1) << 4;
+  const words = new Uint32Array(wordsLen);
+  for (let i = 0; i < len; i++) words[i >>> 2] |= bytes[i] << ((i & 3) << 3);
+  words[len >>> 2] |= 0x80 << ((len & 3) << 3);
+  words[wordsLen - 2] = (len << 3) >>> 0;
+  words[wordsLen - 1] = len >>> 29;
+  const s = [7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
+  const K = new Uint32Array(64);
+  for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 0x100000000) >>> 0;
+  let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+  for (let i = 0; i < wordsLen; i += 16) {
+    let A = a0, B = b0, C = c0, D = d0;
+    for (let j = 0; j < 64; j++) {
+      let F, g;
+      if (j < 16) { F = (B & C) | (~B & D); g = j; }
+      else if (j < 32) { F = (D & B) | (~D & C); g = (5 * j + 1) & 15; }
+      else if (j < 48) { F = B ^ C ^ D; g = (3 * j + 5) & 15; }
+      else { F = C ^ (B | ~D); g = (7 * j) & 15; }
+      F = (F + A + K[j] + words[i + g]) >>> 0;
+      A = D; D = C; C = B;
+      B = (B + ((F << s[j]) | (F >>> (32 - s[j])))) >>> 0;
+    }
+    a0 = (a0 + A) >>> 0; b0 = (b0 + B) >>> 0; c0 = (c0 + C) >>> 0; d0 = (d0 + D) >>> 0;
+  }
+  const out = new Uint8Array(16);
+  const dv = new DataView(out.buffer);
+  dv.setUint32(0, a0, true); dv.setUint32(4, b0, true); dv.setUint32(8, c0, true); dv.setUint32(12, d0, true);
+  return Array.from(out).map(b => b.toString(16).padStart(2, "0")).join("");
+}
 
 function corsHeaders(env, request) {
   const configured = env.ALLOWED_ORIGIN && env.ALLOWED_ORIGIN.trim();
@@ -1166,7 +1202,7 @@ export default {
 
     // 公开健康检查（不暴露数据）
     if (url.pathname === "/health") {
-      return jsonResponse({ ok: true, service: "linkbun", version: 8, features: ["bookmarks", "planner", "dida-mcp", "room", "podcast-rss", "netease-auth"] }, 200, env, request);
+      return jsonResponse({ ok: true, service: "linkbun", version: 9, features: ["bookmarks", "planner", "dida-mcp", "room", "podcast-rss", "netease-auth", "ideas", "flomo"] }, 200, env, request);
     }
 
     // 公开白名单只读代理：解析小宇宙单集公开音频元数据（仅限 xiaoyuzhoufm.com/episode/*）
@@ -1207,6 +1243,8 @@ export default {
       url.pathname === "/api/data" ||
       url.pathname === "/api/site" ||
       url.pathname === "/api/planner" ||
+      url.pathname === "/api/ideas" ||
+      url.pathname.startsWith("/api/flomo/") ||
       url.pathname.startsWith("/api/dida/") ||
       url.pathname.startsWith("/api/netease/");
 
@@ -1226,6 +1264,217 @@ export default {
     const authorized = await verifySecret(token, env.SYNC_SECRET);
     if (!authorized) {
       return jsonResponse({ ok: false, error: "口令校验失败（Unauthorized）" }, 401, env, request);
+    }
+
+    // 2.6 灵感面板 KV 云端同步（linkbun:ideas:v1）
+    if (url.pathname === "/api/ideas") {
+      if (request.method === "GET") {
+        const stored = await env.LINKBUN_KV.get(KV_IDEAS_KEY, "json");
+        if (!stored) {
+          return jsonResponse({ ok: true, empty: true, updatedAt: 0, ideas: null }, 200, env, request);
+        }
+        return jsonResponse(
+          {
+            ok: true,
+            empty: false,
+            updatedAt: Number(stored.updatedAt) || 0,
+            ideas: stored.ideas || null,
+          },
+          200,
+          env,
+          request
+        );
+      }
+
+      if (request.method === "PUT") {
+        const rawText = await request.text();
+        if (new TextEncoder().encode(rawText).length > MAX_IDEAS_BYTES) {
+          return jsonResponse({ ok: false, error: "灵感数据体积超出 1MB 限制" }, 413, env, request);
+        }
+        let body;
+        try {
+          body = JSON.parse(rawText);
+        } catch {
+          return jsonResponse({ ok: false, error: "请求体不是合法 JSON" }, 400, env, request);
+        }
+        const ideas = body && body.ideas && typeof body.ideas === "object" ? body.ideas : null;
+        if (!ideas || !Array.isArray(ideas.items)) {
+          return jsonResponse({ ok: false, error: "缺少有效灵感数据结构（items）" }, 400, env, request);
+        }
+        const updatedAt = Number(body.updatedAt) || Date.now();
+        await env.LINKBUN_KV.put(KV_IDEAS_KEY, JSON.stringify({ updatedAt, ideas }));
+        return jsonResponse({ ok: true, updatedAt }, 200, env, request);
+      }
+
+      return jsonResponse({ ok: false, error: "Method Not Allowed" }, 405, env, request);
+    }
+
+    // 2.7 flomo 双向同步代理（写入官方 Webhook + 可选私有 Token 拉取）
+    if (url.pathname.startsWith("/api/flomo/")) {
+      const maskSecret = (val) => {
+        const s = String(val || "").trim();
+        if (!s) return "";
+        if (s.length <= 12) return s.slice(0, 3) + "••••" + s.slice(-2);
+        return s.slice(0, 26) + "••••" + s.slice(-4);
+      };
+
+      if (url.pathname === "/api/flomo/config") {
+        if (request.method === "GET") {
+          const cfg = (await env.LINKBUN_KV.get(KV_FLOMO_CFG_KEY, "json")) || {};
+          return jsonResponse({
+            ok: true,
+            hasWebhook: Boolean(cfg.webhookUrl),
+            hasToken: Boolean(cfg.accessToken),
+            webhookMasked: maskSecret(cfg.webhookUrl),
+            tokenMasked: cfg.accessToken ? (cfg.accessToken.slice(0, 6) + "••••" + cfg.accessToken.slice(-4)) : "",
+            updatedAt: Number(cfg.updatedAt) || 0,
+          }, 200, env, request);
+        }
+
+        if (request.method === "PUT") {
+          let body;
+          try {
+            body = await request.json();
+          } catch {
+            return jsonResponse({ ok: false, error: "请求体不是合法 JSON" }, 400, env, request);
+          }
+          const existing = (await env.LINKBUN_KV.get(KV_FLOMO_CFG_KEY, "json")) || {};
+          let webhookUrl = existing.webhookUrl || "";
+          let accessToken = existing.accessToken || "";
+
+          if (typeof body.webhookUrl === "string") {
+            const w = body.webhookUrl.trim();
+            if (w && !/^https:\/\/flomoapp\.com\/iwh\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/?$/.test(w)) {
+              return jsonResponse({ ok: false, error: "flomo API 写入地址格式不正确，应以 https://flomoapp.com/iwh/ 开头" }, 400, env, request);
+            }
+            webhookUrl = w;
+          }
+          if (typeof body.accessToken === "string") {
+            accessToken = body.accessToken.trim().replace(/^Bearer\s+/i, "");
+          }
+          const next = { webhookUrl, accessToken, updatedAt: Date.now() };
+          await env.LINKBUN_KV.put(KV_FLOMO_CFG_KEY, JSON.stringify(next));
+          return jsonResponse({
+            ok: true,
+            hasWebhook: Boolean(webhookUrl),
+            hasToken: Boolean(accessToken),
+            webhookMasked: maskSecret(webhookUrl),
+            tokenMasked: accessToken ? (accessToken.slice(0, 6) + "••••" + accessToken.slice(-4)) : "",
+            updatedAt: next.updatedAt,
+          }, 200, env, request);
+        }
+
+        if (request.method === "DELETE") {
+          await env.LINKBUN_KV.delete(KV_FLOMO_CFG_KEY);
+          return jsonResponse({ ok: true }, 200, env, request);
+        }
+
+        return jsonResponse({ ok: false, error: "Method Not Allowed" }, 405, env, request);
+      }
+
+      if (url.pathname === "/api/flomo/push" && request.method === "POST") {
+        const cfg = (await env.LINKBUN_KV.get(KV_FLOMO_CFG_KEY, "json")) || {};
+        if (!cfg.webhookUrl) {
+          return jsonResponse({ ok: false, error: "请先配置 flomo 专属写入 API 地址" }, 400, env, request);
+        }
+        let body;
+        try {
+          body = await request.json();
+        } catch {
+          return jsonResponse({ ok: false, error: "请求体不是合法 JSON" }, 400, env, request);
+        }
+        const content = String(body?.content || "").trim();
+        if (!content) {
+          return jsonResponse({ ok: false, error: "灵感内容不能为空" }, 400, env, request);
+        }
+        try {
+          const upstream = await fetch(cfg.webhookUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json; charset=utf-8" },
+            body: JSON.stringify({ content }),
+          });
+          const respJson = await upstream.json().catch(() => ({}));
+          if (!upstream.ok || (respJson.code !== undefined && Number(respJson.code) !== 0)) {
+            throw new Error(respJson.message || `flomo 返回 HTTP ${upstream.status}`);
+          }
+          return jsonResponse({
+            ok: true,
+            slug: respJson?.memo?.slug || "",
+            message: respJson.message || "已推送到 flomo",
+          }, 200, env, request);
+        } catch (err) {
+          return jsonResponse({ ok: false, error: err.message || "推送 flomo 失败" }, 502, env, request);
+        }
+      }
+
+      if (url.pathname === "/api/flomo/pull" && request.method === "POST") {
+        const cfg = (await env.LINKBUN_KV.get(KV_FLOMO_CFG_KEY, "json")) || {};
+        if (!cfg.accessToken) {
+          return jsonResponse({ ok: false, error: "尚未配置 flomo 读取 Token（也可直接导入 flomo 导出的 HTML 备份文件）" }, 400, env, request);
+        }
+        let body = {};
+        try { body = await request.json(); } catch {}
+        const latestUpdatedAt = Number(body?.latestUpdatedAt) || 0;
+        const ts = Math.floor(Date.now() / 1000);
+        const params = {
+          api_key: "flomo_web",
+          app_version: "4.0",
+          latest_updated_at: String(latestUpdatedAt),
+          limit: "100",
+          platform: "web",
+          timestamp: String(ts),
+          tz: "8:0",
+          webp: "1",
+        };
+        const sorted = Object.keys(params).sort().map(k => `${k}=${params[k]}`).join("&");
+        const sign = flomoMd5Hex(sorted + "dbbc3dd73364b4084c3a69346e0ce2b2");
+        const q = `${sorted}&sign=${sign}`;
+        try {
+          const upstream = await fetch(`https://flomoapp.com/api/v1/memo/updated/?${q}`, {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${cfg.accessToken}`,
+              Accept: "application/json",
+              "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36",
+            },
+          });
+          const respJson = await upstream.json().catch(() => ({}));
+          if (!upstream.ok || (respJson.code !== undefined && Number(respJson.code) !== 0)) {
+            throw new Error(respJson.message || `flomo 拉取返回 HTTP ${upstream.status}`);
+          }
+          const rawList = Array.isArray(respJson.data) ? respJson.data : [];
+          const memos = rawList
+            .filter(m => m && !m.deleted_at)
+            .map(m => {
+              const html = String(m.content || "");
+              const text = html
+                .replace(/<\/p>\s*<p[^>]*>/gi, "\n")
+                .replace(/<br\s*\/?>/gi, "\n")
+                .replace(/<[^>]+>/g, "")
+                .replace(/&nbsp;/g, " ")
+                .replace(/&lt;/g, "<")
+                .replace(/&gt;/g, ">")
+                .replace(/&amp;/g, "&")
+                .replace(/&quot;/g, '"')
+                .trim();
+              const tags = Array.isArray(m.tags) ? m.tags.filter(Boolean).map(String) : [];
+              const updatedSec = m.updated_at ? Math.floor(new Date(String(m.updated_at).replace(" ", "T") + "+08:00").getTime() / 1000) : ts;
+              return {
+                slug: String(m.slug || ""),
+                text,
+                tags,
+                createdAt: m.created_at ? new Date(String(m.created_at).replace(" ", "T") + "+08:00").getTime() : Date.now(),
+                updatedAt: updatedSec * 1000,
+              };
+            })
+            .filter(m => m.text);
+          return jsonResponse({ ok: true, memos, count: memos.length }, 200, env, request);
+        } catch (err) {
+          return jsonResponse({ ok: false, error: err.message || "从 flomo 拉取失败，请检查 Token 是否有效" }, 502, env, request);
+        }
+      }
+
+      return jsonResponse({ ok: false, error: "Not Found" }, 404, env, request);
     }
 
     // 1. 更新托管站点 HTML

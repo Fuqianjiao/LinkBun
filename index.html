@@ -3113,6 +3113,257 @@
     .global-audio-pill.is-playing .global-pill-disc {
       animation-play-state: running;
     }
+
+    /* ============ 灵感面板（Inspiration · Milanote 随手记 + Framer Swipe Cards + 三列平铺 + flomo） ============ */
+    .ideas-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 18px;
+    }
+    .ideas-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(138, 110, 74, 0.28);
+    }
+    .ideas-script {
+      font-family: "Snell Roundhand", "Didot", Georgia, serif;
+      font-style: italic;
+      font-size: 28px;
+      line-height: 1.05;
+      color: #8a2c29;
+    }
+    .ideas-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .ideas-capture-card {
+      background: linear-gradient(155deg, #fffdf8 0%, #f8f1e2 100%);
+      border: 1px solid rgba(138, 110, 74, 0.24);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(72, 48, 22, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ideas-capture-input {
+      width: 100%;
+      min-height: 82px;
+      resize: vertical;
+      border-radius: 12px;
+      border: 1px solid rgba(138, 110, 74, 0.26);
+      background: rgba(255, 253, 248, 0.92);
+      padding: 10px 12px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-strong);
+      outline: none;
+      transition: border-color 0.16s, box-shadow 0.16s;
+    }
+    .ideas-capture-input:focus {
+      border-color: #8a2c29;
+      box-shadow: 0 0 0 3px rgba(138, 44, 41, 0.1);
+    }
+    /* 右上角：翻一张旧灵感（Framer Swipe Cards 唯一动效区） */
+    .ideas-swipe-card-box {
+      background: linear-gradient(155deg, #fbf5e7 0%, #f1e4cb 100%);
+      border: 1px solid rgba(138, 110, 74, 0.26);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 4px 16px rgba(72, 48, 22, 0.07);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .ideas-swipe-deck {
+      position: relative;
+      height: 126px;
+      width: 100%;
+      margin-top: 2px;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .idea-swipe-item {
+      position: absolute;
+      inset: 0;
+      border-radius: 13px;
+      background: #fffdf8;
+      border: 1px solid rgba(138, 110, 74, 0.26);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 5px 14px rgba(68, 44, 18, 0.11);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+      will-change: transform, opacity;
+    }
+    .idea-swipe-item[data-layer="0"] {
+      z-index: 3;
+      cursor: grab;
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+    .idea-swipe-item[data-layer="0"].is-grabbing {
+      cursor: grabbing;
+      transition: none;
+    }
+    .idea-swipe-item[data-layer="0"].is-flying-left {
+      transform: translate3d(-125%, -10px, 0) rotate(-13deg) scale(0.95) !important;
+      opacity: 0 !important;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+    }
+    .idea-swipe-item[data-layer="0"].is-flying-right {
+      transform: translate3d(125%, -10px, 0) rotate(13deg) scale(0.95) !important;
+      opacity: 0 !important;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+    }
+    .idea-swipe-item[data-layer="1"] {
+      z-index: 2;
+      transform: translate3d(0, 6px, 0) scale(0.96);
+      opacity: 0.88;
+      pointer-events: none;
+    }
+    .idea-swipe-item[data-layer="2"] {
+      z-index: 1;
+      transform: translate3d(0, 12px, 0) scale(0.92);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    /* 标签筛选栏 */
+    .ideas-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .idea-tag-pill {
+      border: 1px solid rgba(138, 110, 74, 0.24);
+      background: #fbf7ee;
+      color: #5c4a38;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .idea-tag-pill:hover { border-color: #8a2c29; color: #8a2c29; }
+    .idea-tag-pill.on {
+      background: #7c2320;
+      border-color: #7c2320;
+      color: #fffdf7;
+      font-weight: 600;
+    }
+    /* 三列平铺看板 */
+    .ideas-board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+    .idea-col {
+      background: rgba(251, 246, 236, 0.82);
+      border: 1px solid rgba(138, 110, 74, 0.2);
+      border-radius: 16px;
+      padding: 12px;
+      min-height: 300px;
+      transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
+    }
+    .idea-col.is-drag-over {
+      border-color: #8a2c29;
+      background: rgba(253, 242, 232, 0.95);
+      box-shadow: 0 0 0 2px rgba(138, 44, 41, 0.14);
+    }
+    .idea-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed rgba(138, 110, 74, 0.22);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-strong);
+    }
+    .idea-col-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .idea-note-card {
+      background: #fffdf8;
+      border: 1px solid rgba(138, 110, 74, 0.22);
+      border-radius: 12px;
+      padding: 11px 12px;
+      box-shadow: 0 2px 7px rgba(72, 48, 22, 0.05);
+      cursor: grab;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .idea-note-card:hover {
+      border-color: rgba(138, 44, 41, 0.36);
+      box-shadow: 0 5px 14px rgba(72, 48, 22, 0.09);
+    }
+    .idea-note-card.is-dragging { opacity: 0.45; }
+    .idea-note-text {
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--ink-strong);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .idea-note-chip {
+      display: inline-block;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(138, 110, 74, 0.12);
+      color: #6b4e31;
+    }
+    .idea-flomo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(54, 138, 86, 0.12);
+      color: #2c6e46;
+    }
+    .idea-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(138, 110, 74, 0.16);
+      font-size: 11.5px;
+      color: #6e5a45;
+    }
+    .idea-act-btn {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      padding: 2px 5px;
+      border-radius: 6px;
+      transition: background 0.14s, color 0.14s;
+    }
+    .idea-act-btn:hover { background: rgba(138, 110, 74, 0.12); color: #7c2320; }
+    @media (max-width: 960px) {
+      .ideas-top-grid { grid-template-columns: 1fr; }
+      .ideas-board { grid-template-columns: 1fr; }
+      .idea-col { min-height: 120px; }
+    }
     @media (max-width: 768px) {
       .room-audio-card, #ra-panel-netease, #ne-account-list { min-width: 0; max-width: 100%; }
       .ne-turntable-card { flex-direction: column; align-items: stretch; gap: 10px; }
@@ -3318,11 +3569,11 @@
         backdrop-filter: blur(12px);
         border-top: 1px solid rgba(138, 110, 74, 0.24);
         box-shadow: 0 -4px 16px rgba(48, 34, 20, 0.1);
-        padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         align-items: stretch;
-        gap: 4px;
+        gap: 3px;
       }
       .menu > .nav .nav-btn {
         flex-direction: column;
@@ -3330,8 +3581,8 @@
         align-items: center;
         height: 48px;
         gap: 2px;
-        padding: 5px 4px;
-        font-size: 11px;
+        padding: 5px 2px;
+        font-size: 10.5px;
         line-height: 1.15;
         text-align: center;
         position: relative;
@@ -3430,6 +3681,11 @@
               <svg class="w-4 h-4 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
               <span>计划面板</span>
               <span class="cnt" id="cnt-plan">0</span>
+            </button>
+            <button class="nav-btn" id="nav-ideas" onclick="switchView('ideas')">
+              <svg class="w-4 h-4 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.2 1 2h6c0-.8.3-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+              <span>灵感面板</span>
+              <span class="cnt" id="cnt-ideas">0</span>
             </button>
             <button class="nav-btn" id="nav-room" onclick="switchView('room')">
               <svg class="w-4 h-4 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -3806,6 +4062,89 @@
                     </div>
                     <div id="plan-next-up" class="plan-next-up"></div>
                     <div id="plan-encourage" class="text-[12px] mt-2.5" style="color:#8c7b66">尚未勾选，从第一件小事开始 ♪</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============ 区块三点五：灵感面板（随手记 + 翻旧灵感动效 + 三列平铺 + flomo 双向同步） ============ -->
+            <section id="ideas-section" class="hidden">
+              <div class="ideas-wrap">
+                <!-- 顶部手账页眉 -->
+                <header class="ideas-head">
+                  <div>
+                    <div class="flex items-baseline gap-2.5">
+                      <span class="ideas-script">Inspiration</span>
+                      <span class="text-sm font-semibold" style="color:var(--ink-strong)">· 灵感面板</span>
+                    </div>
+                    <div class="text-xs text-meta mt-0.5">随手记先不分类 · 抽一张偶遇旧灵感 · 跨列拖拽整理 · flomo 双向同步</div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <input id="ideas-search-input" type="search" class="atelier-input py-1.5 px-3 text-[13px]" style="width:190px" placeholder="🔍 搜灵感或 #标签…" oninput="renderIdeasBoard()" />
+                    <button type="button" id="ideas-flomo-btn" class="btn-soft py-1.5 px-3 text-xs flex items-center gap-1.5" onclick="openFlomoModal()">
+                      <span id="ideas-flomo-dot" class="w-2 h-2 rounded-full inline-block" style="background:#b5a692"></span>
+                      <span id="ideas-flomo-label">flomo 同步</span>
+                    </button>
+                  </div>
+                </header>
+
+                <!-- 上半区：① 随手记（左） + ② 翻一张旧灵感动效区（右） -->
+                <div class="ideas-top-grid">
+                  <!-- ① 随手记 -->
+                  <div class="ideas-capture-card">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-semibold tracking-wide" style="color:#6e4f32">✦ 随手记 · 先不分类</span>
+                      <span class="text-[11px] text-meta">直接写 #标签 自动归档 · Enter 存，Shift+Enter 换行</span>
+                    </div>
+                    <textarea id="idea-quick-input" class="ideas-capture-input" placeholder="刚想到什么？写一句直接存，比如：Dot 那期从我练韩语切进去 #视频选题" onkeydown="handleIdeaQuickKeydown(event)"></textarea>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer select-none" style="color:#5c4a38">
+                        <input id="idea-auto-flomo" type="checkbox" class="brown-checkbox" style="width:15px;height:15px;flex-basis:15px" onchange="toggleIdeaAutoFlomo(this.checked)" />
+                        <span>存入时同步到 flomo</span>
+                      </label>
+                      <button type="button" id="idea-quick-submit" class="btn-ink py-1.5 px-4 text-xs font-semibold" onclick="submitQuickIdea()">存入未整理</button>
+                    </div>
+                  </div>
+
+                  <!-- ② 翻一张旧灵感（唯一动效区） -->
+                  <div class="ideas-swipe-card-box">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-semibold tracking-wide" style="color:#7c2320">🃏 翻一张旧灵感</span>
+                      <span id="idea-swipe-counter" class="text-[11px] text-meta"></span>
+                    </div>
+                    <div id="idea-swipe-deck" class="ideas-swipe-deck" role="region" aria-label="旧灵感抽卡堆"></div>
+                    <div class="flex items-center justify-between gap-2">
+                      <button type="button" id="idea-swipe-next-btn" class="btn-soft py-1 px-3 text-xs flex-1" onclick="triggerSwipeOldIdea('left')">↻ 翻一张</button>
+                      <button type="button" id="idea-swipe-promote-btn" class="btn-ink py-1 px-3 text-xs flex-1" onclick="promoteTopSwipeIdea()">✨ 移到准备做</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 标签筛选行 -->
+                <div id="ideas-tag-bar" class="ideas-filter-bar"></div>
+
+                <!-- ③ 灵感平铺看板（三列平铺 + 跨列拖拽） -->
+                <div class="ideas-board">
+                  <div class="idea-col" data-status="inbox" ondragover="onIdeaColDragOver(event, 'inbox')" ondragleave="onIdeaColDragLeave(event)" ondrop="onIdeaColDrop(event, 'inbox')">
+                    <div class="idea-col-head">
+                      <span>📥 未整理</span>
+                      <span id="idea-cnt-inbox" class="text-xs font-normal text-meta">0</span>
+                    </div>
+                    <div id="idea-list-inbox" class="idea-col-list"></div>
+                  </div>
+                  <div class="idea-col" data-status="ready" ondragover="onIdeaColDragOver(event, 'ready')" ondragleave="onIdeaColDragLeave(event)" ondrop="onIdeaColDrop(event, 'ready')">
+                    <div class="idea-col-head">
+                      <span>✨ 准备做</span>
+                      <span id="idea-cnt-ready" class="text-xs font-normal text-meta">0</span>
+                    </div>
+                    <div id="idea-list-ready" class="idea-col-list"></div>
+                  </div>
+                  <div class="idea-col" data-status="done" ondragover="onIdeaColDragOver(event, 'done')" ondragleave="onIdeaColDragLeave(event)" ondrop="onIdeaColDrop(event, 'done')">
+                    <div class="idea-col-head">
+                      <span>✅ 已产出</span>
+                      <span id="idea-cnt-done" class="text-xs font-normal text-meta">0</span>
+                    </div>
+                    <div id="idea-list-done" class="idea-col-list"></div>
                   </div>
                 </div>
               </div>
@@ -4473,6 +4812,77 @@
     </div>
   </div>
 
+  <!-- flomo 双向同步与备份导入弹窗 -->
+  <div id="flomo-backdrop" class="sync-backdrop hidden" style="z-index:67" onclick="if (event.target === this) closeFlomoModal()">
+    <div class="sync-modal space-y-4" style="max-width:460px" role="dialog" aria-modal="true" aria-labelledby="flomo-modal-title">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="text-xs tracking-[0.14em]" style="font-family:var(--serif);color:#2c6e46">FLOMO · 灵感双向同步</div>
+          <h3 id="flomo-modal-title" class="text-base font-semibold mt-0.5" style="color:var(--ink-strong)">连接我的 flomo 浮墨笔记</h3>
+        </div>
+        <button type="button" class="btn-soft py-1 px-2.5 text-xs" onclick="closeFlomoModal()">关闭</button>
+      </div>
+
+      <div id="flomo-status-banner" class="rounded-xl px-3 py-2 text-xs" style="background:#f5efe0;border:1px solid rgba(138,110,74,0.22);color:var(--ink)">
+        尚未配置 flomo 连接（所有凭证均仅加密保存在你私有的 Cloudflare KV）
+      </div>
+
+      <form class="space-y-3" onsubmit="saveFlomoConfig(event)">
+        <div class="space-y-1">
+          <label class="block text-xs font-semibold" style="color:var(--ink-strong)" for="flomo-webhook-input">① 写入方向（LinkBun → flomo）：专属 API 地址</label>
+          <input id="flomo-webhook-input" type="url" class="atelier-input py-1.5 text-xs w-full" placeholder="https://flomoapp.com/iwh/xxxx/yyyy/" autocomplete="off" />
+          <div class="text-[11px] text-meta">在 flomo App/网页「设置 → 扩展中心 → API」中复制专属写入地址</div>
+        </div>
+        <div class="space-y-1">
+          <label class="block text-xs font-semibold" style="color:var(--ink-strong)" for="flomo-token-input">② 读取方向（flomo → LinkBun，可选）：网页端 Token</label>
+          <input id="flomo-token-input" type="password" class="atelier-input py-1.5 text-xs w-full" placeholder="粘贴 flomo 网页端 Authorization Token（可留空，下方支持 HTML 备份导入）" autocomplete="off" />
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button type="submit" id="flomo-save-btn" class="btn-ink py-1.5 px-4 text-xs flex-1">保存配置到私有云</button>
+          <button type="button" id="flomo-pull-btn" class="btn-soft py-1.5 px-3 text-xs" onclick="pullFromFlomoNow()">立即拉取 flomo</button>
+        </div>
+      </form>
+
+      <div class="pt-2 space-y-2" style="border-top:1px dashed rgba(138,110,74,0.24)">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold" style="color:var(--ink-strong)">免 Token 导入：flomo 导出 HTML 备份</span>
+          <label class="btn-soft py-1 px-2.5 text-xs cursor-pointer">
+            选择 flomo.html 导入
+            <input type="file" id="flomo-html-file" accept=".html,.htm" class="hidden" onchange="importFlomoHtmlFile(event)" />
+          </label>
+        </div>
+        <div class="text-[11px] text-meta">在 flomo「设置 → 导出数据」导出 HTML 后直接导入，自动去重合并进「未整理」列。</div>
+      </div>
+
+      <div class="flex items-center justify-between pt-1 text-xs">
+        <button type="button" class="underline bg-transparent border-0 text-meta cursor-pointer" onclick="disconnectFlomoConfig()">清除云端 flomo 凭证</button>
+        <span class="text-[11px] text-meta">仅私有 KV 存储，绝不公开</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 灵感编辑弹窗 -->
+  <div id="idea-edit-backdrop" class="sync-backdrop hidden" style="z-index:67" onclick="if (event.target === this) closeIdeaEditModal()">
+    <div class="sync-modal space-y-3" style="max-width:440px" role="dialog" aria-modal="true" aria-labelledby="idea-edit-title">
+      <div class="flex items-center justify-between">
+        <h3 id="idea-edit-title" class="text-sm font-semibold" style="color:var(--ink-strong)">编辑灵感卡片</h3>
+        <button type="button" class="btn-soft py-1 px-2.5 text-xs" onclick="closeIdeaEditModal()">关闭</button>
+      </div>
+      <textarea id="idea-edit-textarea" class="ideas-capture-input" style="min-height:130px"></textarea>
+      <div class="flex items-center justify-between gap-2">
+        <select id="idea-edit-status" class="atelier-input py-1 px-2 text-xs" style="width:auto">
+          <option value="inbox">📥 未整理</option>
+          <option value="ready">✨ 准备做</option>
+          <option value="done">✅ 已产出</option>
+        </select>
+        <div class="flex items-center gap-2">
+          <button type="button" class="btn-soft py-1.5 px-3 text-xs" onclick="closeIdeaEditModal()">取消</button>
+          <button type="button" class="btn-ink py-1.5 px-4 text-xs" onclick="saveIdeaEditModal()">保存修改</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 网易云退出登录二次确认弹窗 -->
   <div id="ne-logout-confirm-backdrop" class="sync-backdrop hidden" style="z-index:68" onclick="if (event.target === this) closeNeteaseLogoutConfirm()">
     <div class="sync-modal space-y-4" style="max-width:360px" role="alertdialog" aria-modal="true" aria-labelledby="ne-logout-title">
@@ -4876,15 +5286,18 @@
       document.getElementById('nav-workshop').classList.toggle('active', view === 'workshop');
       document.getElementById('nav-shelf').classList.toggle('active', view === 'shelf');
       document.getElementById('nav-plan')?.classList.toggle('active', view === 'plan');
+      document.getElementById('nav-ideas')?.classList.toggle('active', view === 'ideas');
       document.getElementById('nav-room')?.classList.toggle('active', view === 'room');
 
       const isPlan = view === 'plan';
+      const isIdeas = view === 'ideas';
       const isRoom = view === 'room';
-      const isWide = isPlan || isRoom;
+      const isWide = isPlan || isIdeas || isRoom;
       document.getElementById('journal-header')?.classList.toggle('hidden', isWide);
       document.getElementById('workshop-section').classList.toggle('hidden', view !== 'workshop');
       document.getElementById('shelf-section')?.classList.toggle('hidden', isWide);
       document.getElementById('plan-section')?.classList.toggle('hidden', !isPlan);
+      document.getElementById('ideas-section')?.classList.toggle('hidden', !isIdeas);
       document.getElementById('room-section')?.classList.toggle('hidden', !isRoom);
       document.getElementById('content-inner')?.classList.toggle('is-plan-wide', isWide);
       document.getElementById('content-inner')?.classList.toggle('is-room-wide', isRoom);
@@ -4898,7 +5311,7 @@
       const catsWrap = document.getElementById('bookmark-cats-wrap');
       const catsLabel = document.getElementById('bookmark-cats-label');
       if (catsWrap) {
-        catsWrap.classList.toggle('hidden', isRoom);
+        catsWrap.classList.toggle('hidden', isRoom || isIdeas);
         catsWrap.classList.toggle('is-dimmed', isPlan);
       }
       if (catsLabel) catsLabel.textContent = isPlan ? '书签分类 · 点击返回工坊' : 'CATEGORIES · 分类货架';
@@ -4908,6 +5321,8 @@
         if (isRoom) {
           const meta = getSceneMeta(roomState.scene);
           footer.textContent = `LINKBUN · ${meta.en.toUpperCase()} · ${meta.name}`;
+        } else if (isIdeas) {
+          footer.textContent = 'LINKBUN · INSPIRATION · 随手记先不分类 · 抽一张旧灵感 · 跨列拖拽整理 · flomo 双向同步';
         } else if (isPlan) {
           footer.textContent = 'LINKBUN · DAILY PLAN · 双击空白时段新建 · 拖入待办排期 · 贴纸按日保存';
         } else {
@@ -4927,6 +5342,11 @@
       if (isPlan) {
         closeTicketBook();
         onEnterPlanView();
+      } else if (isIdeas) {
+        closeStickerDrawer();
+        closeTimelineHelp();
+        closeTicketBook();
+        onEnterIdeasView();
       } else if (isRoom) {
         closeStickerDrawer();
         closeTimelineHelp();
@@ -4941,7 +5361,7 @@
 
     function selectCategory(cat) {
       activeCategory = cat;
-      if (currentView === 'plan' || currentView === 'room') {
+      if (currentView === 'plan' || currentView === 'room' || currentView === 'ideas') {
         switchView('workshop');
       }
       renderCategoryNav();
@@ -5807,8 +6227,10 @@
       const ok = await cloudPull({ silent: false, smart: true });
       if (ok) {
         pullPlannerFromCloud({ silent: true, smart: true });
+        pullIdeasFromCloud({ silent: true, smart: true });
         checkDidaStatus();
         checkNeteaseAuthStatus();
+        checkFlomoStatus();
         closeSyncModal();
       }
     }
@@ -10418,12 +10840,761 @@
       updateNeteasePlayingIndicators();
     }
 
+    /* ============ 灵感面板核心逻辑（随手记 + Framer Swipe 抽旧灵感 + 跨列拖拽 + KV/flomo 双向同步） ============ */
+    const IDEAS_STORAGE_KEY = 'linkbun_ideas_state_v1';
+    let ideasCloudTimer = null;
+    let ideasActiveTag = '全部';
+    let ideasDragId = null;
+    let ideasEditingId = null;
+    let ideasSwipeCursor = 0;
+    let ideasSwipeAnimBusy = false;
+    let flomoStatus = { hasWebhook: false, hasToken: false, webhookMasked: '', tokenMasked: '', lastSyncAt: 0 };
+
+    function createDefaultIdeasState() {
+      const now = Date.now();
+      return {
+        updatedAt: now,
+        autoFlomo: false,
+        items: [
+          {
+            id: 'idea-demo-1',
+            text: 'Dot 那期从我练韩语切进去，先讲一个真实卡壳的小场景再引出方法 #视频选题 #韩语',
+            status: 'inbox',
+            tags: ['视频选题', '韩语'],
+            source: 'local',
+            flomoSlug: '',
+            createdAt: now - 86400000 * 5,
+            updatedAt: now - 86400000 * 5,
+          },
+          {
+            id: 'idea-demo-2',
+            text: '把每次做完复盘顺手记下的 3 条碎片观点，月底合并成一篇深度长文 #写作 #复盘',
+            status: 'ready',
+            tags: ['写作', '复盘'],
+            source: 'local',
+            flomoSlug: '',
+            createdAt: now - 86400000 * 12,
+            updatedAt: now - 86400000 * 2,
+          },
+          {
+            id: 'idea-demo-3',
+            text: '周日午后手账工作流 vlog：从泡茶、放黑胶到用番茄钟印票根 #日常记录',
+            status: 'inbox',
+            tags: ['日常记录'],
+            source: 'local',
+            flomoSlug: '',
+            createdAt: now - 86400000 * 19,
+            updatedAt: now - 86400000 * 19,
+          },
+        ],
+      };
+    }
+
+    function extractIdeaTags(text) {
+      const matches = String(text || '').match(/#([^\s#.,，。!?！？;；:：()（）]+)/g) || [];
+      return [...new Set(matches.map(s => s.slice(1).trim()).filter(Boolean))].slice(0, 8);
+    }
+
+    function loadIdeasState() {
+      try {
+        const raw = localStorage.getItem(IDEAS_STORAGE_KEY);
+        if (!raw) return createDefaultIdeasState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.items)) return createDefaultIdeasState();
+        return {
+          updatedAt: Number(parsed.updatedAt) || Date.now(),
+          autoFlomo: Boolean(parsed.autoFlomo),
+          items: parsed.items,
+        };
+      } catch {
+        return createDefaultIdeasState();
+      }
+    }
+
+    let ideasState = loadIdeasState();
+
+    function saveIdeasState({ skipCloud = false } = {}) {
+      ideasState.updatedAt = Date.now();
+      try { localStorage.setItem(IDEAS_STORAGE_KEY, JSON.stringify(ideasState)); } catch {}
+      updateIdeasNavBadge();
+      if (!skipCloud && cloudCfg.endpoint && cloudCfg.secret && cloudCfg.autoSync) {
+        if (ideasCloudTimer) clearTimeout(ideasCloudTimer);
+        ideasCloudTimer = setTimeout(() => pushIdeasToCloud({ silent: true }), 1200);
+      }
+    }
+
+    function updateIdeasNavBadge() {
+      const el = document.getElementById('cnt-ideas');
+      if (el) el.textContent = String(ideasState.items.filter(i => i.status !== 'done').length);
+    }
+
+    function formatIdeaAge(ts) {
+      const diff = Math.max(0, Date.now() - (Number(ts) || Date.now()));
+      const mins = Math.floor(diff / 60000);
+      if (mins < 1) return '刚刚';
+      if (mins < 60) return `${mins} 分钟前`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${hrs} 小时前`;
+      const days = Math.floor(hrs / 24);
+      if (days < 30) return `${days} 天前`;
+      const d = new Date(ts);
+      return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
+    }
+
+    function onEnterIdeasView() {
+      const chk = document.getElementById('idea-auto-flomo');
+      if (chk) chk.checked = Boolean(ideasState.autoFlomo);
+      renderIdeasTagBar();
+      renderIdeasBoard();
+      renderIdeasSwipeDeck();
+      renderFlomoStatusUi();
+    }
+
+    function handleIdeaQuickKeydown(ev) {
+      if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) {
+        ev.preventDefault();
+        submitQuickIdea();
+      }
+    }
+
+    function toggleIdeaAutoFlomo(checked) {
+      ideasState.autoFlomo = Boolean(checked);
+      saveIdeasState();
+      if (checked && !flomoStatus.hasWebhook) {
+        showToast('请先配置 flomo 专属写入 API 地址');
+        openFlomoModal();
+      }
+    }
+
+    async function submitQuickIdea() {
+      const inp = document.getElementById('idea-quick-input');
+      const text = (inp?.value || '').trim();
+      if (!text) {
+        showToast('先随手写一句灵感吧');
+        inp?.focus();
+        return;
+      }
+      const now = Date.now();
+      const item = {
+        id: 'idea-' + now + '-' + Math.random().toString(36).slice(2, 6),
+        text,
+        status: 'inbox',
+        tags: extractIdeaTags(text),
+        source: 'local',
+        flomoSlug: '',
+        createdAt: now,
+        updatedAt: now,
+      };
+      ideasState.items.unshift(item);
+      if (inp) inp.value = '';
+      saveIdeasState();
+      renderIdeasTagBar();
+      renderIdeasBoard();
+      renderIdeasSwipeDeck();
+      showToast('已存入「未整理」');
+
+      if (ideasState.autoFlomo && flomoStatus.hasWebhook) {
+        await pushSingleIdeaToFlomo(item.id, { silentSuccess: false });
+      }
+    }
+
+    function getOldIdeasForSwipe() {
+      const pool = ideasState.items
+        .filter(it => it.status !== 'done')
+        .slice()
+        .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      return pool.length ? pool : ideasState.items.slice();
+    }
+
+    function renderIdeasSwipeDeck() {
+      const deck = document.getElementById('idea-swipe-deck');
+      const cntEl = document.getElementById('idea-swipe-counter');
+      const nextBtn = document.getElementById('idea-swipe-next-btn');
+      const proBtn = document.getElementById('idea-swipe-promote-btn');
+      if (!deck) return;
+
+      const pool = getOldIdeasForSwipe();
+      if (!pool.length) {
+        if (cntEl) cntEl.textContent = '0 条';
+        if (nextBtn) nextBtn.disabled = true;
+        if (proBtn) proBtn.disabled = true;
+        deck.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-meta text-center px-4">暂无旧灵感，先在左侧随手记一条吧 ✦</div>`;
+        return;
+      }
+      if (nextBtn) nextBtn.disabled = pool.length <= 1;
+      if (proBtn) proBtn.disabled = false;
+      ideasSwipeCursor = ((ideasSwipeCursor % pool.length) + pool.length) % pool.length;
+      if (cntEl) cntEl.textContent = `${ideasSwipeCursor + 1} / ${pool.length}`;
+
+      const visibleCount = Math.min(3, pool.length);
+      const cards = [];
+      for (let layer = visibleCount - 1; layer >= 0; layer--) {
+        const it = pool[(ideasSwipeCursor + layer) % pool.length];
+        const statusLabel = it.status === 'ready' ? '✨ 准备做' : (it.status === 'done' ? '✅ 已产出' : '📥 未整理');
+        cards.push(`
+          <div class="idea-swipe-item" data-layer="${layer}" data-idea-id="${escapeHtml(it.id)}">
+            <div class="text-[13px] leading-relaxed line-clamp-3" style="color:var(--ink-strong)">${escapeHtml(it.text)}</div>
+            <div class="flex items-center justify-between gap-2 text-[11px] text-meta pt-1.5">
+              <span class="truncate">${it.tags?.length ? it.tags.slice(0, 2).map(t => '#' + escapeHtml(t)).join(' ') : statusLabel}</span>
+              <span class="shrink-0">${formatIdeaAge(it.createdAt)}</span>
+            </div>
+          </div>
+        `);
+      }
+      deck.innerHTML = cards.join('');
+      bindIdeaSwipeGesture();
+    }
+
+    function bindIdeaSwipeGesture() {
+      const topCard = document.querySelector('#idea-swipe-deck .idea-swipe-item[data-layer="0"]');
+      if (!topCard || topCard.dataset.bound === '1') return;
+      topCard.dataset.bound = '1';
+      let pid = null, sx = 0, sy = 0, dx = 0, locked = null;
+
+      topCard.addEventListener('pointerdown', (ev) => {
+        if (ideasSwipeAnimBusy || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+        pid = ev.pointerId;
+        sx = ev.clientX;
+        sy = ev.clientY;
+        dx = 0;
+        locked = null;
+      });
+      topCard.addEventListener('pointermove', (ev) => {
+        if (pid !== ev.pointerId) return;
+        const curDx = ev.clientX - sx;
+        const curDy = ev.clientY - sy;
+        if (!locked) {
+          if (Math.hypot(curDx, curDy) < 6) return;
+          if (Math.abs(curDy) > Math.abs(curDx)) { pid = null; return; }
+          locked = 'x';
+          topCard.classList.add('is-grabbing');
+          try { topCard.setPointerCapture(ev.pointerId); } catch {}
+        }
+        dx = curDx;
+        const rot = Math.max(-14, Math.min(14, dx * 0.08));
+        topCard.style.transform = `translate3d(${dx}px, ${-Math.min(8, Math.abs(dx) * 0.04)}px, 0) rotate(${rot}deg)`;
+      });
+      const endSwipe = (ev) => {
+        if (pid !== ev.pointerId) return;
+        pid = null;
+        topCard.classList.remove('is-grabbing');
+        try { topCard.releasePointerCapture(ev.pointerId); } catch {}
+        if (Math.abs(dx) >= 58) {
+          triggerSwipeOldIdea(dx < 0 ? 'left' : 'right');
+        } else {
+          topCard.style.transform = '';
+        }
+      };
+      topCard.addEventListener('pointerup', endSwipe);
+      topCard.addEventListener('pointercancel', endSwipe);
+    }
+
+    function triggerSwipeOldIdea(dir = 'left') {
+      const pool = getOldIdeasForSwipe();
+      if (pool.length <= 1 || ideasSwipeAnimBusy) return;
+      const topCard = document.querySelector('#idea-swipe-deck .idea-swipe-item[data-layer="0"]');
+      if (!topCard) {
+        ideasSwipeCursor = (ideasSwipeCursor + 1) % pool.length;
+        renderIdeasSwipeDeck();
+        return;
+      }
+      ideasSwipeAnimBusy = true;
+      topCard.classList.add(dir === 'right' ? 'is-flying-right' : 'is-flying-left');
+      setTimeout(() => {
+        ideasSwipeCursor = (ideasSwipeCursor + 1) % pool.length;
+        ideasSwipeAnimBusy = false;
+        renderIdeasSwipeDeck();
+      }, 240);
+    }
+
+    function promoteTopSwipeIdea() {
+      const pool = getOldIdeasForSwipe();
+      if (!pool.length) return;
+      const top = pool[ideasSwipeCursor % pool.length];
+      if (!top) return;
+      const target = ideasState.items.find(i => i.id === top.id);
+      if (!target) return;
+      if (target.status === 'ready') {
+        showToast('这条灵感已经在「准备做」里啦');
+        triggerSwipeOldIdea('right');
+        return;
+      }
+      target.status = 'ready';
+      target.updatedAt = Date.now();
+      saveIdeasState();
+      renderIdeasBoard();
+      showToast('已将这条旧灵感移到「准备做」✨');
+      triggerSwipeOldIdea('right');
+    }
+
+    function renderIdeasTagBar() {
+      const bar = document.getElementById('ideas-tag-bar');
+      if (!bar) return;
+      const counts = new Map();
+      ideasState.items.forEach(it => {
+        (it.tags || []).forEach(t => counts.set(t, (counts.get(t) || 0) + 1));
+      });
+      const tags = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
+      if (ideasActiveTag !== '全部' && !counts.has(ideasActiveTag)) ideasActiveTag = '全部';
+      bar.innerHTML = `
+        <button type="button" class="idea-tag-pill ${ideasActiveTag === '全部' ? 'on' : ''}" onclick="setIdeasTagFilter('全部')">全部（${ideasState.items.length}）</button>
+        ${tags.map(([t, c]) => `
+          <button type="button" class="idea-tag-pill ${ideasActiveTag === t ? 'on' : ''}" onclick="setIdeasTagFilter('${escapeHtml(t)}')">#${escapeHtml(t)} <span class="opacity-70">${c}</span></button>
+        `).join('')}
+      `;
+    }
+
+    function setIdeasTagFilter(tag) {
+      ideasActiveTag = tag;
+      renderIdeasTagBar();
+      renderIdeasBoard();
+    }
+
+    function renderIdeasBoard() {
+      const q = (document.getElementById('ideas-search-input')?.value || '').trim().toLowerCase();
+      const cols = { inbox: [], ready: [], done: [] };
+      ideasState.items.forEach(it => {
+        if (ideasActiveTag !== '全部' && !(it.tags || []).includes(ideasActiveTag)) return;
+        if (q) {
+          const hay = (it.text + ' ' + (it.tags || []).join(' ')).toLowerCase();
+          if (!hay.includes(q)) return;
+        }
+        const st = cols[it.status] ? it.status : 'inbox';
+        cols[st].push(it);
+      });
+
+      ['inbox', 'ready', 'done'].forEach(status => {
+        const list = cols[status];
+        const cntEl = document.getElementById('idea-cnt-' + status);
+        const boxEl = document.getElementById('idea-list-' + status);
+        if (cntEl) cntEl.textContent = String(list.length);
+        if (!boxEl) return;
+        if (!list.length) {
+          const emptyTips = {
+            inbox: '在上方随手记一句，会自动落在这里',
+            ready: '把看中的灵感拖到这里，准备动手创作',
+            done: '已发布或完成的作品归档于此',
+          };
+          boxEl.innerHTML = `<div class="text-xs text-meta text-center py-8 opacity-75">${emptyTips[status]}</div>`;
+          return;
+        }
+        boxEl.innerHTML = list.map(it => {
+          const nextStatus = status === 'inbox' ? 'ready' : (status === 'ready' ? 'done' : 'inbox');
+          const nextLabel = status === 'inbox' ? '→ 准备做' : (status === 'ready' ? '→ 已产出' : '↩ 未整理');
+          return `
+            <article class="idea-note-card" draggable="true" data-idea-id="${escapeHtml(it.id)}" ondragstart="onIdeaDragStart(event, '${escapeHtml(it.id)}')" ondragend="onIdeaDragEnd(event)">
+              <div class="idea-note-text">${escapeHtml(it.text)}</div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                ${(it.tags || []).map(t => `<span class="idea-note-chip">#${escapeHtml(t)}</span>`).join('')}
+                ${(it.source === 'flomo' || it.flomoSlug) ? `<span class="idea-flomo-badge">● flomo</span>` : ''}
+                <span class="text-[10.5px] text-meta ml-auto">${formatIdeaAge(it.createdAt)}</span>
+              </div>
+              <div class="idea-card-actions">
+                <div class="flex items-center gap-1">
+                  <button type="button" class="idea-act-btn font-medium" onclick="moveIdeaToStatus('${escapeHtml(it.id)}', '${nextStatus}')">${nextLabel}</button>
+                  <button type="button" class="idea-act-btn" onclick="openIdeaEditModal('${escapeHtml(it.id)}')">编辑</button>
+                  <button type="button" class="idea-act-btn" onclick="sendIdeaToPlanner('${escapeHtml(it.id)}')" title="转为今日计划待办">进计划</button>
+                </div>
+                <div class="flex items-center gap-1">
+                  ${!it.flomoSlug ? `<button type="button" class="idea-act-btn" onclick="pushSingleIdeaToFlomo('${escapeHtml(it.id)}')" title="推送到 flomo">推flomo</button>` : ''}
+                  <button type="button" class="idea-act-btn opacity-70" onclick="deleteIdeaItem('${escapeHtml(it.id)}')" title="删除">×</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      });
+    }
+
+    function onIdeaDragStart(ev, id) {
+      ideasDragId = id;
+      ev.currentTarget?.classList.add('is-dragging');
+      try { ev.dataTransfer.setData('text/plain', id); } catch {}
+    }
+
+    function onIdeaDragEnd(ev) {
+      ideasDragId = null;
+      ev.currentTarget?.classList.remove('is-dragging');
+      document.querySelectorAll('.idea-col.is-drag-over').forEach(el => el.classList.remove('is-drag-over'));
+    }
+
+    function onIdeaColDragOver(ev, status) {
+      ev.preventDefault();
+      ev.currentTarget?.classList.add('is-drag-over');
+    }
+
+    function onIdeaColDragLeave(ev) {
+      ev.currentTarget?.classList.remove('is-drag-over');
+    }
+
+    function onIdeaColDrop(ev, status) {
+      ev.preventDefault();
+      ev.currentTarget?.classList.remove('is-drag-over');
+      const id = ideasDragId || ev.dataTransfer?.getData('text/plain');
+      if (id) moveIdeaToStatus(id, status);
+    }
+
+    function moveIdeaToStatus(id, status) {
+      const it = ideasState.items.find(x => x.id === id);
+      if (!it || it.status === status) return;
+      it.status = status;
+      it.updatedAt = Date.now();
+      saveIdeasState();
+      renderIdeasBoard();
+      renderIdeasSwipeDeck();
+      const labelMap = { inbox: '未整理', ready: '准备做', done: '已产出' };
+      showToast(`已移至「${labelMap[status] || status}」`);
+    }
+
+    function deleteIdeaItem(id) {
+      ideasState.items = ideasState.items.filter(x => x.id !== id);
+      saveIdeasState();
+      renderIdeasTagBar();
+      renderIdeasBoard();
+      renderIdeasSwipeDeck();
+      showToast('已删除该条灵感');
+    }
+
+    function openIdeaEditModal(id) {
+      const it = ideasState.items.find(x => x.id === id);
+      if (!it) return;
+      ideasEditingId = id;
+      const ta = document.getElementById('idea-edit-textarea');
+      const sel = document.getElementById('idea-edit-status');
+      if (ta) ta.value = it.text;
+      if (sel) sel.value = it.status || 'inbox';
+      document.getElementById('idea-edit-backdrop')?.classList.remove('hidden');
+      setTimeout(() => ta?.focus(), 20);
+    }
+
+    function closeIdeaEditModal() {
+      ideasEditingId = null;
+      document.getElementById('idea-edit-backdrop')?.classList.add('hidden');
+    }
+
+    function saveIdeaEditModal() {
+      const it = ideasState.items.find(x => x.id === ideasEditingId);
+      if (!it) return;
+      const text = (document.getElementById('idea-edit-textarea')?.value || '').trim();
+      if (!text) { showToast('内容不能为空'); return; }
+      it.text = text;
+      it.tags = extractIdeaTags(text);
+      it.status = document.getElementById('idea-edit-status')?.value || it.status;
+      it.updatedAt = Date.now();
+      saveIdeasState();
+      closeIdeaEditModal();
+      renderIdeasTagBar();
+      renderIdeasBoard();
+      renderIdeasSwipeDeck();
+      showToast('已更新灵感卡片');
+    }
+
+    function sendIdeaToPlanner(id) {
+      const it = ideasState.items.find(x => x.id === id);
+      if (!it) return;
+      const title = it.text.replace(/#[^\s#]+/g, '').trim().slice(0, 60) || it.text.slice(0, 60);
+      const dayKey = todayDateKey();
+      const task = {
+        id: 'lt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+        title,
+        note: it.text,
+        category: '灵感转化',
+        date: dayKey,
+        done: false,
+        createdAt: Date.now(),
+      };
+      if (Array.isArray(plannerState?.localTasks)) {
+        plannerState.localTasks.unshift(task);
+        savePlannerState();
+        updatePlanNavBadge();
+        showToast(`已送入今日计划待办：${title.slice(0, 18)}`);
+      }
+    }
+
+    /* ---- 灵感面板 Cloudflare KV 多端同步 ---- */
+    async function pushIdeasToCloud({ silent = false } = {}) {
+      if (!cloudCfg.endpoint || !cloudCfg.secret) return false;
+      try {
+        const res = await fetch(`${cloudCfg.endpoint}/api/ideas`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cloudCfg.secret}` },
+          body: JSON.stringify({ updatedAt: ideasState.updatedAt, ideas: ideasState }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
+        if (!silent) showToast('灵感面板已同步至云端');
+        return true;
+      } catch (err) {
+        if (!silent) showToast(`灵感云端同步失败：${err.message}`);
+        return false;
+      }
+    }
+
+    async function pullIdeasFromCloud({ silent = false, smart = true } = {}) {
+      if (!cloudCfg.endpoint || !cloudCfg.secret) return false;
+      try {
+        const res = await fetch(`${cloudCfg.endpoint}/api/ideas`, {
+          headers: { Authorization: `Bearer ${cloudCfg.secret}` },
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
+        if (json.empty || !json.ideas || !Array.isArray(json.ideas.items)) {
+          if (ideasState.items.length) await pushIdeasToCloud({ silent: true });
+          return true;
+        }
+        const remoteTs = Number(json.updatedAt) || 0;
+        if (!smart || remoteTs > (ideasState.updatedAt || 0)) {
+          ideasState = {
+            updatedAt: remoteTs || Date.now(),
+            autoFlomo: Boolean(json.ideas.autoFlomo),
+            items: json.ideas.items,
+          };
+          saveIdeasState({ skipCloud: true });
+          if (currentView === 'ideas') onEnterIdeasView();
+        } else if (ideasState.updatedAt > remoteTs) {
+          await pushIdeasToCloud({ silent: true });
+        }
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    /* ---- flomo 双向同步（Webhook 写入 + Token 拉取 + HTML 备份导入） ---- */
+    function renderFlomoStatusUi() {
+      const dot = document.getElementById('ideas-flomo-dot');
+      const lbl = document.getElementById('ideas-flomo-label');
+      const banner = document.getElementById('flomo-status-banner');
+      const pullBtn = document.getElementById('flomo-pull-btn');
+      const connected = flomoStatus.hasWebhook || flomoStatus.hasToken;
+      if (dot) dot.style.background = connected ? '#2f855a' : '#b5a692';
+      if (lbl) lbl.textContent = connected ? 'flomo 已连接' : 'flomo 同步';
+      if (pullBtn) pullBtn.disabled = !flomoStatus.hasToken;
+      if (banner) {
+        if (!cloudCfg.endpoint || !cloudCfg.secret) {
+          banner.textContent = '请先在左下角「云端同步」配置你的 Worker 与同步口令，即可把 flomo 凭证安全存入私有 KV。';
+        } else if (connected) {
+          const parts = [];
+          if (flomoStatus.hasWebhook) parts.push(`写入已就绪（${flomoStatus.webhookMasked}）`);
+          if (flomoStatus.hasToken) parts.push(`拉取 Token 已配置（${flomoStatus.tokenMasked}）`);
+          banner.textContent = `● 已连接 flomo · ${parts.join(' · ')}`;
+        } else {
+          banner.textContent = '尚未配置 flomo 连接（所有凭证仅加密保存在你私有的 Cloudflare KV）';
+        }
+      }
+    }
+
+    async function checkFlomoStatus() {
+      if (!cloudCfg.endpoint || !cloudCfg.secret) {
+        flomoStatus = { hasWebhook: false, hasToken: false, webhookMasked: '', tokenMasked: '', lastSyncAt: 0 };
+        renderFlomoStatusUi();
+        return;
+      }
+      try {
+        const res = await fetch(`${cloudCfg.endpoint}/api/flomo/config`, {
+          headers: { Authorization: `Bearer ${cloudCfg.secret}` },
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.ok) {
+          flomoStatus = {
+            hasWebhook: Boolean(json.hasWebhook),
+            hasToken: Boolean(json.hasToken),
+            webhookMasked: json.webhookMasked || '',
+            tokenMasked: json.tokenMasked || '',
+            lastSyncAt: Number(json.updatedAt) || 0,
+          };
+        }
+      } catch {}
+      renderFlomoStatusUi();
+    }
+
+    function openFlomoModal() {
+      renderFlomoStatusUi();
+      document.getElementById('flomo-backdrop')?.classList.remove('hidden');
+      checkFlomoStatus();
+    }
+
+    function closeFlomoModal() {
+      document.getElementById('flomo-backdrop')?.classList.add('hidden');
+    }
+
+    async function saveFlomoConfig(ev) {
+      ev.preventDefault();
+      if (!cloudCfg.endpoint || !cloudCfg.secret) {
+        showToast('请先配置 LinkBun 云端同步');
+        openSyncModal();
+        return;
+      }
+      const webhookUrl = (document.getElementById('flomo-webhook-input')?.value || '').trim();
+      const accessToken = (document.getElementById('flomo-token-input')?.value || '').trim();
+      const payload = {};
+      if (webhookUrl) payload.webhookUrl = webhookUrl;
+      if (accessToken) payload.accessToken = accessToken;
+      if (!Object.keys(payload).length) {
+        showToast('请至少填写写入 API 地址或读取 Token');
+        return;
+      }
+      try {
+        const res = await fetch(`${cloudCfg.endpoint}/api/flomo/config`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cloudCfg.secret}` },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
+        flomoStatus = {
+          hasWebhook: Boolean(json.hasWebhook),
+          hasToken: Boolean(json.hasToken),
+          webhookMasked: json.webhookMasked || '',
+          tokenMasked: json.tokenMasked || '',
+          lastSyncAt: Number(json.updatedAt) || Date.now(),
+        };
+        document.getElementById('flomo-webhook-input').value = '';
+        document.getElementById('flomo-token-input').value = '';
+        renderFlomoStatusUi();
+        showToast('flomo 配置已安全保存到私有云端');
+      } catch (err) {
+        showToast(`保存失败：${err.message}`);
+      }
+    }
+
+    async function disconnectFlomoConfig() {
+      if (!cloudCfg.endpoint || !cloudCfg.secret) return;
+      try {
+        await fetch(`${cloudCfg.endpoint}/api/flomo/config`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${cloudCfg.secret}` },
+        });
+      } catch {}
+      flomoStatus = { hasWebhook: false, hasToken: false, webhookMasked: '', tokenMasked: '', lastSyncAt: 0 };
+      renderFlomoStatusUi();
+      showToast('已清除云端 flomo 凭证');
+    }
+
+    async function pushSingleIdeaToFlomo(id, { silentSuccess = false } = {}) {
+      const it = ideasState.items.find(x => x.id === id);
+      if (!it) return;
+      if (!cloudCfg.endpoint || !cloudCfg.secret || !flomoStatus.hasWebhook) {
+        showToast('请先配置 flomo 专属写入 API 地址');
+        openFlomoModal();
+        return;
+      }
+      try {
+        const res = await fetch(`${cloudCfg.endpoint}/api/flomo/push`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cloudCfg.secret}` },
+          body: JSON.stringify({ content: it.text }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
+        it.flomoSlug = json.slug || ('pushed-' + Date.now());
+        it.updatedAt = Date.now();
+        saveIdeasState();
+        renderIdeasBoard();
+        if (!silentSuccess) showToast('已同步推送到 flomo ✓');
+      } catch (err) {
+        showToast(`推送 flomo 失败：${err.message}`);
+      }
+    }
+
+    function mergeImportedFlomoMemos(memos) {
+      const existingSlugs = new Set(ideasState.items.map(i => i.flomoSlug).filter(Boolean));
+      const existingTexts = new Set(ideasState.items.map(i => i.text.trim()));
+      let added = 0;
+      for (const m of memos) {
+        const text = String(m.text || '').trim();
+        if (!text) continue;
+        if (m.slug && existingSlugs.has(m.slug)) continue;
+        if (existingTexts.has(text)) continue;
+        ideasState.items.unshift({
+          id: 'idea-fl-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          text,
+          status: 'inbox',
+          tags: (Array.isArray(m.tags) && m.tags.length) ? m.tags : extractIdeaTags(text),
+          source: 'flomo',
+          flomoSlug: m.slug || '',
+          createdAt: Number(m.createdAt) || Date.now(),
+          updatedAt: Number(m.updatedAt) || Date.now(),
+        });
+        if (m.slug) existingSlugs.add(m.slug);
+        existingTexts.add(text);
+        added++;
+      }
+      if (added > 0) {
+        saveIdeasState();
+        renderIdeasTagBar();
+        renderIdeasBoard();
+        renderIdeasSwipeDeck();
+      }
+      return added;
+    }
+
+    async function pullFromFlomoNow() {
+      if (!cloudCfg.endpoint || !cloudCfg.secret || !flomoStatus.hasToken) {
+        showToast('尚未配置 flomo 读取 Token，也可使用下方 HTML 备份导入');
+        return;
+      }
+      showToast('正在从 flomo 拉取最新笔记…');
+      try {
+        const res = await fetch(`${cloudCfg.endpoint}/api/flomo/pull`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cloudCfg.secret}` },
+          body: JSON.stringify({ latestUpdatedAt: 0 }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
+        const added = mergeImportedFlomoMemos(json.memos || []);
+        showToast(added > 0 ? `已从 flomo 同步 ${added} 条新灵感 ✓` : 'flomo 笔记已是最新，无新增条目');
+      } catch (err) {
+        showToast(`拉取失败：${err.message}`);
+      }
+    }
+
+    function importFlomoHtmlFile(ev) {
+      const file = ev.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const doc = new DOMParser().parseFromString(String(reader.result || ''), 'text/html');
+          const nodes = doc.querySelectorAll('.memo');
+          const parsed = [];
+          nodes.forEach(node => {
+            const timeText = (node.querySelector('.time')?.textContent || '').trim();
+            const contentEl = node.querySelector('.content');
+            const rawText = (contentEl ? contentEl.innerText || contentEl.textContent : '').trim();
+            if (!rawText) return;
+            const ts = timeText ? Date.parse(timeText.replace(' ', 'T') + '+08:00') : Date.now();
+            parsed.push({
+              slug: 'html-' + (ts || 0) + '-' + rawText.slice(0, 16),
+              text: rawText,
+              tags: extractIdeaTags(rawText),
+              createdAt: isFinite(ts) ? ts : Date.now(),
+              updatedAt: isFinite(ts) ? ts : Date.now(),
+            });
+          });
+          if (!parsed.length) {
+            showToast('未在文件中识别到 flomo .memo 笔记节点');
+            return;
+          }
+          const added = mergeImportedFlomoMemos(parsed);
+          showToast(added > 0 ? `已从 flomo 备份导入 ${added} 条新灵感 ✓` : '备份中的灵感均已存在，无重复导入');
+          closeFlomoModal();
+        } catch (err) {
+          showToast(`解析 HTML 失败：${err.message}`);
+        } finally {
+          ev.target.value = '';
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
     function resolveRouteView() {
       const hashView = String(location.hash || '').replace(/^#/, '').trim();
-      if (['workshop', 'shelf', 'plan', 'room'].includes(hashView)) return hashView;
+      if (['workshop', 'shelf', 'plan', 'ideas', 'room'].includes(hashView)) return hashView;
       try {
         const q = (new URLSearchParams(location.search).get('view') || '').trim();
-        if (['workshop', 'shelf', 'plan', 'room'].includes(q)) return q;
+        if (['workshop', 'shelf', 'plan', 'ideas', 'room'].includes(q)) return q;
       } catch {}
       return 'workshop';
     }
@@ -10439,6 +11610,7 @@
       updateWorkshopHeaderBar();
       renderShelf();
       updatePlanNavBadge();
+      updateIdeasNavBadge();
       initRoom();
       setSyncVisual(cloudCfg.endpoint && cloudCfg.secret ? 'synced' : 'idle');
 
@@ -10457,6 +11629,8 @@
         closeTimelineHelp();
         closeScenePopover();
         closeCustomPomoPopover();
+        if (!document.getElementById('idea-edit-backdrop')?.classList.contains('hidden')) { closeIdeaEditModal(); return; }
+        if (!document.getElementById('flomo-backdrop')?.classList.contains('hidden')) { closeFlomoModal(); return; }
         if (!document.getElementById('ne-logout-confirm-backdrop')?.classList.contains('hidden')) { closeNeteaseLogoutConfirm(); return; }
         if (!document.getElementById('ne-qr-backdrop')?.classList.contains('hidden')) { closeNeteaseQrModal(); return; }
         if (!document.getElementById('sync-force-confirm-backdrop')?.classList.contains('hidden')) { closeForcePushConfirm(); return; }
@@ -10482,10 +11656,13 @@
       if (cloudCfg.endpoint && cloudCfg.secret && cloudCfg.autoSync) {
         cloudPull({ silent: true, smart: true });
         pullPlannerFromCloud({ silent: true, smart: true });
+        pullIdeasFromCloud({ silent: true, smart: true });
         checkDidaStatus();
         checkNeteaseAuthStatus();
+        checkFlomoStatus();
       } else if (cloudCfg.endpoint && cloudCfg.secret) {
         checkNeteaseAuthStatus();
+        checkFlomoStatus();
       }
       scheduleDidaAutoPoll();
       document.addEventListener('visibilitychange', () => {
