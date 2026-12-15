@@ -4927,6 +4927,7 @@
                           <div class="flex flex-wrap items-center gap-1.5">
                             <button type="button" class="room-saved-chip on" id="ne-sub-daily" onclick="switchNeteaseSubView('daily')">每日推荐</button>
                             <button type="button" class="room-saved-chip" id="ne-sub-playlists" onclick="switchNeteaseSubView('playlists')">我的歌单</button>
+                            <button type="button" class="room-saved-chip" id="ne-sub-collected" onclick="switchNeteaseSubView('collected')">收藏的歌单</button>
                             <button type="button" class="room-saved-chip" id="ne-sub-outchain" onclick="switchNeteaseSubView('outchain')">外链歌单</button>
                           </div>
                           <span id="ne-source-badge" class="text-[11.5px] font-medium px-2 py-0.5 rounded-full" style="background:rgba(124,35,32,0.1);color:#6e2220">当前音源：网易云账号</span>
@@ -9771,12 +9772,16 @@
     /* ---- 网易云音乐：扫码登录 + 私有 KV 凭证 + 原生手账播放器 ---- */
     const ROOM_AUDIO_RUNTIME_KEY = 'linkbun_room_audio_runtime_v1';
     let neAuth = { loggedIn: false, profile: null };
-    let neSubView = 'daily'; // 'daily' | 'playlists' | 'outchain'
+    let neSubView = 'daily'; // 'daily' | 'playlists' | 'collected' | 'outchain'
     let neQrPollTimer = null;
     let neQrKey = '';
     let neQueue = [];
     let neQueueIdx = -1;
     let neUserPlaylists = [];
+    let neCollectedPlaylists = [];
+    let nePlaylistsLoaded = false;
+    let nePlaylistFilter = '';
+    const neSelectedCrateByTab = { playlists: '', collected: '' };
     let neDailyTracks = [];
     let neCurrentDisplayList = [];
     let neCurrentListHeading = '每日推荐';
@@ -9869,7 +9874,7 @@
           nePlaylistViewMode = s.playlistViewMode;
         }
         applyNeVolumeUi();
-        if (['daily', 'playlists', 'outchain'].includes(s.subView)) {
+        if (['daily', 'playlists', 'collected', 'outchain'].includes(s.subView)) {
           neSubView = s.subView;
         }
         if (Array.isArray(s.queue) && s.queue.length && Number.isInteger(s.queueIdx) && s.queue[s.queueIdx]) {
@@ -10077,6 +10082,9 @@
       neAuth = { loggedIn: false, profile: null };
       neDailyTracks = [];
       neUserPlaylists = [];
+      neCollectedPlaylists = [];
+      nePlaylistsLoaded = false;
+      nePlaylistFilter = '';
       neQueue = [];
       neQueueIdx = -1;
       nePendingSeekSec = 0;
@@ -10157,7 +10165,7 @@
       `;
       actEl.innerHTML = `<button type="button" class="btn-soft py-1 px-2 text-xs" onclick="requestLogoutNetease()">退出</button>`;
       subTabs?.classList.remove('hidden');
-      ['daily', 'playlists', 'outchain'].forEach(v => {
+      ['daily', 'playlists', 'collected', 'outchain'].forEach(v => {
         document.getElementById('ne-sub-' + v)?.classList.toggle('on', neSubView === v);
       });
       updateNeteaseSourceBadge();
@@ -10173,6 +10181,11 @@
     }
 
     function switchNeteaseSubView(view) {
+      if (neSubView !== view) {
+        nePlaylistFilter = '';
+        neCrate.activeIdx = 0;
+        neCrate.pos = 0;
+      }
       neSubView = view;
       const listEl = document.getElementById('ne-account-list');
       if (listEl) listEl.scrollTop = 0;
@@ -10334,12 +10347,12 @@
         return;
       }
 
-      if (neSubView === 'playlists') {
-        if (!force && neUserPlaylists.length) {
+      if (neSubView === 'playlists' || neSubView === 'collected') {
+        if (!force && nePlaylistsLoaded) {
           renderNeteasePlaylistsOverview();
           return;
         }
-        box.innerHTML = `<div class="text-xs text-meta py-3 text-center">正在加载你的歌单…</div>`;
+        box.innerHTML = `<div class="text-xs text-meta py-3 text-center">正在加载你的歌单与收藏…</div>`;
         try {
           const res = await fetch(`${cloudCfg.endpoint}/api/netease/playlists`, {
             headers: { Authorization: `Bearer ${cloudCfg.secret}` },
@@ -10351,7 +10364,9 @@
             return;
           }
           if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
-          neUserPlaylists = json.playlists || [];
+          neUserPlaylists = Array.isArray(json.created) ? json.created : (json.playlists || []);
+          neCollectedPlaylists = Array.isArray(json.collected) ? json.collected : [];
+          nePlaylistsLoaded = true;
           renderNeteasePlaylistsOverview();
         } catch (err) {
           box.innerHTML = `<div class="text-xs text-meta py-2 px-2">加载歌单失败：${escapeHtml(err.message)}</div>`;
@@ -10431,10 +10446,28 @@
       }
     }
 
+    function getRawNeteasePlaylistsForTab() {
+      return neSubView === 'collected' ? neCollectedPlaylists : neUserPlaylists;
+    }
+
+    function getActiveNeteasePlaylists() {
+      const raw = getRawNeteasePlaylistsForTab();
+      const q = (nePlaylistFilter || '').trim().toLowerCase();
+      if (!q) return raw;
+      return raw.filter(pl =>
+        String(pl.name || '').toLowerCase().includes(q) ||
+        String(pl.creator || '').toLowerCase().includes(q)
+      );
+    }
+
     function updateCrateActionBar() {
-      const pl = neUserPlaylists[neCrate.activeIdx];
+      const list = getActiveNeteasePlaylists();
+      const pl = list[neCrate.activeIdx];
       if (!pl) return;
       neSelectedCrateId = String(pl.id);
+      if (neSubView === 'collected' || neSubView === 'playlists') {
+        neSelectedCrateByTab[neSubView] = String(pl.id);
+      }
       const nameEl = document.getElementById('ne-crate-sel-name');
       const metaEl = document.getElementById('ne-crate-sel-meta');
       const playBtn = document.getElementById('ne-crate-play-btn');
@@ -10517,7 +10550,7 @@
     }
 
     function snapCrateTo(targetIdx, { duration = 240 } = {}) {
-      const maxIdx = Math.max(0, neUserPlaylists.length - 1);
+      const maxIdx = Math.max(0, getActiveNeteasePlaylists().length - 1);
       const clamped = Math.max(0, Math.min(maxIdx, Math.round(targetIdx)));
       neCrate.activeIdx = clamped;
       neCrate.dragging = false;
@@ -10596,7 +10629,7 @@
         const now = performance.now();
         const dt = Math.max(8, now - neCrate.lastT);
         const stepPx = (shelf.clientWidth || 320) < 360 ? 78 : 96;
-        const maxIdx = Math.max(0, neUserPlaylists.length - 1);
+        const maxIdx = Math.max(0, getActiveNeteasePlaylists().length - 1);
         let rawPos = neCrate.startPos - dx / stepPx;
         // 首尾轻度阻尼，停在边界不循环
         if (rawPos < 0) rawPos = rawPos * 0.22;
@@ -10617,7 +10650,7 @@
         neCrate.lockedAxis = null;
         if (wasDragging) {
           try { shelf.releasePointerCapture(ev.pointerId); } catch {}
-          const maxIdx = Math.max(0, neUserPlaylists.length - 1);
+          const maxIdx = Math.max(0, getActiveNeteasePlaylists().length - 1);
           const projected = neCrate.pos + Math.max(-1.4, Math.min(1.4, neCrate.velocity * 0.12));
           const target = Math.max(0, Math.min(maxIdx, Math.round(projected)));
           snapCrateTo(target, { duration: 240 });
@@ -10631,7 +10664,7 @@
         if (Math.abs(ev.deltaX) <= Math.abs(ev.deltaY)) return;
         ev.preventDefault();
         const stepPx = (shelf.clientWidth || 320) < 360 ? 84 : 104;
-        const maxIdx = Math.max(0, neUserPlaylists.length - 1);
+        const maxIdx = Math.max(0, getActiveNeteasePlaylists().length - 1);
         if (!neCrate.dragging) {
           neCrate.dragging = true;
           shelf.classList.add('is-dragging');
@@ -10653,7 +10686,7 @@
           if (neCrate.activeIdx > 0) snapCrateTo(neCrate.activeIdx - 1, { duration: 240 });
         } else if (ev.key === 'ArrowRight') {
           ev.preventDefault();
-          if (neCrate.activeIdx < neUserPlaylists.length - 1) snapCrateTo(neCrate.activeIdx + 1, { duration: 240 });
+          if (neCrate.activeIdx < getActiveNeteasePlaylists().length - 1) snapCrateTo(neCrate.activeIdx + 1, { duration: 240 });
         }
       });
     }
@@ -10691,43 +10724,108 @@
       }
     }
 
+    function onNeteasePlaylistFilterInput(val) {
+      nePlaylistFilter = String(val || '');
+      neCrate.activeIdx = 0;
+      neCrate.pos = 0;
+      renderNeteasePlaylistsBody();
+    }
+
+    function clearNeteasePlaylistFilter() {
+      nePlaylistFilter = '';
+      const inp = document.getElementById('ne-pl-filter-input');
+      if (inp) inp.value = '';
+      neCrate.activeIdx = 0;
+      neCrate.pos = 0;
+      renderNeteasePlaylistsBody();
+    }
+
     function renderNeteasePlaylistsOverview() {
       const box = document.getElementById('ne-account-list');
       if (!box) return;
       box.scrollTop = 0;
       box.classList.toggle('is-collapsed', neListCollapsed);
       box.classList.toggle('is-expanded', neListExpanded && !neListCollapsed);
-      if (!neUserPlaylists.length) {
-        box.innerHTML = `<div class="text-xs text-meta py-3 text-center">暂无歌单</div>`;
+
+      const rawList = getRawNeteasePlaylistsForTab();
+      const tabTitle = neSubView === 'collected' ? '收藏的歌单' : '我的歌单';
+      if (!rawList.length) {
+        box.innerHTML = `
+          <div class="room-pod-sticky-head flex flex-wrap items-center justify-between gap-2 text-[12px]" style="color:#5c4a38">
+            <span class="font-semibold truncate">${tabTitle}（0）</span>
+            <button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="loadNeteaseSubViewData(true)">刷新</button>
+          </div>
+          <div class="text-xs text-meta py-5 text-center">${neSubView === 'collected' ? '暂无收藏的歌单' : '暂无自建歌单'}</div>
+        `;
         return;
       }
 
-      // 保持当前选中歌单索引有效（默认第 0 张，不循环、不轮播）
-      let foundIdx = neUserPlaylists.findIndex(pl => String(pl.id) === String(neSelectedCrateId));
-      if (foundIdx < 0) foundIdx = Math.max(0, Math.min(neUserPlaylists.length - 1, neCrate.activeIdx));
+      const headerHtml = `
+        <div class="room-pod-sticky-head space-y-1.5 text-[12px]" style="color:#5c4a38">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="ne-pl-heading-count" class="font-semibold truncate">${tabTitle}（${rawList.length}）</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="ne-view-switch" role="tablist" aria-label="歌单展示视图">
+                <button type="button" id="ne-view-crate-btn" class="ne-view-btn ${nePlaylistViewMode === 'crate' ? 'on' : ''}" role="tab" aria-selected="${nePlaylistViewMode === 'crate'}" onclick="setNeteasePlaylistViewMode('crate')">箱子视图</button>
+                <button type="button" id="ne-view-list-btn" class="ne-view-btn ${nePlaylistViewMode === 'list' ? 'on' : ''}" role="tab" aria-selected="${nePlaylistViewMode === 'list'}" onclick="setNeteasePlaylistViewMode('list')">列表视图</button>
+              </div>
+              <button type="button" id="ne-list-collapse-btn" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="toggleNeteaseListCollapsed()">${neListCollapsed ? '展开列表' : '收起列表'}</button>
+              <button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="loadNeteaseSubViewData(true)">刷新</button>
+            </div>
+          </div>
+          ${rawList.length >= 10 ? `
+            <div class="flex items-center gap-1.5">
+              <input id="ne-pl-filter-input" type="search" class="atelier-input py-1 px-2.5 text-xs flex-1" value="${escapeHtml(nePlaylistFilter)}" placeholder="筛选${tabTitle}名称或创建者…" oninput="onNeteasePlaylistFilterInput(this.value)" />
+              <button type="button" id="ne-pl-filter-clear" class="btn-soft py-1 px-2 text-[11px] ${nePlaylistFilter ? '' : 'hidden'}" onclick="clearNeteasePlaylistFilter()">清除</button>
+            </div>
+          ` : ''}
+        </div>
+        <div id="ne-playlists-body"></div>
+      `;
+
+      box.innerHTML = headerHtml;
+      renderNeteasePlaylistsBody();
+    }
+
+    function renderNeteasePlaylistsBody() {
+      const body = document.getElementById('ne-playlists-body');
+      if (!body) return;
+      const rawList = getRawNeteasePlaylistsForTab();
+      const list = getActiveNeteasePlaylists();
+      const tabTitle = neSubView === 'collected' ? '收藏的歌单' : '我的歌单';
+      const q = (nePlaylistFilter || '').trim();
+
+      const cntEl = document.getElementById('ne-pl-heading-count');
+      if (cntEl) {
+        cntEl.textContent = q ? `${tabTitle}（匹配 ${list.length} / 共 ${rawList.length}）` : `${tabTitle}（${rawList.length}）`;
+      }
+      document.getElementById('ne-pl-filter-clear')?.classList.toggle('hidden', !q);
+
+      if (!list.length) {
+        body.innerHTML = `
+          <div class="text-xs text-meta py-6 text-center space-y-2">
+            <div>未找到包含「${escapeHtml(q)}」的歌单</div>
+            <button type="button" class="btn-soft py-1 px-3 text-xs" onclick="clearNeteasePlaylistFilter()">清除筛选</button>
+          </div>
+        `;
+        return;
+      }
+
+      const preferredId = neSelectedCrateByTab[neSubView] || neSelectedCrateId;
+      let foundIdx = list.findIndex(pl => String(pl.id) === String(preferredId));
+      if (foundIdx < 0) foundIdx = Math.max(0, Math.min(list.length - 1, neCrate.activeIdx));
       neCrate.activeIdx = foundIdx;
       neCrate.pos = foundIdx;
       neCrate.lift = 1;
       neCrate.dragging = false;
-      const selectedPl = neUserPlaylists[foundIdx];
+      const selectedPl = list[foundIdx];
       neSelectedCrateId = String(selectedPl.id);
-
-      const headerHtml = `
-        <div class="room-pod-sticky-head flex flex-wrap items-center justify-between gap-2 text-[12px]" style="color:#5c4a38">
-          <span class="font-semibold truncate">我的歌单（${neUserPlaylists.length}）</span>
-          <div class="flex items-center gap-2 shrink-0">
-            <div class="ne-view-switch" role="tablist" aria-label="歌单展示视图">
-              <button type="button" id="ne-view-crate-btn" class="ne-view-btn ${nePlaylistViewMode === 'crate' ? 'on' : ''}" role="tab" aria-selected="${nePlaylistViewMode === 'crate'}" onclick="setNeteasePlaylistViewMode('crate')">箱子视图</button>
-              <button type="button" id="ne-view-list-btn" class="ne-view-btn ${nePlaylistViewMode === 'list' ? 'on' : ''}" role="tab" aria-selected="${nePlaylistViewMode === 'list'}" onclick="setNeteasePlaylistViewMode('list')">列表视图</button>
-            </div>
-            <button type="button" id="ne-list-collapse-btn" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="toggleNeteaseListCollapsed()">${neListCollapsed ? '展开列表' : '收起列表'}</button>
-            <button type="button" class="underline bg-transparent border-0 text-inherit cursor-pointer" onclick="loadNeteaseSubViewData(true)">刷新</button>
-          </div>
-        </div>
-      `;
+      if (neSubView === 'collected' || neSubView === 'playlists') {
+        neSelectedCrateByTab[neSubView] = String(selectedPl.id);
+      }
 
       if (nePlaylistViewMode === 'crate') {
-        const sleevesHtml = neUserPlaylists.map((pl, idx) => `
+        const sleevesHtml = list.map((pl, idx) => `
           <button type="button" class="vinyl-sleeve-card" data-crate-idx="${idx}" data-crate-id="${escapeHtml(String(pl.id))}" onclick="clickCrateSleeve(${idx})" title="${escapeHtml(pl.name)}（${pl.trackCount} 首）">
             <span class="vinyl-sleeve-inner">
               <span class="vinyl-sleeve-disc" aria-hidden="true"></span>
@@ -10742,8 +10840,7 @@
           </button>
         `).join('');
 
-        box.innerHTML = `
-          ${headerHtml}
+        body.innerHTML = `
           <div id="ne-vinyl-crate-shelf" class="vinyl-crate-shelf" tabindex="0" role="region" aria-label="复古黑胶歌单箱子">
             <div class="vinyl-crate-stage">${sleevesHtml}</div>
             <div class="vinyl-crate-wood-lip" aria-hidden="true"></div>
@@ -10765,21 +10862,18 @@
         return;
       }
 
-      box.innerHTML = `
-        ${headerHtml}
-        ${neUserPlaylists.map(pl => `
-          <div class="room-pod-row" role="button" tabindex="0" onclick="openNeteaseUserPlaylist('${escapeHtml(pl.id)}', '${escapeHtml(pl.name)}')" onkeydown="if(event.key==='Enter')openNeteaseUserPlaylist('${escapeHtml(pl.id)}', '${escapeHtml(pl.name)}')">
-            <span class="vinyl-mini-sleeve">
-              ${pl.cover ? `<img src="${escapeHtml(pl.cover)}" alt="" />` : `<span class="vinyl-mini-sleeve-fallback">♪</span>`}
-            </span>
-            <div class="flex-1 min-w-0">
-              <div class="text-[12.5px] font-semibold truncate">${escapeHtml(pl.name)}</div>
-              <div class="text-[11px] text-meta truncate">${pl.trackCount} 首 · ${escapeHtml(pl.creator || '')}</div>
-            </div>
-            <button type="button" class="btn-soft py-0.5 px-2 text-[11px] shrink-0" style="color:#7c2320;border-color:rgba(124,35,32,0.28)" onclick="playNeteasePlaylistDirectly(event, '${escapeHtml(pl.id)}', '${escapeHtml(pl.name)}')" title="直接把这张歌单胶片放上唱片机">♪ 放上唱片机</button>
+      body.innerHTML = list.map(pl => `
+        <div class="room-pod-row" role="button" tabindex="0" onclick="openNeteaseUserPlaylist('${escapeHtml(pl.id)}', '${escapeHtml(pl.name)}')" onkeydown="if(event.key==='Enter')openNeteaseUserPlaylist('${escapeHtml(pl.id)}', '${escapeHtml(pl.name)}')">
+          <span class="vinyl-mini-sleeve">
+            ${pl.cover ? `<img src="${escapeHtml(pl.cover)}" alt="" loading="lazy" />` : `<span class="vinyl-mini-sleeve-fallback">♪</span>`}
+          </span>
+          <div class="flex-1 min-w-0">
+            <div class="text-[12.5px] font-semibold truncate">${escapeHtml(pl.name)}</div>
+            <div class="text-[11px] text-meta truncate">${pl.trackCount} 首 · ${escapeHtml(pl.creator || '')}</div>
           </div>
-        `).join('')}
-      `;
+          <button type="button" class="btn-soft py-0.5 px-2 text-[11px] shrink-0" style="color:#7c2320;border-color:rgba(124,35,32,0.28)" onclick="playNeteasePlaylistDirectly(event, '${escapeHtml(pl.id)}', '${escapeHtml(pl.name)}')" title="直接把这张歌单胶片放上唱片机">♪ 放上唱片机</button>
+        </div>
+      `).join('');
     }
 
     async function openNeteaseUserPlaylist(plId, plName) {

@@ -1314,7 +1314,7 @@ export default {
 
     // 公开健康检查（不暴露数据）
     if (url.pathname === "/health") {
-      return jsonResponse({ ok: true, service: "linkbun", version: 10, features: ["bookmarks", "planner", "dida-mcp", "room", "podcast-rss", "netease-auth", "ideas", "flomo", "media", "link-preview"] }, 200, env, request);
+      return jsonResponse({ ok: true, service: "linkbun", version: 11, features: ["bookmarks", "planner", "dida-mcp", "room", "podcast-rss", "netease-auth", "ideas", "flomo", "media", "link-preview", "netease-collected"] }, 200, env, request);
     }
 
     // 私有签名媒体读取（<img> / <video> 直连，使用 HMAC 签名鉴权，支持视频 Range 分片拖动）
@@ -1967,15 +1967,42 @@ export default {
             uid = Number(acc.json?.profile?.userId) || 0;
           }
           if (!uid) throw new Error("未能读取网易云用户 ID，请重新扫码登录");
-          const { json } = await ncmWeapiCall("/user/playlist", { uid, limit: 30, offset: 0, includeVideo: false }, auth);
-          const playlists = (json.playlist || []).slice(0, 30).map((pl) => ({
-            id: String(pl.id),
-            name: String(pl.name || "未命名歌单").slice(0, 60),
-            cover: pl.coverImgUrl ? String(pl.coverImgUrl).replace(/^http:\/\//i, "https://") + "?param=100y100" : "",
-            trackCount: Number(pl.trackCount) || 0,
-            creator: String(pl.creator?.nickname || "").slice(0, 40),
-          }));
-          return jsonResponse({ ok: true, playlists }, 200, env, request);
+
+          const allRaw = [];
+          const seenIds = new Set();
+          let offset = 0;
+          const pageSize = 100;
+          for (let page = 0; page < 4; page++) {
+            const { json } = await ncmWeapiCall("/user/playlist", { uid, limit: pageSize, offset, includeVideo: false }, auth);
+            const batch = Array.isArray(json?.playlist) ? json.playlist : [];
+            if (!batch.length) break;
+            for (const pl of batch) {
+              const pid = String(pl.id || "");
+              if (!pid || seenIds.has(pid)) continue;
+              seenIds.add(pid);
+              allRaw.push(pl);
+            }
+            if (!json?.more || batch.length < pageSize) break;
+            offset += batch.length;
+          }
+
+          const mapPl = (pl) => {
+            const creatorUid = Number(pl.userId || pl.creator?.userId || 0);
+            const subscribed = Boolean(pl.subscribed) || (creatorUid > 0 && creatorUid !== Number(uid));
+            return {
+              id: String(pl.id),
+              name: String(pl.name || "未命名歌单").slice(0, 60),
+              cover: pl.coverImgUrl ? String(pl.coverImgUrl).replace(/^http:\/\//i, "https://") + "?param=140y140" : "",
+              trackCount: Number(pl.trackCount) || 0,
+              creator: String(pl.creator?.nickname || "").slice(0, 40),
+              subscribed,
+            };
+          };
+
+          const all = allRaw.map(mapPl);
+          const created = all.filter((pl) => !pl.subscribed);
+          const collected = all.filter((pl) => pl.subscribed);
+          return jsonResponse({ ok: true, playlists: created, created, collected }, 200, env, request);
         }
 
         if (url.pathname === "/api/netease/playlist" && request.method === "GET") {
