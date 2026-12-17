@@ -5355,52 +5355,63 @@
     </div>
   </div>
 
-  <!-- flomo 双向同步与备份导入弹窗 -->
+  <!-- flomo 官方 MCP 双向同步弹窗（与滴答清单同款极简单口令体验） -->
   <div id="flomo-backdrop" class="sync-backdrop hidden" style="z-index:67" onclick="if (event.target === this) closeFlomoModal()">
-    <div class="sync-modal space-y-4" style="max-width:460px" role="dialog" aria-modal="true" aria-labelledby="flomo-modal-title">
-      <div class="flex items-start justify-between gap-2">
+    <div class="sync-modal space-y-4" style="max-width:440px" role="dialog" aria-modal="true" aria-labelledby="flomo-modal-title">
+      <div class="flex items-start justify-between gap-2 pb-2" style="border-bottom:1px dashed rgba(138,110,74,0.24)">
         <div>
-          <div class="text-xs tracking-[0.14em]" style="font-family:var(--serif);color:#2c6e46">FLOMO · 灵感双向同步</div>
-          <h3 id="flomo-modal-title" class="text-base font-semibold mt-0.5" style="color:var(--ink-strong)">连接我的 flomo 浮墨笔记</h3>
+          <div class="text-xs tracking-[0.14em]" style="font-family:var(--serif);color:#6e5842">FLOMO MCP · 浮墨笔记联动</div>
+          <h3 id="flomo-modal-title" class="text-base font-semibold mt-0.5" style="color:var(--ink-strong)">flomo 双向同步</h3>
         </div>
         <button type="button" class="btn-soft py-1 px-2.5 text-xs" onclick="closeFlomoModal()">关闭</button>
       </div>
 
-      <div id="flomo-status-banner" class="rounded-xl px-3 py-2 text-xs" style="background:#f5efe0;border:1px solid rgba(138,110,74,0.22);color:var(--ink)">
-        尚未配置 flomo 连接（所有凭证均仅加密保存在你私有的 Cloudflare KV）
+      <div id="flomo-status-banner" class="rounded-xl px-3.5 py-2.5 text-xs leading-relaxed" style="background:#f3ecdc;border:1px solid rgba(138,110,74,0.22);color:#4f3e2d">
+        ● 尚未连接 flomo（配置官方 MCP 口令即可开启双向同步）
       </div>
 
-      <form class="space-y-3" onsubmit="saveFlomoConfig(event)">
-        <div class="space-y-1">
-          <label class="block text-xs font-semibold" style="color:var(--ink-strong)" for="flomo-webhook-input">① 写入方向（LinkBun → flomo）：专属 API 地址</label>
-          <input id="flomo-webhook-input" type="url" class="atelier-input py-1.5 text-xs w-full" placeholder="https://flomoapp.com/iwh/xxxx/yyyy/" autocomplete="off" />
-          <div class="text-[11px] text-meta">在 flomo App/网页「设置 → 扩展中心 → API」中复制专属写入地址</div>
+      <!-- 已连接 MCP 主态（同滴答清单） -->
+      <div id="flomo-connected-pane" class="hidden space-y-3">
+        <p class="text-xs leading-relaxed" style="color:#523f2d">
+          双向同步已就绪：每分钟自动拉取你在 flomo 新记的灵感进入「未整理」，在 LinkBun 随手记的灵感也会自动同步写回 flomo。
+        </p>
+        <div class="flex items-center gap-2">
+          <button type="button" id="flomo-pull-btn" class="btn-ink py-2 px-4 text-xs font-semibold flex-1" onclick="pullFromFlomoNow()">立即同步灵感</button>
+          <button type="button" class="btn-soft py-2 px-3 text-xs shrink-0" onclick="showFlomoSetupPane(true)">更换口令</button>
         </div>
-        <div class="space-y-1">
-          <label class="block text-xs font-semibold" style="color:var(--ink-strong)" for="flomo-token-input">② 读取方向（flomo → LinkBun，可选）：网页端 Token</label>
-          <input id="flomo-token-input" type="password" class="atelier-input py-1.5 text-xs w-full" placeholder="粘贴 flomo 网页端 Authorization Token（可留空，下方支持 HTML 备份导入）" autocomplete="off" />
+      </div>
+
+      <!-- 未连接 / 更换口令态（单口令） -->
+      <form id="flomo-setup-pane" class="space-y-3" onsubmit="saveFlomoConfig(event)">
+        <div class="space-y-1.5">
+          <label class="block text-xs font-semibold" style="color:var(--ink-strong)" for="flomo-mcp-token-input">flomo 官方 MCP 口令（Token）</label>
+          <input id="flomo-mcp-token-input" type="password" class="atelier-input py-2 text-xs w-full" placeholder="粘贴你在 flomo 生成的专属 MCP Token…" autocomplete="off" />
+          <div class="text-[11.5px] leading-relaxed" style="color:#6a5642">
+            获取方式：打开 flomo 网页版/桌面端 → 点击左上角昵称 → <b>设置 → MCP / API → MCP</b> → 选择「Token 连接」生成。
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 pt-1">
-          <button type="submit" id="flomo-save-btn" class="btn-ink py-1.5 px-4 text-xs flex-1">保存配置到私有云</button>
-          <button type="button" id="flomo-pull-btn" class="btn-soft py-1.5 px-3 text-xs" onclick="pullFromFlomoNow()">立即拉取 flomo</button>
+        <div class="flex items-center gap-2">
+          <button type="submit" id="flomo-save-btn" class="btn-ink py-2 px-4 text-xs font-semibold flex-1">连接并同步</button>
+          <button type="button" id="flomo-cancel-change-btn" class="btn-soft py-2 px-3 text-xs hidden" onclick="showFlomoSetupPane(false)">返回</button>
         </div>
       </form>
 
-      <div class="pt-2 space-y-2" style="border-top:1px dashed rgba(138,110,74,0.24)">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-semibold" style="color:var(--ink-strong)">免 Token 导入：flomo 导出 HTML 备份</span>
-          <label class="btn-soft py-1 px-2.5 text-xs cursor-pointer">
-            选择 flomo.html 导入
-            <input type="file" id="flomo-html-file" accept=".html,.htm" class="hidden" onchange="importFlomoHtmlFile(event)" />
-          </label>
-        </div>
-        <div class="text-[11px] text-meta">在 flomo「设置 → 导出数据」导出 HTML 后直接导入，自动去重合并进「未整理」列。</div>
+      <div class="pt-2 flex items-center justify-between gap-2 text-xs" style="border-top:1px dashed rgba(138,110,74,0.24)">
+        <details class="text-[11.5px]" style="color:#6a5642">
+          <summary class="cursor-pointer select-none">离线备选：导入 flomo.html 备份</summary>
+          <div class="mt-2">
+            <label class="btn-soft py-1 px-2.5 text-xs cursor-pointer inline-block">
+              选择 flomo.html 导入
+              <input type="file" id="flomo-html-file" accept=".html,.htm" class="hidden" onchange="importFlomoHtmlFile(event)" />
+            </label>
+          </div>
+        </details>
+        <button type="button" id="flomo-disconnect-btn" class="underline bg-transparent border-0 text-xs cursor-pointer hidden" style="color:#6a5642" onclick="disconnectFlomoConfig()">断开并清除云端口令</button>
       </div>
 
-      <div class="flex items-center justify-between pt-1 text-xs">
-        <button type="button" class="underline bg-transparent border-0 text-meta cursor-pointer" onclick="disconnectFlomoConfig()">清除云端 flomo 凭证</button>
-        <span class="text-[11px] text-meta">仅私有 KV 存储，绝不公开</span>
-      </div>
+      <p class="text-[11px] leading-relaxed" style="color:#78634e">
+        隐私说明：口令仅保存在你自己的 Cloudflare 私有云端空间中，仅用于转发读写 flomo 笔记，不会公开也不会写入代码仓库。
+      </p>
     </div>
   </div>
 
@@ -11658,7 +11669,7 @@
     }
 
     function onEnterIdeasView() {
-      if (flomoStatus.hasWebhook && ideasState.autoFlomoExplicit !== true) {
+      if ((flomoStatus.hasMcpToken || flomoStatus.hasWebhook) && ideasState.autoFlomoExplicit !== true) {
         ideasState.autoFlomo = true;
       }
       const chk = document.getElementById('idea-auto-flomo');
@@ -11681,8 +11692,8 @@
       ideasState.autoFlomo = Boolean(checked);
       ideasState.autoFlomoExplicit = true;
       saveIdeasState();
-      if (checked && !flomoStatus.hasWebhook) {
-        showToast('请先配置 flomo 专属写入 API 地址');
+      if (checked && !flomoStatus.hasMcpToken && !flomoStatus.hasWebhook) {
+        showToast('请先连接 flomo 官方 MCP 口令');
         openFlomoModal();
       }
     }
@@ -12249,7 +12260,7 @@
       syncIdeaComposerStates();
       showToast('已存入「未整理」');
 
-      if (ideasState.autoFlomo && flomoStatus.hasWebhook) {
+      if (ideasState.autoFlomo && (flomoStatus.hasMcpToken || flomoStatus.hasWebhook)) {
         await pushSingleIdeaToFlomo(item.id, { silentSuccess: false });
       }
     }
@@ -12793,38 +12804,79 @@
       }
     }
 
-    /* ---- flomo 双向同步（Webhook 写入 + Token 拉取 + HTML 备份导入） ---- */
+    /* ---- flomo 官方 MCP 双向同步（与滴答清单同款单口令 + 1 分钟自动轮询） ---- */
+    let flomoAutoPollTimer = null;
+    let flomoForceSetupPane = false;
+
+    function formatShortClock(ts) {
+      if (!ts) return '';
+      const d = new Date(ts);
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function ensureFlomoAutoPolling() {
+      if (flomoAutoPollTimer) return;
+      flomoAutoPollTimer = setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
+        if (!cloudCfg.endpoint || !cloudCfg.secret || !flomoStatus.hasMcpToken) return;
+        pullFromFlomoNow({ silent: true });
+      }, 60 * 1000);
+    }
+
+    function showFlomoSetupPane(show) {
+      flomoForceSetupPane = Boolean(show);
+      renderFlomoStatusUi();
+      if (show) {
+        setTimeout(() => document.getElementById('flomo-mcp-token-input')?.focus(), 20);
+      }
+    }
+
     function renderFlomoStatusUi() {
       const dot = document.getElementById('ideas-flomo-dot');
       const lbl = document.getElementById('ideas-flomo-label');
       const banner = document.getElementById('flomo-status-banner');
-      const pullBtn = document.getElementById('flomo-pull-btn');
-      const connected = flomoStatus.hasWebhook || flomoStatus.hasToken;
+      const connPane = document.getElementById('flomo-connected-pane');
+      const setupPane = document.getElementById('flomo-setup-pane');
+      const cancelBtn = document.getElementById('flomo-cancel-change-btn');
+      const disBtn = document.getElementById('flomo-disconnect-btn');
+
+      const hasMcp = Boolean(flomoStatus.hasMcpToken);
+      const hasLegacy = Boolean(flomoStatus.hasWebhook || flomoStatus.hasToken);
+      const connected = hasMcp || hasLegacy;
+
       if (dot) dot.style.background = connected ? '#2f855a' : '#b5a692';
-      if (lbl) lbl.textContent = connected ? 'flomo 已连接 · 设置' : 'flomo 未配置 · 设置';
-      if (flomoStatus.hasWebhook && ideasState.autoFlomoExplicit !== true) {
+      if (lbl) lbl.textContent = hasMcp ? 'flomo 已连接 · 设置' : (hasLegacy ? 'flomo 单向已连 · 升级 MCP' : 'flomo 未配置 · 设置');
+
+      if ((hasMcp || flomoStatus.hasWebhook) && ideasState.autoFlomoExplicit !== true) {
         ideasState.autoFlomo = true;
         const chk = document.getElementById('idea-auto-flomo');
         if (chk) chk.checked = true;
       }
-      if (pullBtn) pullBtn.disabled = !flomoStatus.hasToken;
+
+      const showConnected = hasMcp && !flomoForceSetupPane;
+      connPane?.classList.toggle('hidden', !showConnected);
+      setupPane?.classList.toggle('hidden', showConnected);
+      cancelBtn?.classList.toggle('hidden', !(hasMcp && flomoForceSetupPane));
+      disBtn?.classList.toggle('hidden', !connected);
+
       if (banner) {
+        const syncClock = flomoStatus.lastSyncAt ? ` · 上次同步 ${formatShortClock(flomoStatus.lastSyncAt)}` : '';
         if (!cloudCfg.endpoint || !cloudCfg.secret) {
-          banner.textContent = '请先在左下角「云端同步」配置你的 Worker 与同步口令，即可把 flomo 凭证安全存入私有 KV。';
-        } else if (connected) {
-          const parts = [];
-          if (flomoStatus.hasWebhook) parts.push(`写入已就绪（${flomoStatus.webhookMasked}）`);
-          if (flomoStatus.hasToken) parts.push(`拉取 Token 已配置（${flomoStatus.tokenMasked}）`);
-          banner.textContent = `● 已连接 flomo · ${parts.join(' · ')}`;
+          banner.textContent = '请先在左下角「云端同步」配置你的 Worker 与同步口令，即可安全保存 flomo MCP 口令。';
+        } else if (hasMcp) {
+          banner.textContent = `● 已连接 flomo MCP（${flomoStatus.mcpTokenMasked || flomoStatus.tokenMasked}）${syncClock}`;
+        } else if (flomoStatus.hasWebhook) {
+          banner.textContent = `● 已连旧版写入 API（${flomoStatus.webhookMasked}）· 仅单向写入，填入下方官方 MCP 口令即可开启双向自动同步`;
         } else {
-          banner.textContent = '尚未配置 flomo 连接（所有凭证仅加密保存在你私有的 Cloudflare KV）';
+          banner.textContent = '● 尚未连接 flomo（填入下方官方 MCP 口令即可开启双向自动同步）';
         }
       }
+      if (hasMcp) ensureFlomoAutoPolling();
     }
 
     async function checkFlomoStatus() {
       if (!cloudCfg.endpoint || !cloudCfg.secret) {
-        flomoStatus = { hasWebhook: false, hasToken: false, webhookMasked: '', tokenMasked: '', lastSyncAt: 0 };
+        flomoStatus = { hasMcpToken: false, mcpTokenMasked: '', hasWebhook: false, hasToken: false, webhookMasked: '', tokenMasked: '', lastSyncAt: 0 };
         renderFlomoStatusUi();
         return;
       }
@@ -12835,11 +12887,13 @@
         const json = await res.json().catch(() => ({}));
         if (res.ok && json.ok) {
           flomoStatus = {
+            hasMcpToken: Boolean(json.hasMcpToken),
+            mcpTokenMasked: json.mcpTokenMasked || '',
             hasWebhook: Boolean(json.hasWebhook),
-            hasToken: Boolean(json.hasToken),
+            hasToken: Boolean(json.hasToken || json.hasMcpToken),
             webhookMasked: json.webhookMasked || '',
             tokenMasked: json.tokenMasked || '',
-            lastSyncAt: Number(json.updatedAt) || 0,
+            lastSyncAt: flomoStatus.lastSyncAt || Number(json.updatedAt) || 0,
           };
         }
       } catch {}
@@ -12847,12 +12901,14 @@
     }
 
     function openFlomoModal() {
+      flomoForceSetupPane = false;
       renderFlomoStatusUi();
       document.getElementById('flomo-backdrop')?.classList.remove('hidden');
       checkFlomoStatus();
     }
 
     function closeFlomoModal() {
+      flomoForceSetupPane = false;
       document.getElementById('flomo-backdrop')?.classList.add('hidden');
     }
 
@@ -12863,36 +12919,41 @@
         openSyncModal();
         return;
       }
-      const webhookUrl = (document.getElementById('flomo-webhook-input')?.value || '').trim();
-      const accessToken = (document.getElementById('flomo-token-input')?.value || '').trim();
-      const payload = {};
-      if (webhookUrl) payload.webhookUrl = webhookUrl;
-      if (accessToken) payload.accessToken = accessToken;
-      if (!Object.keys(payload).length) {
-        showToast('请至少填写写入 API 地址或读取 Token');
+      const inp = document.getElementById('flomo-mcp-token-input');
+      const saveBtn = document.getElementById('flomo-save-btn');
+      const mcpToken = (inp?.value || '').trim();
+      if (!mcpToken) {
+        showToast('请粘贴 flomo 官方 MCP 口令');
+        inp?.focus();
         return;
       }
+      if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = '正在校验连接…'; }
       try {
         const res = await fetch(`${cloudCfg.endpoint}/api/flomo/config`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cloudCfg.secret}` },
-          body: JSON.stringify(payload),
+          body: JSON.stringify({ mcpToken }),
         });
         const json = await res.json().catch(() => ({}));
         if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
         flomoStatus = {
+          hasMcpToken: Boolean(json.hasMcpToken),
+          mcpTokenMasked: json.mcpTokenMasked || '',
           hasWebhook: Boolean(json.hasWebhook),
-          hasToken: Boolean(json.hasToken),
+          hasToken: Boolean(json.hasToken || json.hasMcpToken),
           webhookMasked: json.webhookMasked || '',
           tokenMasked: json.tokenMasked || '',
-          lastSyncAt: Number(json.updatedAt) || Date.now(),
+          lastSyncAt: Date.now(),
         };
-        document.getElementById('flomo-webhook-input').value = '';
-        document.getElementById('flomo-token-input').value = '';
+        if (inp) inp.value = '';
+        flomoForceSetupPane = false;
         renderFlomoStatusUi();
-        showToast('flomo 配置已安全保存到私有云端');
+        showToast('已连接 flomo 官方 MCP，正在同步最新灵感…');
+        await pullFromFlomoNow({ silent: false });
       } catch (err) {
-        showToast(`保存失败：${err.message}`);
+        showToast(`连接失败：${err.message}`);
+      } finally {
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = '连接并同步'; }
       }
     }
 
@@ -12904,9 +12965,10 @@
           headers: { Authorization: `Bearer ${cloudCfg.secret}` },
         });
       } catch {}
-      flomoStatus = { hasWebhook: false, hasToken: false, webhookMasked: '', tokenMasked: '', lastSyncAt: 0 };
+      flomoStatus = { hasMcpToken: false, mcpTokenMasked: '', hasWebhook: false, hasToken: false, webhookMasked: '', tokenMasked: '', lastSyncAt: 0 };
+      flomoForceSetupPane = false;
       renderFlomoStatusUi();
-      showToast('已清除云端 flomo 凭证');
+      showToast('已断开并清除云端 flomo 口令');
     }
 
     function buildFlomoContentForIdea(it) {
@@ -12935,8 +12997,8 @@
         return;
       }
       if (ideasPushingFlomoIds.has(id)) return;
-      if (!cloudCfg.endpoint || !cloudCfg.secret || !flomoStatus.hasWebhook) {
-        showToast('请先配置 flomo 专属写入 API 地址');
+      if (!cloudCfg.endpoint || !cloudCfg.secret || (!flomoStatus.hasMcpToken && !flomoStatus.hasWebhook)) {
+        showToast('请先连接 flomo 官方 MCP 口令');
         openFlomoModal();
         return;
       }
@@ -12952,7 +13014,9 @@
         if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
         it.flomoSlug = json.slug || ('pushed-' + Date.now());
         it.updatedAt = Date.now();
+        flomoStatus.lastSyncAt = Date.now();
         saveIdeasState();
+        renderFlomoStatusUi();
         if (!silentSuccess) showToast('已同步推送到 flomo');
       } catch (err) {
         showToast(`推送 flomo 失败：${err.message}`);
@@ -12994,12 +13058,12 @@
       return added;
     }
 
-    async function pullFromFlomoNow() {
-      if (!cloudCfg.endpoint || !cloudCfg.secret || !flomoStatus.hasToken) {
-        showToast('尚未配置 flomo 读取 Token，也可使用下方 HTML 备份导入');
+    async function pullFromFlomoNow({ silent = false } = {}) {
+      if (!cloudCfg.endpoint || !cloudCfg.secret || (!flomoStatus.hasMcpToken && !flomoStatus.hasToken)) {
+        if (!silent) showToast('请先连接 flomo 官方 MCP 口令');
         return;
       }
-      showToast('正在从 flomo 拉取最新笔记…');
+      if (!silent) showToast('正在通过 flomo MCP 同步最新灵感…');
       try {
         const res = await fetch(`${cloudCfg.endpoint}/api/flomo/pull`, {
           method: 'POST',
@@ -13008,10 +13072,14 @@
         });
         const json = await res.json().catch(() => ({}));
         if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
+        flomoStatus.lastSyncAt = Date.now();
+        renderFlomoStatusUi();
         const added = mergeImportedFlomoMemos(json.memos || []);
-        showToast(added > 0 ? `已从 flomo 同步 ${added} 条新灵感 ✓` : 'flomo 笔记已是最新，无新增条目');
+        if (!silent) {
+          showToast(added > 0 ? `已从 flomo 同步 ${added} 条新灵感` : 'flomo 灵感已是最新，无新增条目');
+        }
       } catch (err) {
-        showToast(`拉取失败：${err.message}`);
+        if (!silent) showToast(`同步失败：${err.message}`);
       }
     }
 

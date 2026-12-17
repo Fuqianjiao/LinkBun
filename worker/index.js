@@ -25,6 +25,7 @@ const MAX_IDEAS_BYTES = 1024 * 1024; // 1 MB for inspiration board notes
 const MAX_MEDIA_BYTES = 15 * 1024 * 1024; // 15 MB per uploaded image/video in KV
 const MAX_SITE_BYTES = 3 * 1024 * 1024; // 3 MB for single-file HTML with watercolor scenes
 const DIDA_MCP_ENDPOINT = "https://mcp.dida365.com";
+const FLOMO_MCP_ENDPOINT = "https://flomoapp.com/mcp";
 
 async function signMediaId(mediaId, secret) {
   const enc = new TextEncoder();
@@ -856,9 +857,10 @@ function normalizeNcmTrack(t) {
 /* ============ 滴答清单官方 Streamable HTTP MCP 客户端（对齐 DidaFloat 协议） ============ */
 
 class DidaMcpClient {
-  constructor(token, endpoint = DIDA_MCP_ENDPOINT) {
+  constructor(token, endpoint = DIDA_MCP_ENDPOINT, label = "滴答清单") {
     this.token = token;
     this.endpoint = endpoint;
+    this.label = label;
     this.sessionId = null;
     this.nextId = 1;
     this.initialized = false;
@@ -887,12 +889,12 @@ class DidaMcpClient {
 
     if (!res.ok) {
       if (res.status === 401 || res.status === 403) {
-        const err = new Error("滴答清单 API 口令无效或已过期，请重新填写");
+        const err = new Error(`${this.label} API 口令无效或已过期，请重新填写`);
         err.status = 401;
         throw err;
       }
       const text = await res.text().catch(() => "");
-      const err = new Error(`滴答清单 MCP 请求失败（HTTP ${res.status}）${text ? ": " + text.slice(0, 120) : ""}`);
+      const err = new Error(`${this.label} MCP 请求失败（HTTP ${res.status}）${text ? ": " + text.slice(0, 120) : ""}`);
       err.status = 502;
       throw err;
     }
@@ -915,13 +917,13 @@ class DidaMcpClient {
           // continue searching earlier event frame
         }
       }
-      throw new Error("无法解析滴答清单 MCP SSE 响应");
+      throw new Error(`无法解析${this.label} MCP SSE 响应`);
     }
 
     try {
       return JSON.parse(text);
     } catch {
-      throw new Error("无法解析滴答清单 MCP JSON 响应");
+      throw new Error(`无法解析${this.label} MCP JSON 响应`);
     }
   }
 
@@ -1282,6 +1284,146 @@ function maskToken(token) {
 
 /* ============ 主入口 ============ */
 
+function cleanFlomoHtmlToText(html) {
+  return String(html || "")
+    .replace(/<\/p>\s*<p[^>]*>/gi, "\n")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .trim();
+}
+
+function normalizeFlomoMemoList(raw) {
+  const arr = Array.isArray(raw)
+    ? raw
+    : (Array.isArray(raw?.memos) ? raw.memos
+      : (Array.isArray(raw?.data) ? raw.data
+        : (Array.isArray(raw?.items) ? raw.items
+          : (Array.isArray(raw?.results) ? raw.results : []))));
+  const out = [];
+  for (const m of arr) {
+    if (!m || typeof m !== "object") continue;
+    const rawContent = m.content ?? m.text ?? m.body ?? m.memo ?? "";
+    const text = cleanFlomoHtmlToText(rawContent);
+    if (!text) continue;
+    const slug = String(m.slug || m.id || m.memo_id || "").trim();
+    const rawTime = m.created_at || m.createdAt || m.updated_at || m.updatedAt || m.time || "";
+    let createdAt = Date.now();
+    if (typeof rawTime === "number" && rawTime > 0) {
+      createdAt = rawTime < 1e12 ? rawTime * 1000 : rawTime;
+    } else if (typeof rawTime === "string" && rawTime.trim()) {
+      const parsed = Date.parse(rawTime.replace(" ", "T"));
+      if (Number.isFinite(parsed)) createdAt = parsed;
+    }
+    const tags = Array.isArray(m.tags) ? m.tags.map((t) => String(t).replace(/^#/, "").trim()).filter(Boolean) : [];
+    out.push({ slug, text, tags, createdAt });
+  }
+  return out;
+}
+
+class FlomoMcpClient extends DidaMcpClient {
+  constructor(token) {
+    super(token, FLOMO_MCP_ENDPOINT, "flomo");
+  }
+
+  async pushMemo(content, slug = "") {
+    await this.ensureInitialized();
+    const isUpdate = Boolean(slug && !String(slug).startsWith("pushed-"));
+    const tool = isUpdate
+      ? this.pickTool(["update_memo", "memo_update", "edit_memo", "update_note"])
+      : null;
+    const createTool = tool || this.pickTool([
+      "create_memo", "memo_create", "write_memo", "write_note", "add_memo", "save_memo", "create_note", "post_memo",
+    ]);
+    if (!createTool) {
+      throw new Error(`flomo MCP 未暴露写入工具（可用工具：${this.toolNames.join(", ")}）`);
+    }
+    const schema = this.toolSchemas[createTool] || {};
+    const props = schema.properties || {};
+    const args = {};
+    const contentKey = Object.keys(props).find((k) => /^(content|text|memo|body|note)$/i.test(k)) || "content";
+    args[contentKey] = content;
+    if (tool && isUpdate) {
+      const idKey = Object.keys(props).find((k) => /^(slug|memo_slug|id|memo_id)$/i.test(k));
+      if (idKey) args[idKey] = slug;
+    }
+    const result = await this.callTool(createTool, args);
+    const txt = extractMcpText(result);
+    let parsed = null;
+    try { parsed = JSON.parse(txt); } catch {}
+    const outSlug =
+      parsed?.slug ||
+      parsed?.memo?.slug ||
+      parsed?.data?.slug ||
+      parsed?.id ||
+      (txt.match(/slug["']?\s*[:=]\s*["']?([A-Za-z0-9_-]{4,40})/i)?.[1] || "");
+    return { slug: outSlug || slug || "", rawText: txt };
+  }
+
+  async pullMemos(limit = 50) {
+    await this.ensureInitialized();
+    const readTool = this.pickTool([
+      "list_memos", "get_memos", "recent_memos", "get_recent_memos", "search_memos", "memo_search", "read_memos", "list_notes", "search_notes",
+    ]);
+    if (!readTool) {
+      throw new Error(`flomo MCP 未暴露读取/搜索工具（可用工具：${this.toolNames.join(", ")}）`);
+    }
+    const schema = this.toolSchemas[readTool] || {};
+    const props = schema.properties || {};
+    const required = Array.isArray(schema.required) ? schema.required : [];
+    const args = {};
+    for (const key of Object.keys(props)) {
+      const low = key.toLowerCase();
+      if (low === "limit" || low === "page_size" || low === "size" || low === "count" || low === "top_k") {
+        args[key] = limit;
+      } else if (low === "offset" || low === "page") {
+        args[key] = low === "page" ? 1 : 0;
+      } else if ((low === "query" || low === "keyword" || low === "q" || low === "search") && required.includes(key)) {
+        args[key] = "";
+      }
+    }
+    let result;
+    try {
+      result = await this.callTool(readTool, args);
+    } catch (err) {
+      const qKey = Object.keys(props).find((k) => /^(query|keyword|q|search)$/i.test(k));
+      if (qKey) {
+        args[qKey] = "#";
+        result = await this.callTool(readTool, args);
+      } else {
+        throw err;
+      }
+    }
+    const txt = extractMcpText(result);
+    if (!txt) return [];
+    try {
+      const parsed = JSON.parse(txt);
+      const list = normalizeFlomoMemoList(parsed);
+      if (list.length) return list;
+    } catch {}
+    const jsonMatch = txt.match(/(\[[\s\S]*\]|\{[\s\S]*\})/);
+    if (jsonMatch) {
+      try {
+        const parsed = JSON.parse(jsonMatch[1]);
+        const list = normalizeFlomoMemoList(parsed);
+        if (list.length) return list;
+      } catch {}
+    }
+    const blocks = txt.split(/\n-{3,}\n|\n{2,}(?=\d+\.\s|\[|\*\*)/).map((b) => b.trim()).filter(Boolean);
+    return blocks.slice(0, limit).map((b) => ({
+      slug: "",
+      text: b.replace(/^\d+\.\s+/, "").trim(),
+      tags: [],
+      createdAt: Date.now(),
+    })).filter((m) => m.text.length >= 2);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -1314,7 +1456,7 @@ export default {
 
     // 公开健康检查（不暴露数据）
     if (url.pathname === "/health") {
-      return jsonResponse({ ok: true, service: "linkbun", version: 11, features: ["bookmarks", "planner", "dida-mcp", "room", "podcast-rss", "netease-auth", "ideas", "flomo", "media", "link-preview", "netease-collected"] }, 200, env, request);
+      return jsonResponse({ ok: true, service: "linkbun", version: 12, features: ["bookmarks", "planner", "dida-mcp", "room", "podcast-rss", "netease-auth", "ideas", "flomo", "flomo-mcp", "media", "link-preview", "netease-collected"] }, 200, env, request);
     }
 
     // 私有签名媒体读取（<img> / <video> 直连，使用 HMAC 签名鉴权，支持视频 Range 分片拖动）
@@ -1578,12 +1720,18 @@ export default {
       }
     }
 
-    // 2.7 flomo 双向同步代理（写入官方 Webhook + 可选私有 Token 拉取）
+    // 2.7 flomo 双向同步代理（官方 Streamable HTTP MCP 优先，兼容旧 Webhook）
     if (url.pathname.startsWith("/api/flomo/")) {
       const maskSecret = (val) => {
         const s = String(val || "").trim();
         if (!s) return "";
         if (s.length <= 12) return s.slice(0, 3) + "••••" + s.slice(-2);
+        return s.slice(0, 6) + "••••" + s.slice(-4);
+      };
+      const maskWebhook = (val) => {
+        const s = String(val || "").trim();
+        if (!s) return "";
+        if (s.length <= 16) return maskSecret(s);
         return s.slice(0, 26) + "••••" + s.slice(-4);
       };
 
@@ -1592,10 +1740,13 @@ export default {
           const cfg = (await env.LINKBUN_KV.get(KV_FLOMO_CFG_KEY, "json")) || {};
           return jsonResponse({
             ok: true,
+            hasMcpToken: Boolean(cfg.mcpToken),
+            mcpTokenMasked: maskSecret(cfg.mcpToken),
+            tools: Array.isArray(cfg.tools) ? cfg.tools : [],
             hasWebhook: Boolean(cfg.webhookUrl),
-            hasToken: Boolean(cfg.accessToken),
-            webhookMasked: maskSecret(cfg.webhookUrl),
-            tokenMasked: cfg.accessToken ? (cfg.accessToken.slice(0, 6) + "••••" + cfg.accessToken.slice(-4)) : "",
+            hasToken: Boolean(cfg.mcpToken || cfg.accessToken),
+            webhookMasked: maskWebhook(cfg.webhookUrl),
+            tokenMasked: maskSecret(cfg.mcpToken || cfg.accessToken),
             updatedAt: Number(cfg.updatedAt) || 0,
           }, 200, env, request);
         }
@@ -1608,8 +1759,26 @@ export default {
             return jsonResponse({ ok: false, error: "请求体不是合法 JSON" }, 400, env, request);
           }
           const existing = (await env.LINKBUN_KV.get(KV_FLOMO_CFG_KEY, "json")) || {};
+          let mcpToken = existing.mcpToken || "";
+          let tools = Array.isArray(existing.tools) ? existing.tools : [];
           let webhookUrl = existing.webhookUrl || "";
           let accessToken = existing.accessToken || "";
+
+          if (typeof body.mcpToken === "string") {
+            const t = body.mcpToken.trim().replace(/^Bearer\s+/i, "");
+            if (!t) {
+              return jsonResponse({ ok: false, error: "请输入 flomo 官方 MCP Token" }, 400, env, request);
+            }
+            try {
+              const client = new FlomoMcpClient(t);
+              await client.ensureInitialized();
+              mcpToken = t;
+              tools = client.toolNames.slice(0, 20);
+            } catch (err) {
+              const status = err.status === 401 ? 401 : 502;
+              return jsonResponse({ ok: false, error: err.message || "flomo MCP 握手校验失败" }, status, env, request);
+            }
+          }
 
           if (typeof body.webhookUrl === "string") {
             const w = body.webhookUrl.trim();
@@ -1621,14 +1790,17 @@ export default {
           if (typeof body.accessToken === "string") {
             accessToken = body.accessToken.trim().replace(/^Bearer\s+/i, "");
           }
-          const next = { webhookUrl, accessToken, updatedAt: Date.now() };
+          const next = { mcpToken, tools, webhookUrl, accessToken, updatedAt: Date.now() };
           await env.LINKBUN_KV.put(KV_FLOMO_CFG_KEY, JSON.stringify(next));
           return jsonResponse({
             ok: true,
+            hasMcpToken: Boolean(mcpToken),
+            mcpTokenMasked: maskSecret(mcpToken),
+            tools,
             hasWebhook: Boolean(webhookUrl),
-            hasToken: Boolean(accessToken),
-            webhookMasked: maskSecret(webhookUrl),
-            tokenMasked: accessToken ? (accessToken.slice(0, 6) + "••••" + accessToken.slice(-4)) : "",
+            hasToken: Boolean(mcpToken || accessToken),
+            webhookMasked: maskWebhook(webhookUrl),
+            tokenMasked: maskSecret(mcpToken || accessToken),
             updatedAt: next.updatedAt,
           }, 200, env, request);
         }
@@ -1643,8 +1815,8 @@ export default {
 
       if (url.pathname === "/api/flomo/push" && request.method === "POST") {
         const cfg = (await env.LINKBUN_KV.get(KV_FLOMO_CFG_KEY, "json")) || {};
-        if (!cfg.webhookUrl) {
-          return jsonResponse({ ok: false, error: "请先配置 flomo 专属写入 API 地址" }, 400, env, request);
+        if (!cfg.mcpToken && !cfg.webhookUrl) {
+          return jsonResponse({ ok: false, error: "请先连接 flomo 官方 MCP Token" }, 400, env, request);
         }
         let body;
         try {
@@ -1653,10 +1825,21 @@ export default {
           return jsonResponse({ ok: false, error: "请求体不是合法 JSON" }, 400, env, request);
         }
         const content = String(body?.content || "").trim();
+        const slug = String(body?.slug || "").trim();
         if (!content) {
           return jsonResponse({ ok: false, error: "灵感内容不能为空" }, 400, env, request);
         }
         try {
+          if (cfg.mcpToken) {
+            const client = new FlomoMcpClient(cfg.mcpToken);
+            const res = await client.pushMemo(content, slug);
+            return jsonResponse({
+              ok: true,
+              via: "mcp",
+              slug: res.slug || "",
+              message: "已通过 flomo MCP 同步",
+            }, 200, env, request);
+          }
           const upstream = await fetch(cfg.webhookUrl, {
             method: "POST",
             headers: { "Content-Type": "application/json; charset=utf-8" },
@@ -1668,16 +1851,26 @@ export default {
           }
           return jsonResponse({
             ok: true,
+            via: "webhook",
             slug: respJson?.memo?.slug || "",
             message: respJson.message || "已推送到 flomo",
           }, 200, env, request);
         } catch (err) {
-          return jsonResponse({ ok: false, error: err.message || "推送 flomo 失败" }, 502, env, request);
+          return jsonResponse({ ok: false, error: err.message || "推送 flomo 失败" }, err.status === 401 ? 401 : 502, env, request);
         }
       }
 
       if (url.pathname === "/api/flomo/pull" && request.method === "POST") {
         const cfg = (await env.LINKBUN_KV.get(KV_FLOMO_CFG_KEY, "json")) || {};
+        if (cfg.mcpToken) {
+          try {
+            const client = new FlomoMcpClient(cfg.mcpToken);
+            const memos = await client.pullMemos(60);
+            return jsonResponse({ ok: true, via: "mcp", memos, count: memos.length }, 200, env, request);
+          } catch (err) {
+            return jsonResponse({ ok: false, error: err.message || "flomo MCP 拉取失败" }, err.status === 401 ? 401 : 502, env, request);
+          }
+        }
         if (!cfg.accessToken) {
           return jsonResponse({ ok: false, error: "尚未配置 flomo 读取 Token（也可直接导入 flomo 导出的 HTML 备份文件）" }, 400, env, request);
         }
